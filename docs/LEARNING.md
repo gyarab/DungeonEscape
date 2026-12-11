@@ -39,27 +39,27 @@ The report scores the run against the model as it was at the start of the run: h
 
 ## Latest full harness run
 
-`node bots/harness.mjs --difficulty=all --count=3`: three committed seeds per difficulty, nine attempts per bot, averaged over the seeds. Split odds are the probability, from memory before each attempt, that the bot takes the branch it then took at the first split between its two escapes; the switch bot changes branch from attempt 5.
+`node bots/harness.mjs --difficulty=all --count=3`: three committed seeds per difficulty (seeds whose two escapes part at a real junction, not at the key where one escape just turns back), nine attempts per bot, averaged over the seeds. Split odds are the probability, from memory before each attempt, that the bot takes the branch it then took at the first split between its two escapes; the switch bot changes branch from attempt 5.
 
 | Difficulty | Bot | Captures | Split odds, attempt 1 → 4 | Split odds, attempt 5 → 9 | 4-step accuracy, 1 → 4 | Intercepts on route per attempt | First reach after key (attempts 2–9) | Walked into a waiting creature | Escapes / captures (of 27) |
 |---|---|---|---|---|---|---|---|---|---|
-| cellar | route | off | 0.36 → 0.62 | 0.63 → 0.66 | 0.44 → 1.00 | 1.2 | 3.0 s | 8 | 27 / 0 |
-| cellar | hide | off | 0.36 → 0.62 | 0.63 → 0.66 | 0.46 → 1.00 | 1.0 | 2.6 s | 1 | 27 / 0 |
-| cellar | switch | off | 0.36 → 0.62 | 0.35 → 0.69 | 0.44 → 1.00 | 1.1 | 3.6 s | 7 | 27 / 0 |
-| cellar | route | on | 0.36 → 0.49 | 0.50 → 0.51 | 0.42 → 1.00 | 1.0 | 2.0 s | 0 | 9 / 18 |
-| cellar | hide | on | 0.36 → 0.49 | 0.50 → 0.51 | 0.42 → 1.00 | 1.0 | 2.0 s | 0 | 9 / 18 |
-| cellar | switch | on | 0.36 → 0.49 | 0.45 → 0.63 | 0.42 → 1.00 | 0.7 | 3.3 s | 0 | 7 / 20 |
-| dark | route | off | 0.36 → 0.64 | 0.66 → 0.68 | 0.56 → 1.00 | 2.9 | 5.0 s | 3 | 27 / 0 |
-| dark | hide | off | 0.36 → 0.64 | 0.66 → 0.68 | 0.54 → 1.00 | 2.9 | 6.4 s | 7 | 27 / 0 |
-| dark | switch | off | 0.36 → 0.64 | 0.33 → 0.70 | 0.56 → 1.00 | 1.9 | 3.8 s | 8 | 27 / 0 |
-| dark | route | on | 0.36 → 0.50 | 0.51 → 0.52 | 0.50 → 1.00 | 1.6 | 4.6 s | 0 | 2 / 25 |
-| dark | hide | on | 0.36 → 0.50 | 0.51 → 0.52 | 0.50 → 1.00 | 1.6 | 4.6 s | 0 | 2 / 25 |
-| dark | switch | on | 0.36 → 0.50 | 0.45 → 0.63 | 0.50 → 1.00 | 1.0 | 3.3 s | 0 | 2 / 25 |
-| remembers | route | off | 0.33 → 0.87 | 0.89 → 0.92 | 0.53 → 1.00 | 4.4 | 3.9 s | 16 | 27 / 0 |
-| remembers | hide | off | 0.33 → 0.87 | 0.89 → 0.92 | 0.51 → 1.00 | 4.6 | 3.3 s | 10 | 27 / 0 |
-| remembers | switch | off | 0.33 → 0.87 | 0.07 → 0.66 | 0.53 → 1.00 | 2.5 | 4.8 s | 13 | 27 / 0 |
-| remembers | route | on | 0.33 → 0.87 | 0.89 → 0.92 | 0.51 → 1.00 | 0.3 | 3.1 s | 0 | 0 / 27 |
-| remembers | hide | on | 0.33 → 0.87 | 0.89 → 0.92 | 0.51 → 1.00 | 0.3 | 3.1 s | 0 | 0 / 27 |
-| remembers | switch | on | 0.33 → 0.87 | 0.07 → 0.66 | 0.51 → 1.00 | 0.1 | 3.0 s | 0 | 0 / 27 |
+| cellar | route | off | 0.44 → 0.83 | 0.85 → 0.89 | 0.41 → 1.00 | 1.4 | 3.5 s | 8 | 27 / 0 |
+| cellar | hide | off | 0.44 → 0.83 | 0.85 → 0.89 | 0.43 → 1.00 | 1.3 | 3.3 s | 0 | 27 / 0 |
+| cellar | switch | off | 0.44 → 0.83 | 0.12 → 0.64 | 0.41 → 1.00 | 0.9 | 5.1 s | 3 | 27 / 0 |
+| cellar | route | on | 0.44 → 0.70 | 0.71 → 0.74 | 0.39 → 1.00 | 0.9 | 2.9 s | 0 | 1 / 26 |
+| cellar | hide | on | 0.44 → 0.70 | 0.71 → 0.74 | 0.39 → 1.00 | 0.9 | 2.9 s | 0 | 1 / 26 |
+| cellar | switch | on | 0.44 → 0.70 | 0.23 → 0.57 | 0.39 → 1.00 | 0.7 | 4.8 s | 0 | 7 / 20 |
+| dark | route | off | 0.44 → 0.87 | 0.89 → 0.92 | 0.53 → 1.00 | 2.6 | 5.6 s | 2 | 27 / 0 |
+| dark | hide | off | 0.44 → 0.87 | 0.89 → 0.92 | 0.51 → 1.00 | 2.7 | 6.6 s | 20 | 27 / 0 |
+| dark | switch | off | 0.44 → 0.87 | 0.09 → 0.65 | 0.53 → 1.00 | 1.6 | 3.8 s | 4 | 27 / 0 |
+| dark | route | on | 0.44 → 0.73 | 0.74 → 0.76 | 0.50 → 1.00 | 1.5 | 5.2 s | 0 | 1 / 26 |
+| dark | hide | on | 0.44 → 0.73 | 0.74 → 0.76 | 0.47 → 1.00 | 1.4 | 5.7 s | 1 | 1 / 26 |
+| dark | switch | on | 0.44 → 0.73 | 0.21 → 0.58 | 0.50 → 1.00 | 1.0 | 3.7 s | 0 | 4 / 23 |
+| remembers | route | off | 0.44 → 0.90 | 0.91 → 0.94 | 0.44 → 1.00 | 4.4 | 3.7 s | 16 | 27 / 0 |
+| remembers | hide | off | 0.44 → 0.90 | 0.91 → 0.94 | 0.45 → 1.00 | 5.3 | 3.1 s | 26 | 27 / 0 |
+| remembers | switch | off | 0.44 → 0.90 | 0.07 → 0.66 | 0.44 → 1.00 | 2.3 | 5.1 s | 15 | 27 / 0 |
+| remembers | route | on | 0.44 → 0.90 | 0.91 → 0.94 | 0.44 → 1.00 | 0.3 | 2.5 s | 0 | 0 / 27 |
+| remembers | hide | on | 0.44 → 0.90 | 0.91 → 0.94 | 0.44 → 1.00 | 0.3 | 2.5 s | 0 | 0 / 27 |
+| remembers | switch | on | 0.44 → 0.90 | 0.07 → 0.66 | 0.44 → 1.00 | 0.3 | 2.5 s | 2 | 0 / 27 |
 
 The scripted bots never hide from or flee a chase, so with captures on they are caught far more often than a person would be; the captures-off rows isolate learning.

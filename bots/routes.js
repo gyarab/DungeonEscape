@@ -45,7 +45,9 @@ export function findSeeds(difficulty, count = 8, from = 1) {
   for (let seed = from; out.length < count && seed < from + 400; seed++) {
     const L = generateDungeon({ seed, difficulty });
     const r = routesFor(L);
-    if (r && r.split && r.hide && r.shared < 0.35 && Math.max(r.a.length, r.b.length) / Math.min(r.a.length, r.b.length) < 1.6) out.push(seed);
+    // the split must be a real junction: not the key cell where one escape simply turns back
+    const realSplit = r?.split && r.split.a !== r.split.prev && r.split.b !== r.split.prev;
+    if (r && realSplit && r.hide && r.shared < 0.35 && Math.max(r.a.length, r.b.length) / Math.min(r.a.length, r.b.length) < 1.6) out.push(seed);
   }
   return out;
 }

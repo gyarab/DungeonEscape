@@ -2,7 +2,7 @@
 
 A first-person 3D escape game in the browser. Find the gold key, get back to the exit, and survive creatures that **learn how you run**: the turns you take, where you hide, when you sprint and which gear you use. Every escape and every capture teaches them, and the next attempt they wait where you usually go.
 
-Plain HTML, CSS and JavaScript modules with a vendored copy of three.js. No build step, no install. Everything but the shared weekly dungeon works offline; your progress and your creatures' memory stay on your device. `PROMPT.md` is the living specification the game is built from.
+Plain HTML, CSS and JavaScript modules with a vendored copy of three.js. No build step, no install. Everything but the shared weekly dungeon works offline; your progress and your creatures' memory stay on your device.
 
 ## Play
 

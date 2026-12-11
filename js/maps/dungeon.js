@@ -105,7 +105,9 @@ function tryBuild(rs, W, H, F, layout, preset) {
 
   // 8. optional shortcuts: bronze-key door and a lever-opened secret passage
   const sr = rs.get('shortcuts');
-  const entities = [];
+  const entities = [{ kind: 'key', cell: key }];
+  // room doorways get wooden doors (wedges work in them, closed doors block sight)
+  for (const r of rooms) for (const d of roomDoors(level, r)) if (level.type[d.cell] === T.FLOOR && !reserved.has(d.cell)) level.type[d.cell] = T.DOOR;
   const locked = pickShortcut(level, sr, reserved, 1);
   if (locked) {
     level.type[locked.wall] = T.LOCKED;

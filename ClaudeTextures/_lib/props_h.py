@@ -7,7 +7,7 @@ import numpy as np
 import bpy
 import ctlib as C
 from props_c import Joinery, OAK, GREY
-from props_d import block, low_box, stone_mat, chip, RUBBLE, BASALT
+from props_d import block, low_box, stone_mat, chip, co_get, co_set, RUBBLE, BASALT
 from props_e import Metal, brass_mat, flat_mat, steel_mat
 
 R = math.radians
@@ -165,11 +165,22 @@ def arch(name='stone-arch', pal=RUBBLE, pointed=False, seed=3):
     rng = np.random.default_rng(seed)
     his, lows = [], []
 
-    def stone(size, loc, rot=(0, 0, 0)):
+    def stone(size, loc, rot=(0, 0, 0), r_mid=None):
+        """A block; with r_mid, a wedge stone of a ring of that mid radius (size[0] is its length on
+        the outside of the ring), so the joints close on the underside of the arch too."""
         k = len(his)
-        b = block(size, loc, seed * 10 + k, edge=0.012, bev=0.007, rot=rot)
-        his.append(b)
-        lows.append(low_box(size, loc, rot, chamfer=0.006))
+        if r_mid is None:
+            his.append(block(size, loc, seed * 10 + k, edge=0.012, bev=0.007, rot=rot))
+            lows.append(low_box(size, loc, rot, chamfer=0))
+            return
+        for ob, tgt in ((block(size, (0, 0, 0), seed * 10 + k, edge=0.012, bev=0.007), his), (low_box(size, (0, 0, 0), chamfer=0), lows)):
+            p = co_get(ob)
+            p[:, 0] *= (r_mid + p[:, 2]) / (r_mid + size[2] / 2)
+            co_set(ob, p)
+            ob.rotation_euler = rot
+            ob.location = loc
+            C.apply_tf(ob)
+            tgt.append(ob)
     pw = 0.125
     spring = 1.52
     z = 0.0
@@ -182,21 +193,21 @@ def arch(name='stone-arch', pal=RUBBLE, pointed=False, seed=3):
         spring = 1.4
         rr = 1.72 * ri
         amax = math.acos((rr - ri) / rr)
-        ln = amax * (rr + t / 2) / 4.4
+        ln = amax * (rr + t) / 4.4 * 0.985
         for side in (-1, 1):
             for k in range(4):
                 a = amax * (k + 0.5) / 4.4
                 x, zz = -side * (rr - ri) + side * (rr + t / 2) * math.cos(a), spring + (rr + t / 2) * math.sin(a)
-                stone((ln, D + rng.uniform(-0.01, 0.0), t), (x, 0, zz), (0, side * (math.pi / 2 - a), 0))
-        stone((ln * 1.25, D + 0.03, t + 0.09), (0, 0, spring + rr * math.sin(amax) + t / 2 - 0.05))     # deep enough to close the point from below
+                stone((ln, D + rng.uniform(-0.01, 0.0), t), (x, 0, zz), (0, side * (math.pi / 2 - a), 0), r_mid=rr + t / 2)
+        stone((ln * 1.1, D + 0.03, t + 0.09), (0, 0, spring + rr * math.sin(amax) + t / 2 - 0.05))     # deep enough to close the point from below
     else:
         n = 9
-        ln = math.pi * (ri + t / 2) / n * 1.02
+        ln = math.pi * (ri + t) / n * 0.985
         for k in range(n):
             a = math.pi * (k + 0.5) / n
             key = k == n // 2
             stone((ln, D + (0.03 if key else rng.uniform(-0.01, 0.0)), t + (0.04 if key else 0.0)),
-                  (-(ri + t / 2) * math.cos(a), 0, spring + (ri + t / 2) * math.sin(a) + (0.012 if key else 0.0)), (0, a - math.pi / 2, 0))
+                  (-(ri + t / 2) * math.cos(a), 0, spring + (ri + t / 2) * math.sin(a) + (0.012 if key else 0.0)), (0, a - math.pi / 2, 0), r_mid=ri + t / 2)
     hi = C.join(his, 'hi-arch')
     chip(hi, [((-(W / 2 - pw), -D / 2, 1.1), 0.07, 0.02), ((W / 2 - pw, -D / 2, 0.5), 0.06, 0.018), ((0.1, -D / 2, spring + ri), 0.05, 0.016)], seed)
     hi.data.materials.append(stone_mat(name + '-stone', pal, bump=3.0, seed=float(seed), moss=0.5, dirt=0.3, cracks=1.0, lichen=0.4))

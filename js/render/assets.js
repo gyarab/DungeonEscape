@@ -39,7 +39,7 @@ function parseMesh(buffer) {
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
     g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
-    parts.push({ name: p.name, geometry: g, pivot: p.pivot });
+    parts.push({ name: p.name, geometry: g, pivot: p.pivot, parent: p.parent });
   }
   return parts;
 }
@@ -99,7 +99,7 @@ export function loadModel(name, opts = {}) {
         if (heading) v3.applyAxisAngle(new THREE.Vector3(0, 1, 0), heading);
         if (name === 'skeleton') v3.applyAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 2);
         v3.sub(center).multiply(new THREE.Vector3(sx, sy, sz)); v3.y += lift;
-        out.parts[p.name] = { geometry: g, pivot: v3 };
+        out.parts[p.name] = { geometry: g, pivot: v3, parent: p.parent };
       }
       return out;
     } catch (e) {

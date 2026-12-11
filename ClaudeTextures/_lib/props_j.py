@@ -64,11 +64,13 @@ def walkway_end(name='walkway-end'):
     """Where the walkway meets a landing: half a deck and two open treads down to the floor."""
     m = iron(name, 73)
     _deck(m, 0.5, 0.8, x0=-0.25)
-    for k, (x, z) in enumerate(((0.12, DECK * 2 / 3), (0.36, DECK / 3))):
-        m.plate((0.22, 0.76, 0.012), (x, 0, z - 0.02), lo=False, layer='dark')
-        m.plate((0.22, 0.78, 0.03), (x, 0, z - 0.015), bev=0.003)
-        for j in range(5):
-            m.plate((0.006, 0.7, 0.02), (x - 0.08 + 0.04 * j, 0, z - 0.008), lo=False, bev=0.001)
+    for k, (x, z) in enumerate(((0.12, DECK * 2 / 3), (0.36, DECK / 3))):                        # two treads of the same grating
+        m.plate((0.2, 0.74, 0.008), (x, 0, z - 0.026), lo=False, layer='dark')
+        for sx in (-1, 1):
+            m.plate((0.02, 0.78, 0.035), (x + sx * 0.1, 0, z - 0.0175), lo=False, bev=0.002)
+        for i in range(22):
+            m.plate((0.18, 0.006, 0.026), (x, -0.36 + 0.72 * i / 21, z - 0.013), lo=False, bev=0.001)
+        m._lo(C.box('lo-tread', (0.22, 0.78, 0.035), (x, 0, z - 0.0175)), 0)
     for sy in (-1, 1):                                                                           # stringers
         m.rod([(0.0, sy * 0.39, DECK - 0.03), (0.5, sy * 0.39, 0.02)], 0.018, lo=4, layer='paint', flat=0.35)
     m.finish(cage=0.01, ray=0.025, ao_dist=0.15)

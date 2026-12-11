@@ -69,7 +69,7 @@ function parseObj(text) {
   return { pos, uv, nor, count: pos.length / 3 };
 }
 function writeMesh(parts, out) {
-  const header = { format: 'DEM1', parts: parts.map(p => ({ name: p.name, count: p.mesh.count, pivot: p.pivot ?? null })) };
+  const header = { format: 'DEM1', parts: parts.map(p => ({ name: p.name, count: p.mesh.count, pivot: p.pivot ?? null, ...(p.parent ? { parent: p.parent } : {}) })) };
   let json = Buffer.from(JSON.stringify(header));
   const pad = (4 - (json.length % 4)) % 4;
   json = Buffer.concat([json, Buffer.alloc(pad, 32)]);
@@ -141,7 +141,7 @@ function syncModels() {
       const pivots = JSON.parse(fs.readFileSync(partsJson, 'utf8'));
       for (const p of partFiles) {
         const f = path.join(dir, `${name}-${p}.obj`);
-        if (fs.existsSync(f)) parts.push({ name: p, mesh: parseObj(fs.readFileSync(f, 'utf8')), pivot: pivots[p]?.pivot ?? pivots[p] });
+        if (fs.existsSync(f)) parts.push({ name: p, mesh: parseObj(fs.readFileSync(f, 'utf8')), pivot: pivots[p]?.pivot ?? pivots[p], parent: pivots[p]?.parent });
       }
     }
     writeMesh(parts, path.join(outDir, entry.files.mesh));

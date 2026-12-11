@@ -294,22 +294,39 @@ def part_id(ob, value):
     at.data.foreach_set('value', np.full(len(me.polygons), value, np.int32))
 
 
+def seg_id(ob, value):
+    """Face attribute 'seg': which segment of a jointed part a face belongs to (thigh 0, shin 1, foot 2)."""
+    me = ob.data
+    at = me.attributes.get('seg') or me.attributes.new('seg', 'INT', 'FACE')
+    at.data.foreach_set('value', np.full(len(me.polygons), value, np.int32))
+
+
 def export_parts(low, name, d, parts, cap=False):
-    """parts: {suffix: (part id, pivot)}. Writes <name>-<suffix>.obj for each, sharing the model's
-    textures, with the pivot (hinge, axle) moved to the origin, and <name>-parts.json with each
-    pivot in the full model's OBJ coordinates (x right, y up, z toward the viewer of the export)."""
+    """parts: {suffix: (part id, pivot)} or (part id, pivot, segment, parent). Writes
+    <name>-<suffix>.obj for each, sharing the model's textures, with the pivot (hinge, axle, joint)
+    moved to the origin, and <name>-parts.json with each pivot in the full model's OBJ coordinates
+    (x right, y up, z toward the viewer of the export). A part with a segment is one bone of a
+    jointed limb: 'parent' names the part it hangs from, and its pivot relative to that parent is
+    the difference of the two pivots."""
     import json
+    info = {}
+    for k, v in parts.items():
+        p = v[1]
+        info[k] = {'file': f'{name}-{k}.obj', 'pivot': [round(p[0], 4), round(p[2], 4), round(-p[1], 4)]}
+        if len(v) > 3 and v[3]:
+            info[k]['parent'] = v[3]
     with open(os.path.join(d, f'{name}-parts.json'), 'w') as fh:
-        json.dump({k: {'file': f'{name}-{k}.obj', 'pivot': [round(p[0], 4), round(p[2], 4), round(-p[1], 4)]}
-                   for k, (i, p) in parts.items()}, fh, indent=1)
-    for suffix, (pid, pivot) in parts.items():
+        json.dump(info, fh, indent=1)
+    for suffix, v in parts.items():
+        pid, pivot, seg = v[0], v[1], (v[2] if len(v) > 2 else None)
         c = low.copy()
         c.data = low.data.copy()
         bpy.context.scene.collection.objects.link(c)
         bm = bmesh.new()
         bm.from_mesh(c.data)
         lay = bm.faces.layers.int['part']
-        bmesh.ops.delete(bm, geom=[f for f in bm.faces if f[lay] != pid], context='FACES')
+        sl = bm.faces.layers.int.get('seg') if seg is not None else None
+        bmesh.ops.delete(bm, geom=[f for f in bm.faces if f[lay] != pid or (sl is not None and f[sl] != seg)], context='FACES')
         if cap:     # a part cut out of a one-piece skin: close the cut so nothing is seen through it
             uvl = bm.loops.layers.uv.active
             rim = {l.vert.index: l[uvl].uv.copy() for f in bm.faces for l in f.loops if any(e.is_boundary for e in l.vert.link_edges)}

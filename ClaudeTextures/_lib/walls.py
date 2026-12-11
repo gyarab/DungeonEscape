@@ -16,7 +16,7 @@ def coords(size):
 
 
 def masonry(size, seed, course, length, mortar, relief, bevel, wobble, slope=0.04, corner=(0.006, 0.025),
-            tooling=0.0004, jumpers=3, bounds=None, wrap_y=False, edge_joint=True, chip=0.009, warp=0.0):
+            tooling=0.0004, jumpers=3, bounds=None, wrap_y=False, edge_joint=True, chip=0.009, warp=0.0, relay=None, relay_zone=0.17):
     """Irregular coursed blocks, periodic in x. Each block gets chisel facets (min of tilted planes),
     its own depth, corner radius, bevel and tooling direction. A few 'jumper' blocks span two courses
     so the bed joints are not unbroken stripes. Every second course has a joint on the tile edge.
@@ -24,7 +24,9 @@ def masonry(size, seed, course, length, mortar, relief, bevel, wobble, slope=0.0
     (floors). edge_joint=False staggers every course so no joints line up on the tile edge (brick).
     length may be a function rng -> length (brick bond with headers). chip: depth of the edge chips.
     warp: bends the whole layout by this many metres so joints wander and blocks go out of square.
-    Returns a dict of fields on the texture grid."""
+    relay: an int relays the stones of every course differently while keeping the courses and
+    every joint within relay_zone of the panel edge (so also the stones that cross it): a relaid
+    panel still meets the original (walls only). Returns a dict of fields on the texture grid."""
     lx, ly = size
     rng = np.random.default_rng(seed)
     X, Y = coords(size)
@@ -55,6 +57,24 @@ def masonry(size, seed, course, length, mortar, relief, bevel, wobble, slope=0.0
             cuts.append(cuts[-1] + (length(rng) if callable(length) else rng.uniform(*length)))
         cuts = np.array(cuts) * lx / cuts[-1]
         off = 0.0 if c % 2 == 0 and edge_joint and not wrap_y else rng.uniform(0.25, 0.75) * lx
+        if relay is not None:
+            r2 = np.random.default_rng(relay * 1000 + c)
+            draw = lambda: length(r2) if callable(length) else r2.uniform(*length)
+            edge = (-off) % lx                                   # where the panel edge falls in this course
+            cu = np.unique(np.round((cuts - edge) % lx, 6))      # the joints, measured from the edge
+            a_ = cu[cu >= relay_zone].min()                      # the first and last joints that stay
+            b_ = cu[cu <= lx - relay_zone].max()
+            keep = set(cu[(cu <= a_) | (cu >= b_)].tolist())
+            u0 = float((0.0 - edge) % lx)                        # the course's own seam has to remain a joint
+            marks = [a_] + ([u0] if a_ + 0.05 < u0 < b_ - 0.05 else []) + [b_]
+            for lo_, hi_ in zip(marks[:-1], marks[1:]):          # lay each stretch between kept joints afresh
+                ls = []
+                while sum(ls) < hi_ - lo_:
+                    ls.append(draw())
+                if len(ls) > 1 and sum(ls) - (hi_ - lo_) > ls[-1] / 2:
+                    ls.pop()
+                keep |= set((lo_ + np.cumsum(ls)[:-1] * (hi_ - lo_) / sum(ls)).tolist()) | {lo_, hi_}
+            cuts = np.unique(np.round(np.concatenate([(np.array(sorted(keep)) + edge) % lx, [0.0, lx]]), 6))
         xr = (X[m] - off) % lx
         k = np.clip(np.searchsorted(cuts, xr, side='right') - 1, 0, len(cuts) - 2)
         dx[m] = np.minimum(xr - cuts[k], cuts[k + 1] - xr)
@@ -172,7 +192,7 @@ def stone_wall(size, seed, pal, mortar_col, moss, soot, damp, dust=0.05, grime=1
 
 
 def flagstones(size, seed, n=11, mortar=0.007, relief=0.006, bevel=(0.008, 0.02), wobble=0.004, slope=0.02,
-               tooling=0.0, relax=2, pairs=0):
+               tooling=0.0, relax=2, pairs=0, relay=None):
     """Irregular polygonal paving that tiles in both directions: a relaxed Voronoi layout on the torus.
     pairs: extra stones set close beside others, which gives long straight shared edges and odd
     sizes, like slabs that broke in two, instead of an even honeycomb."""
@@ -199,6 +219,10 @@ def flagstones(size, seed, n=11, mortar=0.007, relief=0.006, bevel=(0.008, 0.02)
     for k in range(pairs):
         a, r = rng.uniform(0, 2 * np.pi), rng.uniform(0.09, 0.14)
         P = np.vstack([P, (P[k * n // max(pairs, 1)] + (r * np.cos(a), r * np.sin(a))) % (lx, ly)])
+    if relay is not None:            # a variant for wall panels: stones near the side edges stay, the middle is laid afresh
+        r2 = np.random.default_rng(relay)
+        mid_ = (P[:, 0] > 0.32 * lx) & (P[:, 0] < 0.68 * lx)
+        P[mid_] = np.stack([r2.uniform(0.36, 0.64, mid_.sum()) * lx, r2.random(mid_.sum()) * ly], 1)
     n = len(P)
     d1 = np.full(sh, 1e9)
     sid = np.zeros(sh, int)
@@ -358,7 +382,7 @@ def crypt_wall():
     build_wall('crypt-wall', H, col, rough, size)
 
 
-def crypt_wall_variant(name, wseed):
+def crypt_wall_variant(name, wseed, relay=None):
     """The dungeon wall again with the same stones in the same places (so every joint still meets
     its neighbour) but different stone tints, stains, damp and moss. Within 4 cm of the panel
     edge it is the original wall exactly, so variants and the original can be mixed freely."""
@@ -368,7 +392,7 @@ def crypt_wall_variant(name, wseed):
     kw = dict(moss=0.95, soot=0.7, damp=0.85, course=(0.13, 0.24), length=(0.2, 0.4), mortar=0.0035, relief=0.013,
               bevel=(0.003, 0.008), wobble=0.003)
     H0, c0, r0 = stone_wall(size, 7, pal, (0.011, 0.0105, 0.0095), **kw)
-    H1, c1, r1 = stone_wall(size, 7, pal, (0.011, 0.0105, 0.0095), wseed=wseed, **kw)
+    H1, c1, r1 = stone_wall(size, 7, pal, (0.011, 0.0105, 0.0095), wseed=wseed, relay=relay, **kw)
     X, Y = coords(size)
     w = C.sstep(0.04, 0.16, np.minimum(X, size[0] - X))
     build_wall(name, H0 * (1 - w) + H1 * w, c0 * (1 - w[..., None]) + c1 * w[..., None], r0 * (1 - w) + r1 * w, size)
@@ -405,8 +429,10 @@ def castle_floor():
     build_floor('floor', H, col, rough, size)
 
 
-def castle_wall():
-    """Castle cellar wall: old hand-made brick in pale lime mortar on a two-course stone plinth."""
+def _castle(wseed=None):
+    """Castle cellar wall: old hand-made brick in pale lime mortar on a two-course stone plinth.
+    wseed: same bricks, other tints and weathering (a panel variant)."""
+    ws = 51 if wseed is None else wseed
     size = (1.0, 2.12)
     lx, ly = size
     top = 0.43                                    # top of the plinth
@@ -417,17 +443,18 @@ def castle_wall():
     bb[-1] = max(bb[-1], ly + 0.02)
     bb = [top - 0.07 * k for k in range(6, 0, -1)] + bb
     brick_len = lambda r: (0.112 if r.random() < 0.2 else 0.236) * r.uniform(0.96, 1.04)
-    fb = masonry(size, 51, course=None, length=brick_len, mortar=0.0055, relief=0.005, bevel=(0.001, 0.003),
+    rl = dict(relay=None if wseed is None else 1, relay_zone=0.08)
+    fb = masonry(size, 51, course=None, length=brick_len, **rl, mortar=0.0055, relief=0.005, bevel=(0.001, 0.003),
                  wobble=0.0016, slope=0.02, corner=(0.002, 0.005), tooling=0.0, jumpers=0, bounds=bb, edge_joint=False,
                  chip=0.005)
     fs = masonry(size, 52, course=None, length=(0.3, 0.52), mortar=0.004, relief=0.012, bevel=(0.004, 0.01),
-                 wobble=0.003, jumpers=0, bounds=[-0.02, 0.2, top, 0.7, ly + 0.02])
+                 wobble=0.003, jumpers=0, bounds=[-0.02, 0.2, top, 0.7, ly + 0.02], **rl)
     bricks = [(0.024, 0.014, 0.011), (0.037, 0.02, 0.014), (0.03, 0.018, 0.015), (0.043, 0.026, 0.018),
               (0.013, 0.01, 0.011), (0.03, 0.019, 0.021), (0.04, 0.03, 0.022)]
-    cb = tint_blocks(fb, size, 51, bricks, (0.07, 0.062, 0.048), dark_share=0.3, dust=0.03, strata=0.0,
+    cb = tint_blocks(fb, size, ws, bricks, (0.07, 0.062, 0.048), dark_share=0.3, dust=0.03, strata=0.0,
                      spread=(0.75, 1.2), dark=(0.35, 0.6))
     stones = [(0.03, 0.03, 0.028), (0.042, 0.039, 0.034), (0.035, 0.035, 0.034), (0.046, 0.041, 0.034)]
-    cs = tint_blocks(fs, size, 52, stones, (0.03, 0.027, 0.023), dark_share=0.2, dust=0.03)
+    cs = tint_blocks(fs, size, ws + 1, stones, (0.03, 0.027, 0.023), dark_share=0.2, dust=0.03)
     # spalled bricks: the fired face has flaked off a few of them, leaving a rough, paler hollow
     brng = np.random.default_rng(53)
     spall = (brng.random(fb['ns']) < 0.09)[fb['sid']] * C.sstep(-0.6, 0.4, C.fbm(fb['H'].shape, size, 2.0, 5, 60, seed=54)) * fb['prof']
@@ -443,14 +470,28 @@ def castle_wall():
     prof = fb['prof'] * m + fs['prof'] * (1 - m)
     crack = fb['crack'] * m + fs['crack'] * (1 - m)
     pits = fb['pits'] * m + fs['pits'] * (1 - m)
-    H, col, rough = weather(H, col, prof, size, 51, moss=0.4, soot=0.85, damp=0.7, grime=1.0, crack=crack,
+    H, col, rough = weather(H, col, prof, size, ws, moss=0.4, soot=0.85, damp=0.7, grime=1.0, crack=crack,
                             pits=pits, salt=0.2, rough0=0.95, wet_rough=0.8, edge_light=0.03, runs=0.2, streaks=0.15,
                             joint_moss=0.45)
-    build_wall('wall', H, col, rough, size)
+    return H, col, rough, size
 
 
-BUILD = {'crypt-wall-b': lambda: crypt_wall_variant('crypt-wall-b', 107), 'crypt-wall-c': lambda: crypt_wall_variant('crypt-wall-c', 207),
-         'crypt-wall': crypt_wall, 'crypt-floor': crypt_floor, 'floor': castle_floor, 'wall': castle_wall}
+def panel(name, make, wseed=None, blend=(0.04, 0.16)):
+    """Build a wall panel from make(wseed) -> (H, col, rough, size). With wseed it is a variant:
+    the same stones with other weathering, equal to the original within 4 cm of its side edges so
+    the two can stand side by side."""
+    H, col, rough, size = make()
+    if wseed is not None:
+        H1, c1, r1, _ = make(wseed)
+        X, Y = coords(size)
+        w = C.sstep(blend[0], blend[1], np.minimum(X, size[0] - X))
+        H, col, rough = H * (1 - w) + H1 * w, col * (1 - w[..., None]) + c1 * w[..., None], rough * (1 - w) + r1 * w
+    build_wall(name, H, col, rough, size)
+
+
+BUILD = {'crypt-wall-b': lambda: crypt_wall_variant('crypt-wall-b', 107, 1), 'crypt-wall-c': lambda: crypt_wall_variant('crypt-wall-c', 207, 2),
+         'crypt-wall': crypt_wall, 'crypt-floor': crypt_floor, 'floor': castle_floor, 'wall': lambda: panel('wall', _castle),
+         'wall-b': lambda: panel('wall-b', _castle, 151, (0.02, 0.07)), 'wall-c': lambda: panel('wall-c', _castle, 251, (0.02, 0.07))}
 
 
 if __name__ == '__main__':

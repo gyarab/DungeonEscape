@@ -70,23 +70,25 @@ def castle_ceiling():
     W.build_floor('castle-ceiling', H - H.min(), col, rough, size)
 
 
-def _rock(size, seed, relief, ledge=0.012, tilt=0.06):
+def _rock(size, seed, relief, ledge=0.012, tilt=0.06, relay=None):
     """Fractured rock face: irregular blocks, each broken on its own tilted plane and standing
     more or less proud, hairline fractures between them, big swells behind. Tiles both ways.
     (ledge and tilt are kept for the callers; contour-line bedding read as wood grain.)"""
     X, Y = W.coords(size)
     fb = _fb(X.shape, size)
     f = W.flagstones(size, seed, n=max(6, int(round(9 * size[0] * size[1]))), mortar=0.002, relief=relief * 0.7, bevel=(0.004, 0.016), wobble=0.007,
-                     slope=6.0 * relief, tooling=0.0, relax=1, pairs=3)
+                     slope=6.0 * relief, tooling=0.0, relax=1, pairs=3, relay=relay)
     H = f['H'] + relief * 0.3 * fb(2.7, 1, 7, seed) + 0.0004 * fb(1.0, 80, 600, seed + 7)
     return X, Y, H, fb, 1 - f['prof'], f['crack']
 
 
-def cave_wall():
+def _cave(wseed=None):
     """Cave wall: dark bedded slate, the beds standing out as ledges, wet seams, rust and lime
     bleeding from the joints, moss where the floor keeps it damp."""
     size = (1.0, 2.12)
-    X, Y, H, fb, joint, part = _rock(size, 71, 0.04)
+    X, Y, H, fb0, joint, part = _rock(size, 71, 0.027, relay=None if wseed is None else 1)          # shallow enough for the panel mesh to follow: deeper, the bake misses and leaves flat tan patches
+    shift = 0 if wseed is None else wseed          # a variant keeps the rock and moves the stains, seeps, lime and moss
+    fb = lambda beta, k0, k1, seed, stretch=(1, 1): fb0(beta, k0, k1, seed + shift, stretch)
     mott = fb(2.0, 4, 200, 20)
     col = np.array((0.0105, 0.0112, 0.0125)) * ((0.8 + 0.25 * mott) * (1 + 0.06 * fb(0.8, 120, 500, 21)))[..., None]
     band = C.sstep(0.3, 1.5, fb(2.2, 1, 6, 22, (1, 5)))[..., None]                    # browner beds
@@ -105,7 +107,7 @@ def cave_wall():
     col = col * (1 - moss[..., None]) + mc * moss[..., None]
     col *= (1 - 0.5 * cav)[..., None]
     rough = np.clip(0.9 + 0.05 * mott - 0.32 * wet + 0.1 * moss, 0.5, 1)
-    W.build_wall('cave-wall', H - H.min(), col, rough, size)
+    return H - H.min(), col, rough, size
 
 
 def _cave_flat(name, seed, ceiling):
@@ -140,10 +142,12 @@ def _cistern(wseed=None):
     green and slick; a pale crust marks where the water stood; above it runs rust and moss."""
     size = (1.0, 2.12)
     pal = [(0.02, 0.023, 0.022), (0.03, 0.031, 0.028), (0.024, 0.028, 0.027), (0.034, 0.032, 0.027), (0.018, 0.021, 0.022)]
-    H, col, rough = W.stone_wall(size, 91, pal, (0.009, 0.009, 0.0085), moss=1.0, soot=0.3, damp=1.0, wseed=wseed,
+    H, col, rough = W.stone_wall(size, 91, pal, (0.009, 0.009, 0.0085), moss=1.0, soot=0.3, damp=1.0, wseed=wseed, relay=None if wseed is None else 1, edge_joint=False,     # no joints on the seam: they stacked into a column every metre
+                                
                                  course=(0.16, 0.28), length=(0.24, 0.48), mortar=0.004, relief=0.013, bevel=(0.003, 0.009), wobble=0.003)
     X, Y = W.coords(size)
-    fb = _fb(H.shape, size)
+    fb0 = _fb(H.shape, size)
+    fb = lambda beta, k0, k1, seed, stretch=(1, 1): fb0(beta, k0, k1, seed + (0 if wseed is None else wseed), stretch)     # the tide line, crust and rust runs differ on a variant
     line = 0.72 + 0.012 * fb(2.2, 2, 20, 1)
     under = C.sstep(line + 0.01, line - 0.03, Y)[..., None]
     algae = np.array((0.0035, 0.0065, 0.004)) * (0.7 + 0.5 * C.sstep(-1, 1, fb(1.4, 20, 200, 2)))[..., None]
@@ -182,12 +186,14 @@ def _tower(wseed=None):
     left by the builders' scaffold."""
     size = (1.0, 2.12)
     pal = [(0.03, 0.029, 0.026), (0.042, 0.039, 0.033), (0.035, 0.035, 0.033), (0.047, 0.042, 0.034), (0.026, 0.027, 0.026)]
-    H, col, rough = W.stone_wall(size, 101, pal, (0.014, 0.013, 0.011), moss=0.55, soot=0.25, damp=0.45, wseed=wseed,
+    H, col, rough = W.stone_wall(size, 101, pal, (0.014, 0.013, 0.011), moss=0.55, soot=0.25, damp=0.45, wseed=wseed, relay=None if wseed is None else 1, edge_joint=False,
+                                
                                  course=(0.2, 0.32), length=(0.3, 0.62), mortar=0.004, relief=0.012, bevel=(0.003, 0.009), wobble=0.003)
     X, Y = W.coords(size)
-    fb = _fb(H.shape, size)
+    fb0 = _fb(H.shape, size)
+    fb = lambda beta, k0, k1, seed, stretch=(1, 1): fb0(beta, k0, k1, seed + (0 if wseed is None else wseed), stretch)
     hole = np.zeros(H.shape)
-    for hx in ((0.27,) if wseed is None else ()):            # one hole, and only on the first panel: more reads as a row of pegs
+    for hx in ():                                            # no putlog hole: at this depth it reads as a dark sticker
         hole = np.maximum(hole, C.sstep(0.036, 0.03, np.maximum(wrapd(X - hx, size[0]), np.abs(Y - 1.38))))
     H = H - 0.012 * hole
     col = col * (1 - 0.93 * hole[..., None])
@@ -229,8 +235,9 @@ def _panel(name, make, wseed=None):
     W.build_wall(name, H, col, rough, size)
 
 
-BUILD = {'foundry-grating': foundry_grating, 'tower-wall': lambda: _panel('tower-wall', _tower), 'tower-wall-b': lambda: _panel('tower-wall-b', _tower, 311),
-         'cistern-wall-b': lambda: _panel('cistern-wall-b', _cistern, 313), 'crypt-ceiling': crypt_ceiling, 'castle-ceiling': castle_ceiling, 'cave-wall': cave_wall,
+BUILD = {'cave-wall': lambda: _panel('cave-wall', _cave), 'cave-wall-b': lambda: _panel('cave-wall-b', _cave, 500),
+         'foundry-grating': foundry_grating, 'tower-wall': lambda: _panel('tower-wall', _tower), 'tower-wall-b': lambda: _panel('tower-wall-b', _tower, 311),
+         'cistern-wall-b': lambda: _panel('cistern-wall-b', _cistern, 313), 'crypt-ceiling': crypt_ceiling, 'castle-ceiling': castle_ceiling,
          'cave-floor': lambda: _cave_flat('cave-floor', 75, False), 'cave-ceiling': lambda: _cave_flat('cave-ceiling', 79, True),
          'cistern-wall': lambda: _panel('cistern-wall', _cistern), 'cistern-floor': cistern_floor}
 

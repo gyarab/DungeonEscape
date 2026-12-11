@@ -147,11 +147,13 @@ agent against the references and fixed, but not yet seen by the user.
 | foundry-grating | walls_c | built, reviewed 2026-12-11, fixes applied | 1154 |
 | foundry-furnace, foundry-lift, transfer-gate | props_m | built, reviewed 2026-12-11, fixes applied | 268 / 420 / 504 |
 | puddle, bootprints, inspection-mirror | props_m | built, reviewed 2026-12-11, fixes applied | 80 / 112 / 228 |
-| worker | monsters | built, reviewed 2026-12-11, fixes applied | 16048 |
+| worker | monsters | reviewed, fixes applied; jointed limbs | 16820 |
 | crypt-wall-b, crypt-wall-c | walls | built, browser-checked mixed with crypt-wall; review pending | 1762 each |
 | tower-wall-b, cistern-wall-b | walls_c | built, browser-checked mixed with their originals; review pending | 1762 each |
-| hunter | monsters | detail and colour passes done at the user's request; verdict pending | 18086 |
-| lurker | monsters | same, with a stained sack over the head instead of a skull (pending) | 19110 |
+| wall-b, wall-c, service-concrete-b, service-concrete-c | walls, walls_b | built, browser-checked mixed with their originals; review pending | 1762 each |
+| cave-wall-b | walls_c | built, browser-checked mixed with cave-wall; review pending | 1762 |
+| hunter | monsters | user: "much better"; four reviews, fixes applied; jointed limbs (elbow, wrist, knee, ankle) | 18866 |
+| lurker | monsters | same; sack over the head, heavy slack body; jointed limbs | 19892 |
 
 Reviewer findings that became rules:
 - (2026-12-11 round, two reviewers, 84 models: 43 passed, 41 fixed.) A matt black never looks
@@ -170,8 +172,17 @@ Reviewer findings that became rules:
   than furniture, or they read as plastic.
 - A secret door must not have a frame; a pile must have height; a blank sheet needs its drawing
   visible at 2 m.
-- Not done from that round: the worker's face, the walkway-end treads, joints across the arch
-  soffits, a rounder look for the cave floor's wet shine.
+- Done later the same day: the worker's head, grating treads on walkway-end, and the arches:
+  their ring stones were boxes, which overlap on the underside and gape on top; `stone(...,
+  r_mid=)` in props_h now tapers each into a wedge (204 triangles per arch).
+- Second review of the three figures (2026-12-11): hunter 6.5/10, lurker 5 to 6.5, worker 6 far
+  and 3 close. Its points, applied the same day: claws uneven and bone-coloured, the hunter's
+  skull paler than anything else on it, its collar low on the neck, paler rags; the lurker's
+  head lying on its shoulder, uneven dim eyes, an off-white sack, purple hands and feet
+  (`livid` spheres in `skin_mat`), curled fingers, the cut rope down to the hip; the worker's
+  eyes sunk, nose and lips reduced, pale matt skin, blue suit, one flat bandage instead of
+  rings, creases broken up (even rings read as a tyre man), buttons instead of a hose.
+  Not done: the hunter's barrel ribs and waist, the lurker's feet.
 - Wood: 30-40% darker than first tried, greyer, matt, finer grain, dirt at the floor, dust on tops.
 - Glass is opaque in the game: near-black tinted body, very low roughness, thin dust film, liquid as
   a dark-to-light gradient with no marbling.
@@ -201,8 +212,11 @@ Panel variants: `crypt_wall_variant()` in walls.py builds crypt-wall-b and crypt
 same stones in the same places as the approved crypt-wall (so every joint meets its neighbour)
 but other tints, stains, damp and moss (`wseed` of `stone_wall`), blended back to the original
 within 4 cm of the panel edge. The three can be mixed panel by panel; the game has to pick one
-per panel. Preview: `?m=crypt-wall&mix=crypt-wall-b,crypt-wall-c`. The same trick will work for
-any `stone_wall` surface (cistern-wall, tower-wall); the brick `wall` and the cave need their own.
+per panel. Preview: `?m=crypt-wall&mix=crypt-wall-b,crypt-wall-c`. The same is done for
+cistern-wall-b and tower-wall-b (walls_c `_panel`), the brick wall-b and wall-c (walls.py
+`panel(name, make, wseed)`) and service-concrete-b and -c (walls_b; boards, fins and tie holes
+stay, spalls, paint and stains move) and cave-wall-b (walls_c; the rock stays, seeps, lime and
+moss move).
 
 Known limits, told to the user:
 - One 1 m panel repeated along a corridor can always be spotted when you look for it. A real cure
@@ -360,10 +374,90 @@ material goes).
 The wounded worker (`worker()` in monsters.py) is built like the monsters: one fused skin, limbs
 marked as parts (body, arm-l, arm-r, leg-l, leg-r), 0.62 x 0.46 x 1.72 m. Boiler suit, flat cap
 and boots are one material with sphere masks for skin, leather and wool (`worker_mat`); the
-stick, belt and leg bandage are gear. The face is crude; it is meant to be read at 2 m.
+stick, belt and leg bandage are gear. The head is a real skull (`skull_clay`, narrowed) with a
+jaw, cheeks, eyeballs under lids, nose, lips and ears added as clay. Lesson: a three-point neck
+whose middle point is not between its ends makes a lump beside the jaw.
 
 Every entry of MODEL_CHECKLIST.md now has a model. What is left is quality: the fresh-agent
 review of everything marked "review pending", then fixes.
+
+Review history of the figures and wall variants (2026-12-11), each round by a fresh reader:
+- Second review: hunter 6.5/10, lurker 5 to 6.5, worker 6 far and 3 close. Applied: uneven
+  claws, a paler skull, the collar low on the neck; the lurker's head lying on its shoulder, dim
+  uneven eyes, an off-white sack, purple hands and feet (`livid` spheres in `skin_mat`), curled
+  fingers; the worker's eyes sunk, smaller nose and lips, pale matt skin, blue suit, one flat
+  bandage instead of rings, creases broken up (even rings read as a tyre man), buttons.
+- Third review (a stricter reader: hunter 5/10, lurker 4 to 6, worker 5 far and 3 close).
+  Applied: hunter pelvis as a shallow basin, bent thin waist, hip crests as blades, thinner
+  ribs, dark horn claws (only the skull is ivory), smaller eye blotches, shorter teeth, a real
+  loincloth of paler rags; lurker sack with a half-matt brown-black soak (glossy read as a
+  helmet, fully matt washed out), 32-sided game mesh, a short crooked rope end, dry skin; worker
+  head larger, cap no wider than the head, slimmer neck, smaller hands, fist closed on the
+  stick, stronger blue.
+- Walls in the third review: no colour step between variants anywhere. Tells fixed: flat tan
+  patches on the cave wall (the bake missing where relief was too deep: 0.04 down to 0.027),
+  the tower's putlog hole (removed), the same rust streak under every concrete tie hole (now
+  varies per hole and per variant). Tells left: one small square stone on the crypt wall, the
+  cistern's identical waterline, and the joint layout itself beyond the first panel or two.
+- Still weak: the worker's lower face close up; hunter and lurker share tube limbs.
+- Working rules learned the hard way: after a chain of text replacements check the file was
+  written before building (a failed match aborts before the write); in the shell write
+  `check || exit 1` on its own line, because `check && wait; build` builds anyway; never run two
+  builds of one model at once.
+
+Fourth round (2026-12-11, after the user's go-ahead on the three open points):
+- Relaid wall variants: `masonry(..., relay=<int>)` in walls.py lays the stones of every course
+  afresh while keeping the courses, the stone that crosses the panel edge and every joint within
+  17 cm of it. crypt-wall-b and -c, tower-wall-b and cistern-wall-b are now relaid as well as
+  re-weathered and still mix with their originals without a seam. The relay keeps every joint
+  within `relay_zone` of the edge and fills each stretch between kept joints with new stones
+  scaled to fit, so it also works for brick: wall-b and wall-c use relay_zone 0.08 with a
+  narrower blend (`panel(..., blend=(0.02, 0.07))`). cave-wall-b uses `flagstones(relay=)`:
+  stones within a third of the width from each side stay, the middle is laid afresh. Only the
+  concrete is not relaid (its boards are regular; its tells were spalls and streaks).
+- Lurker: a heavy slack body (arm radii 0.082 to 0.036, thighs 0.125, a dropped belly) so its
+  outline is unlike the hunter's starved one.
+- Worker: thinner jaw line, small flat chin, no collar rolls.
+- None of this round has been reviewed.
+
+Fourth review (2026-12-11): hunter 6 far and 5 close, lurker 4.5 and 5.5, worker 6 and 3.5. Brick
+variants: clean, no readable repeat. On every other wall the repeat is now given away only by
+what sits on the seam itself, which all variants share. Rule: keep the seam strip bland.
+Applied: tower and cistern walls built with `edge_joint=False` (no joints on the seam; they
+stacked into a column) and their stains reseeded per variant; no concrete spalls within 5 cm of
+the seam, rust streaks of different lengths. Left: the crypt wall's narrow top-course stone at
+the seam (that panel is user-approved) and one crack junction on the cave seam. A real cure
+needs two kinds of edge and game logic to match them.
+Figures, applied: hunter body ashen grey with the skull the lightest value, matt dark claws
+(`horn_mat(gloss=)`), ten narrow rag strips; lurker without the black slaver on the belly, a
+darker gash so the teeth show at range, the right arm groping forward instead of flat on the
+wall, the sack's soak lower (round the mouth), the rope end down the back; worker deeper blue,
+whiter bandage, thicker stick. Not done: a larger head for the worker (its features are placed
+in fixed head coordinates), toes-down feet for the lurker, a carved skull for the hunter.
+Reviewers have contradicted each other on the worker's hands; do not chase every remark.
+
+Jointed limbs (user, 2026-12-11: "give for the monsters knees so I can animate them moving (same
+for hands)"). hunter, lurker and worker now export every limb twice: whole, as before
+(`<name>-arm-l.obj`, pivot at the shoulder), and as three bones with a joint between them:
+  arm-l-upper (pivot shoulder) > arm-l-fore (pivot elbow) > arm-l-hand (pivot wrist)
+  leg-l-thigh (pivot hip) > leg-l-shin (pivot knee) > leg-l-foot (pivot ankle or hock)
+and the same for -r (left and right are the figure's own). Each bone's OBJ has its joint at the
+origin and its cut ends closed. `<name>-parts.json` gives for each part `file`, `pivot` (in the
+whole model's OBJ coordinates: x right, y up, z to the front) and `parent`; a bone's place
+relative to its parent is its pivot minus the parent's pivot. To rig: one group per bone at
+that offset inside its parent's group, the bone's mesh inside it, then turn the groups. The
+front is +z, so a turn about x by a negative angle swings a limb forward. Claws, shackle,
+bandage and the worker's stick ride on the right bone. Use either the whole limbs or the bones,
+never both. Code: `seg_of()` and `split_parts()` in monsters.py (face attribute 'seg'),
+`export_parts()` in ctlib. Test in the preview: `?m=hunter&walk` animates a walk cycle,
+`&walk=<radians>` holds one phase (`rigged()` and `walk()` in preview.js show how to build the
+hierarchy in three.js). Walk mode opens on the 1.7 m view: from 3.3 m the user took it for
+static. `node _lib/live.mjs <url>` checks a page in real time (three frames 0.6 s apart and any
+script errors); `shot.sh` runs on fake time and cannot show animation. Triangles with the joint cuts: hunter 18866, lurker 19892, worker 16820.
+
+Gallery: `python3 _lib/gallery.py` writes `preview/gallery.html`, every model with its triangle
+count, parts and screenshots (open http://127.0.0.1:8137/ClaudeTextures/preview/gallery.html).
+Run it again after new screenshots.
 
 To do, in order:
 1. Get the user's verdict on the redesigned monsters and act on it.

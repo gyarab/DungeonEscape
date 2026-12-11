@@ -1,7 +1,7 @@
 // Game-condition preview for ClaudeTextures models.
 // Uses the game's own three.js build, and copies its fitting rules (js/local-art.js) and
 // lighting (js/render.js) so a model looks here the way it will in a corridor.
-//   ?m=<model>&v=a|b|c|d|h   optional: wall=<name> mix=<wall>,<wall> floorm=<name> theme=0..5 floor=0|1 clean (no caption)
+//   ?m=<model>&v=a|b|c|d|h   optional: walk (jointed models: animate the bones; walk=<radians> holds a phase) wall=<name> mix=<wall>,<wall> floorm=<name> theme=0..5 floor=0|1 clean (no caption)
 //   In the page: drag to orbit, wheel to zoom, keys 1-4 switch view, H = torch held in hand,
 //   L = light the torch / put it out (lit=1 starts lit), K = the player's own light on/off.
 //                          cam=x,y,z look=x,y,z bright=1
@@ -9,11 +9,12 @@ import * as T from '../../vendor/three.module.min.js';
 import {OBJLoader} from '../../vendor/OBJLoader.js';
 
 const q=new URLSearchParams(location.search);
-const name=q.get('m')||'crypt-wall', view=q.get('v')||'a';
+const name=q.get('m')||'crypt-wall', view=(q.get('v')||(q.has('walk')?'b':'a'));
 const placement={
   wall:[.997,2.12,.075,Math.PI/2],floor:[.997,.045,.997],
   'crypt-wall':[.997,2.12,.075,Math.PI/2],'crypt-floor':[.997,.045,.997],
   'service-concrete':[.997,2.12,.075,Math.PI/2],'service-tile':[.997,.045,.997],
+  'cave-wall-b':[.997,2.12,.11,Math.PI/2],'wall-b':[.997,2.12,.075,Math.PI/2],'wall-c':[.997,2.12,.075,Math.PI/2],'service-concrete-b':[.997,2.12,.075,Math.PI/2],'service-concrete-c':[.997,2.12,.075,Math.PI/2],
   'cistern-wall-b':[.997,2.12,.075,Math.PI/2],'tower-wall-b':[.997,2.12,.075,Math.PI/2],'crypt-wall-b':[.997,2.12,.075,Math.PI/2],'crypt-wall-c':[.997,2.12,.075,Math.PI/2],'cave-wall':[.997,2.12,.11,Math.PI/2],'cistern-wall':[.997,2.12,.075,Math.PI/2],'crypt-ceiling':[.997,.045,.997],'castle-ceiling':[.997,.045,.997],
   'cave-floor':[.997,.05,.997],'cave-ceiling':[.997,.053,.997],'cistern-floor':[.997,.045,.997],   // not in the game's table yet: same fit as the other panels
   'castle-table':[.68,.74,.57],'castle-chair':[.49,.94,.49],'castle-candle':[.075,.25,.075],
@@ -64,7 +65,7 @@ const lighting=[
 const wallMounts=new Set(['under-ornament','crypt-torch']);
 const burning=new Set(['crypt-torch']);   // models with an emissive map and a flame
 const glowing=new Set(['potion-speed','potion-invisible','crypt-bonfire','hunter','lurker','service-lamp','service-terminal','service-shutter-box','lantern','archive-relay','foundry-furnace']);   // models with a plain emissive map
-const isWallName=n=>['wall','crypt-wall','crypt-wall-b','crypt-wall-c','service-concrete','cave-wall','cistern-wall','cistern-wall-b','tower-wall','tower-wall-b'].includes(n);
+const isWallName=n=>['cave-wall-b','wall-b','wall-c','service-concrete-b','service-concrete-c','wall','crypt-wall','crypt-wall-b','crypt-wall-c','service-concrete','cave-wall','cistern-wall','cistern-wall-b','tower-wall','tower-wall-b'].includes(n);
 const isFloorName=n=>['floor','crypt-floor','service-tile','crypt-ceiling','castle-ceiling','cave-floor','cave-ceiling','cistern-floor','foundry-grating'].includes(n);
 const loader=new OBJLoader(), textures=new T.TextureLoader();
 const bust='?t='+(q.get('t')??Date.now());  // always fetch freshly baked files
@@ -106,7 +107,48 @@ async function load(name){
       if(name!=='key'&&name!=='service-key') geometry.translate(0,size.y*ratio/2,0);
     }
   }
-  return {parts,material,emissive,width:exact?w:size.x*ratio,depth:exact?d:size.z*ratio,height:exact?h:size.y*ratio,triangles};
+  // how a point of the OBJ ends up in the scene (used to place the bones of a jointed model)
+  const s=exact?[w/size.x,h/size.y,d/size.z]:[ratio,ratio,ratio], lift=exact?(isFloor?-.01:isWall?0:h/2):size.y*ratio/2;
+  const fit={scale:s,point:([x,y,z])=>[(x-center.x)*s[0],(y-center.y)*s[1]+lift,(z-center.z)*s[2]]};
+  return {parts,material,emissive,width:exact?w:size.x*ratio,depth:exact?d:size.z*ratio,height:exact?h:size.y*ratio,triangles,fit};
+}
+// A jointed model: <name>-parts.json lists bones (file, pivot, parent). Each bone's OBJ has its
+// joint at the origin, so a bone is a group placed at its joint, relative to its parent's joint.
+async function rigged(name,asset){
+  const info=await fetch(`../${name}/${name}-parts.json${bust}`).then(r=>r.ok?r.json():null).catch(()=>null);
+  if(!info) return null;
+  const bones={}, root=new T.Group(), names=Object.keys(info).filter(k=>k==='body'||/-(upper|fore|hand|thigh|shin|foot)$/.test(k));
+  if(names.length<2) return null;
+  await Promise.all(names.map(async k=>{
+    const model=await loader.loadAsync(`../${name}/${info[k].file}${bust}`), group=new T.Group();
+    model.traverse(o=>{ if(o.isMesh){ o.geometry.scale(...asset.fit.scale); group.add(new T.Mesh(o.geometry,asset.material)); } });
+    bones[k]=group;
+  }));
+  const at=k=>asset.fit.point(info[k].pivot);
+  for(const k of names){
+    const parent=info[k].parent&&bones[info[k].parent], a=at(k), b=parent?at(info[k].parent):[0,0,0];
+    bones[k].position.set(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+    (parent||root).add(bones[k]);
+  }
+  root.userData.bones=bones;
+  return root;
+}
+// A walk cycle to test the joints: phase in radians. Front of the model is +z, so swinging a
+// leg forward is a negative turn about x.
+function walk(bones,phase){
+  const s=Math.sin, bend=a=>.5+.5*s(a);
+  for(const [side,ph] of [['l',phase],['r',phase+Math.PI]]){
+    const b=k=>bones[`${k}-${side}`]||{rotation:{}};
+    b('leg').rotation;   // (whole-limb parts are not part of the rig)
+    const g=n=>bones[n]||{rotation:{}};
+    g(`leg-${side}-thigh`).rotation.x=-.62*s(ph);
+    g(`leg-${side}-shin`).rotation.x=.95*bend(ph+2.2);
+    g(`leg-${side}-foot`).rotation.x=-.4*bend(ph+2.2)+.15*s(ph);
+    g(`arm-${side}-upper`).rotation.x=.55*s(ph);
+    g(`arm-${side}-fore`).rotation.x=-.8*bend(ph+.6);
+    g(`arm-${side}-hand`).rotation.x=.3*s(ph*2);
+  }
+  if(bones.body) bones.body.parent.position.y=(bones.body.parent.userData.y0??(bones.body.parent.userData.y0=bones.body.parent.position.y))+.012*s(phase*2);
 }
 function instance(asset,x,y,z,yaw=0){
   const group=new T.Group();
@@ -173,7 +215,9 @@ async function build(){
   };
   if(kind==='prop'){  // against the dead-end wall, so it can be judged from walking distance
     const px=.5, pz=.5-(.48-subject.depth/2);
-    scene.add(instance(subject,px,.012,pz,+(q.get('yaw')??0)));   // &yaw= turns the prop (radians)
+    const rig=q.has('walk')?await rigged(name,subject):null;      // &walk : bend the joints in a walk cycle; &walk=<radians> holds one phase
+    if(rig){ rig.position.set(px,.012,pz); rig.rotation.y=+(q.get('yaw')??0); scene.add(rig); stage.rig=rig; }
+    else scene.add(instance(subject,px,.012,pz,+(q.get('yaw')??0)));   // &yaw= turns the prop (radians)
     const c=[px,subject.height*.55,pz];
     views.prop={a:[[.5,1.48,3.3],c],b:[[.2,1.48,1.75],c],c:[[.66,.95,1.5],c],d:[[.5,1.48,1.05],c]};
     // small things: a is still the walking view, the others come down to them
@@ -304,8 +348,13 @@ build().then(async subject=>{
   if(view!=='h') controls(target);
   const animate=burning.has(name)&&stage.model?await kindle(subject):null;
   const note=document.getElementById('note');
-  if(note&&!q.has('clean')) note.textContent=`${name} · ${subject.triangles} triangles · view ${view} · drag to look around, wheel to zoom, keys 1-4 change view`
+  if(note&&!q.has('clean')) note.textContent=`${name} · ${subject.triangles} triangles · view ${view} · drag to look around, wheel to zoom, keys 1-4 change view`+(stage.rig?' · walk test: joints animated':'')
     +(wallMounts.has(name)?', H = held in hand':'')+(animate?', L = light / put out'+(view==='h'?'':', K = your own light on/off'):'');
+  if(stage.rig){
+    const bones=stage.rig.userData.bones, fixed=q.get('walk');
+    if(fixed!==''&&fixed!==null&&!isNaN(+fixed)&&fixed!=='1'){ walk(bones,+fixed); }
+    else { const t0=performance.now(); const step=now=>{ walk(bones,(now-t0)/1000*4.2); frame(); requestAnimationFrame(step); }; requestAnimationFrame(step); }
+  }
   frame();
   if(animate){
     let last=performance.now();

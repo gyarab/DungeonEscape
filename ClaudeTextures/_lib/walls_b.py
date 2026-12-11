@@ -15,7 +15,7 @@ def wrapd(a, period):
     return np.minimum(a, period - a)
 
 
-def concrete():
+def _concrete(wseed=None):
     """Old poured concrete: the marks of the shuttering boards, fins where grout leaked between
     them, tie-rod holes weeping rust, air pockets and hairline cracks. The lower wall was painted
     in works green long ago and the paint is coming away in sheets."""
@@ -24,7 +24,8 @@ def concrete():
     X, Y = W.coords(size)
     sh = X.shape
     rng = np.random.default_rng(71)
-    fb = lambda beta, k0, k1, seed, stretch=(1, 1): C.fbm(sh, size, beta, k0, k1, stretch=stretch, seed=seed)
+    shift = 0 if wseed is None else wseed          # a variant keeps the boards, fins and holes and moves the spalls, paint, stains
+    fb = lambda beta, k0, k1, seed, stretch=(1, 1): C.fbm(sh, size, beta, k0, k1, stretch=stretch, seed=seed + (shift if seed >= 8 else 0))
     bh = 0.163
     bi = np.floor(Y / bh).astype(int)
     nb = bi.max() + 1
@@ -40,7 +41,7 @@ def concrete():
     n = fb(2.4, 1.5, 50, 6)
     crack = np.exp(-(n / 0.01) ** 2) * C.sstep(0.6, 1.5, fb(2.2, 1.5, 9, 7))
     H -= 0.0016 * crack
-    spall = C.sstep(2.05, 2.45, fb(2.4, 2.5, 30, 8) + 0.6 * crack)
+    spall = C.sstep(2.05, 2.45, fb(2.4, 2.5, 30, 8) + 0.6 * crack) * C.sstep(0.05, 0.2, np.minimum(X, lx - X))     # none on the seam: every variant shares that strip
     H -= spall * (0.004 + 0.0012 * fb(1.0, 60, 400, 9))                 # broken away to the aggregate
     holes = [(0.25, 0.57), (0.75, 0.57), (0.25, 1.55), (0.75, 1.55)]
     hole = np.zeros(sh)
@@ -48,8 +49,8 @@ def concrete():
     for hx, hy in holes:
         d = np.hypot(wrapd(X - hx, lx), Y - hy)
         hole = np.maximum(hole, C.sstep(0.016, 0.004, d))
-        run = np.exp(-(wrapd(X - hx + 0.004 * fb(2.0, 3, 30, 10), lx) / 0.012) ** 2) * C.sstep(hy + 0.005, hy - 0.02, Y) * C.sstep(hy - 0.75, hy - 0.1, Y)
-        weep = np.maximum(weep, run)
+        run = np.exp(-(wrapd(X - hx + 0.004 * fb(2.0, 3, 30, 10), lx) / 0.012) ** 2) * C.sstep(hy + 0.005, hy - 0.02, Y) * C.sstep(hy - np.random.default_rng(int(1000 * hx + 10 * hy) + shift + 7).uniform(0.25, 0.8), hy - 0.1, Y)
+        weep = np.maximum(weep, run * np.random.default_rng(int(1000 * hx + 10 * hy) + shift).choice((0.0, 0.35, 1.0)))     # not every hole weeps, and not the same ones on each variant
     H -= 0.011 * hole
     # colour
     mott = fb(2.0, 4, 200, 11)
@@ -84,7 +85,7 @@ def concrete():
     col *= 1 - 0.55 * soot
     cav = np.clip((C.blur(H, 0.015, size) - H) * 70, 0, 1)[..., None]
     col *= 1 - 0.5 * cav
-    W.build_wall('service-concrete', H - H.min(), col, np.clip(rough, 0.3, 1), size)
+    return H - H.min(), col, np.clip(rough, 0.3, 1), size
 
 
 def tile():
@@ -138,7 +139,8 @@ def tile():
     W.build_floor('service-tile', H - H.min(), col, np.clip(rough, 0.12, 1), size)
 
 
-BUILD = {'service-concrete': concrete, 'service-tile': tile}
+BUILD = {'service-concrete': lambda: W.panel('service-concrete', _concrete), 'service-concrete-b': lambda: W.panel('service-concrete-b', _concrete, 400),
+         'service-concrete-c': lambda: W.panel('service-concrete-c', _concrete, 800), 'service-tile': tile}
 
 if __name__ == '__main__':
     for nm in C.arg():

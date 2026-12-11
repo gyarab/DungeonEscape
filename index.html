@@ -29,17 +29,23 @@
 <div id="hint" hidden></div>
 
 <div id="touch" hidden>
-  <div id="touch-move"><div id="stick" hidden><div id="knob"></div></div></div>
-  <div id="touch-buttons">
-    <button data-act="interact">Use</button><button data-act="lantern">Torch</button>
-    <button data-act="sprint">Run</button><button data-act="sneak">Sneak</button>
-    <button data-act="stone">Stone</button><button data-act="decoy">Decoy</button>
-    <button data-act="wedge">Wedge</button><button data-act="oil">Oil</button>
-    <button data-act="setLantern">Set torch</button><button data-act="potion1">Speed</button>
-    <button data-act="potion2">Invis</button><button data-act="mirror">Mirror</button>
-    <button data-act="map">Map</button>
+  <div id="touch-move"><div id="stick" hidden><div id="knob"></div></div><span class="touch-hint">Move<br><small>push far to run</small></span></div>
+  <div id="touch-top"><button data-act="map" aria-label="Map">Map</button><button id="touch-pause" data-act="pause" aria-label="Pause">II</button></div>
+  <div id="touch-items">
+    <button data-act="stone" data-item="stones">Stone<b></b></button><button data-act="decoy" data-item="decoy">Decoy<b></b></button>
+    <button data-act="wedge" data-item="wedge">Wedge<b></b></button><button data-act="oil" data-item="spareOil">Oil<b></b></button>
+    <button data-act="potion1" data-item="potionSpeed">Speed<b></b></button><button data-act="potion2" data-item="potionInvis">Invis<b></b></button>
+    <button data-act="mirror" data-item="mirror">Mirror</button><button data-act="setLantern" id="t-set">Set torch</button>
   </div>
-  <button id="touch-pause" data-act="pause" aria-label="Pause">II</button>
+  <div id="touch-actions">
+    <button data-act="sneak" id="t-sneak">Sneak</button><button data-act="sprint" id="t-run">Run</button>
+    <button data-act="lantern" id="t-torch">Torch</button><button data-act="interact" id="t-use">Use</button>
+  </div>
+  <div id="touch-op" hidden>
+    <span>Operator</span>
+    <button data-op="ArrowLeft">&#9664; Cam</button><button data-op="ArrowRight">Cam &#9654;</button>
+    <button data-op="ArrowUp">Gate</button><button data-op="ArrowDown">Intercom</button>
+  </div>
 </div>
 
 <div id="screen" class="screen"></div>

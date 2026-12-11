@@ -92,7 +92,7 @@ registerMode('workshop', (app, draft) => {
   };
   app.screen(
     el('h2', {}, 'Challenge Workshop'),
-    el('p', { class: 'note' }, 'Move the gold key and two tools, choose the tool types and one creature habit. Click a highlighted tile on the map, or type a column and row and press Place. Escape your design once to unlock its code.'),
+    el('p', { class: 'note' }, 'Move the gold key and two tools, choose the tool types and one creature habit. Click or tap a highlighted tile on the map, or type a column and row and press Place. Escape your design once to unlock its code.'),
     el('div', { class: 'row' }, el('label', {}, 'Map ', mapSel), el('label', {}, 'Floor ', floorSel), el('label', {}, 'Habit ', habitSel)),
     el('div', { class: 'row' }, el('label', {}, 'Tool 1 ', toolSel(0)), el('label', {}, 'Tool 2 ', toolSel(1))),
     el('div', { class: 'row' }, el('label', {}, 'Place ', brushSel), el('label', {}, 'column ', xIn), el('label', {}, 'row ', yIn),

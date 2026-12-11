@@ -361,7 +361,7 @@ registerFeatures('foundry', sim => {
         if (side) {
           const cell = L.id(x, y, f), c = L.center(cell);
           mirror = { cell, yaw: yawTo(c.x, c.z, c.x + side[0], c.z + side[1]) };
-          p.inv.mirror = 0;
+          p.inv.mirror = 0; sim.flags.mirrorOut = true;
           sim.emitSound('wedge_place', c, { source: 'player', caption: 'You set the mirror at the corner' });
           sim.emit({ type: 'mirror', cell, yaw: mirror.yaw });
           sim.flags.mirrorPlaced = cell;
@@ -372,7 +372,7 @@ registerFeatures('foundry', sim => {
     },
     retrieve() {
       if (sim.player.peek?.mirror) sim.endPeek();
-      mirror = null; sim.player.inv.mirror = 1;
+      mirror = null; sim.player.inv.mirror = 1; sim.flags.mirrorOut = false;
       sim.emitSound('pickup_generic', sim.player, { source: 'player' });
       sim.emit({ type: 'mirror', cell: -1 });
       sim.flags.mirrorPlaced = null;

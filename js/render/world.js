@@ -61,6 +61,19 @@ export class World {
     addEventListener('resize', () => this.resize());
   }
   endSplit() { this.split = null; if (this.opCamera) { this.scene.remove(this.opCamera); this.opCamera = null; } this.resize(); }
+  // adaptive resolution on phones (TECH-002, UX-005): drop the pixel ratio when frames run slow,
+  // win it back when there is headroom. Checked every two seconds so it never flickers.
+  adapt(dt) {
+    const a = this.adaptive ??= { t: 0, n: 0, sum: 0, ratio: Math.min(devicePixelRatio || 1, this.pixelCap) };
+    a.t += dt; a.n++; a.sum += dt;
+    if (a.t < 2) return;
+    const avg = a.sum / a.n; a.t = a.sum = a.n = 0;
+    const cap = Math.min(devicePixelRatio || 1, this.pixelCap);
+    let r = a.ratio;
+    if (avg > 1 / 40 && r > 0.6) r = Math.max(0.6, r - 0.15);
+    else if (avg < 1 / 56 && r < cap) r = Math.min(cap, r + 0.1);
+    if (r !== a.ratio) { a.ratio = r; this.renderer.setPixelRatio(r); this.resize(); }
+  }
   resize() {
     const w = this.canvas.clientWidth || innerWidth, h = this.canvas.clientHeight || innerHeight;
     this.renderer.setSize(w, h, false);

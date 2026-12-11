@@ -52,7 +52,9 @@ Any static web host works: upload `index.html`, `css/`, `js/`, `vendor/`, `model
 | All controls | I |
 | Pause | Esc |
 
-Touch controls exist but phone support is paused for now and is not being tested.
+### Phone and tablet
+
+Open the same address on the phone (see *Same Wi-Fi* above); landscape works best, portrait works too. The left side of the screen is a move stick (push it far to run), dragging anywhere else looks around, and the big **Use** button lights up when something is in reach: hiding, climbing, levers, doors, notes and keys. Run, Sneak and Torch sit beside it; buttons for your items appear only while you carry them, with how many you have. Map and pause are at the top right. In the two-player operator mission the explorer plays on the left half and the operator's camera, gate and intercom buttons take the right half. Starting a run goes fullscreen and asks for landscape where the browser allows it. On slower phones the game lowers its resolution by itself to keep the frame rate up.
 
 ## What is in the game
 

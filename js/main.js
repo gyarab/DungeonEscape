@@ -97,7 +97,7 @@ class App {
         el('button', { onclick: () => this.settingsScreen('menu') }, 'Settings'),
         el('button', { onclick: () => this.recordsScreen() }, 'Records and achievements'),
       ),
-      el('p', { class: 'note' }, 'Desktop: click to capture the mouse. Touch: left side moves, drag to look. Headphones help.'),
+      el('p', { class: 'note' }, this.touchMode ? 'Left side of the screen moves, drag elsewhere to look, the big Use button acts. Landscape and headphones help.' : 'Click the view to capture the mouse. WASD moves, I shows every control. Headphones help.'),
     );
   }
 
@@ -247,6 +247,7 @@ class App {
     this.audio.preload(['step_walk_stone', 'step_sprint_stone', 'step_sneak_stone', 'hunter_step', 'lurker_step', 'monster_wake', 'monster_spotted', 'capture', 'lantern_on', 'lantern_off', 'door_wood', 'pickup_escape_key']);
     cfg.onStart?.(sim, this);
     this.introHints();
+    this.input.resetToggles();
     this.state = 'playing';
     this.showHud(true);
     this.input.setActive(true);
@@ -307,7 +308,8 @@ class App {
     try {
       if (toggle && d.fullscreenElement) { d.exitFullscreen?.(); return true; }
       if ((toggle || onStart) && !d.fullscreenElement && d.documentElement.requestFullscreen) {
-        d.documentElement.requestFullscreen({ navigationUI: 'hide' }).catch(() => {});
+        // on phones, prefer landscape once fullscreen (portrait still works where the lock is refused)
+        d.documentElement.requestFullscreen({ navigationUI: 'hide' }).then(() => { if (this.touchMode) screen.orientation?.lock?.('landscape').catch(() => {}); }).catch(() => {});
         return true;
       }
     } catch { return false; }
@@ -335,6 +337,7 @@ class App {
         if (sim.outcome) { this.endRun(); break; }
       }
       this.updateHud(dt);
+      if (this.touchMode) this.world.adapt(dt);
     }
     if (this.state === 'playing' || this.state === 'paused' || this.state === 'ending') {
       const hidden = Boolean(sim.player.hidden);
@@ -386,6 +389,27 @@ class App {
   }
   toast(text) { this.caption(text, 'hint'); }
 
+  // touch HUD (UX-005): only items you carry, counts on the buttons, Use lights up when it does something
+  updateTouch(sim, p, inter) {
+    const inv = p.inv;
+    for (const b of document.querySelectorAll('#touch-items [data-item]')) {
+      const n = inv[b.dataset.item] ?? 0;
+      const show = !p.hidden && (n > 0 || (b.dataset.item === 'mirror' && Boolean(sim.flags.mirrorOut)));
+      if (b.hidden === show) b.hidden = !show;
+      const badge = b.querySelector('b'); if (badge) { const t = n > 1 ? String(n) : ''; if (badge.textContent !== t) badge.textContent = t; }
+    }
+    const set = $('#t-set'), onTile = !p.lantern.held && p.lantern.spot === p.cell;
+    set.hidden = p.hidden || !(p.lantern.held || onTile); set.textContent = p.lantern.held ? 'Set torch' : 'Pick up torch';
+    $('#t-torch').classList.toggle('on', p.lantern.held && p.lantern.lit);
+    $('#t-torch').hidden = !p.lantern.held || Boolean(p.hidden);
+    // inside a hiding place only the leave control stays (with map and pause)
+    $('#t-run').hidden = $('#t-sneak').hidden = Boolean(p.hidden);
+    $('#t-use').classList.toggle('ready', Boolean(inter) || Boolean(p.hidden));
+    $('#t-use').textContent = p.hidden ? 'Leave' : 'Use';
+    $('#touch-op').hidden = !this.input.operatorKeys;
+    $('#touch').classList.toggle('coop', Boolean(this.input.operatorKeys));
+  }
+
   showHud(on) {
     $('#hud').hidden = !on;
     $('#touch').hidden = !(on && this.touchMode);
@@ -406,6 +430,7 @@ class App {
     const prompt = $('#prompt');
     if (inter && !p.climb) { prompt.hidden = false; prompt.textContent = `${this.touchMode ? 'Use' : 'E'}: ${inter.label}`; }
     else prompt.hidden = true;
+    if (this.touchMode) this.updateTouch(sim, p, inter);
     $('#stamina').style.width = (p.stamina / PLAYER.staminaMax * 100) + '%';
     $('#oil').style.width = (p.oil / PLAYER.oilMax * 100) + '%';
     const inv = p.inv;
@@ -415,7 +440,9 @@ class App {
     ].filter(([, n]) => n > 0);
     const keys = [p.hasKey ? '<b>Gold key</b>' : '', p.hasBronze ? '<b>Bronze key</b>' : ''].filter(Boolean);
     const torch = p.lantern.held ? (p.lantern.lit ? 'Torch lit (F)' : 'Torch out (F)') : 'Torch set down (L)';
-    $('#inventory').innerHTML = [...keys, torch, ...items.map(([n, c]) => `${n} <b>${c}</b>`)].join('<br>');
+    // on touch the item buttons carry the counts: the corner keeps only keys and the fuse
+    $('#inventory').innerHTML = this.touchMode ? [...keys, inv.fuse ? 'Fuse <b>1</b>' : ''].filter(Boolean).join('<br>')
+      : [...keys, torch, ...items.map(([n, c]) => `${n} <b>${c}</b>`)].join('<br>');
     const fx = [];
     if (p.speedT > 0) fx.push(`Speed ${p.speedT.toFixed(0)}s`);
     if (p.invisT > 0) fx.push(`Invisible ${p.invisT.toFixed(0)}s`);
@@ -505,6 +532,13 @@ class App {
 export function toolName(t) { return { decoy: 'Wind-up decoy', wedge: 'Door wedge', spareOil: 'Spare oil' }[t] ?? t; }
 export function fmtTime(s) { const m = Math.floor(s / 60), r = s - m * 60; return `${m}:${r.toFixed(1).padStart(4, '0')}`; }
 export function guideKeys() {
+  if (window.app?.touchMode) {
+    const rows = [['Left side', 'Touch and drag to move; push the stick far to run'], ['Elsewhere', 'Drag to look around'], ['Use', 'Big button, lights up when something is in reach: hide, climb, levers, doors, notes, keys'],
+      ['Run / Sneak', 'Switch running (loud) or sneaking (quiet) on and off'], ['Torch', 'Switch your torch; darkness hides you but you see less'],
+      ['Items', 'Buttons appear for what you carry (stones, decoy, wedge, oil, potions, mirror), with how many'], ['Set torch', 'Put the torch down or pick it back up on its tile'],
+      ['Map', 'Explored tiles'], ['II', 'Pause']];
+    return el('div', { class: 'keys' }, ...rows.flatMap(([k, v]) => [el('kbd', {}, k), el('span', {}, v)]));
+  }
   const rows = [['W A S D', 'Move'], ['Mouse', 'Look (click to capture)'], ['Shift', 'Sprint (loud, uses stamina)'], ['C', 'Sneak (slow, quiet)'], ['E', 'Interact: hide, climb, levers, doors, notes'],
     ['F', 'Torch on / off'], ['L', 'Set the torch down / pick it up on its tile'], ['Q', 'Throw a stone'], ['G', 'Wind-up decoy'], ['R', 'Door wedge'], ['K', 'Spare oil'],
     ['1 / 2', 'Speed / invisibility potion'], ['V', 'Inspection mirror'], ['M', 'Map of explored tiles'], ['I', 'This guide'], ['Esc', 'Pause']];

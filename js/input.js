@@ -32,6 +32,8 @@ export class Input {
   }
   unlock() { if (document.pointerLockElement) document.exitPointerLock?.(); }
   clear() { this.held.clear(); this.pressed.clear(); this.touch.mx = this.touch.my = 0; this.touch.sprint = false; }
+  // a new run starts with run and sneak switched off
+  resetToggles() { this.touch.sprintLatch = false; this.touch.sneak = false; this.touch.sprint = false; document.querySelectorAll('#t-run, #t-sneak').forEach(b => b.classList.remove('on')); }
   keydown(e) {
     if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLSelectElement) return;
     if (!this.active) { if (e.code === 'Escape' || e.code === 'KeyI') this.onAction?.(ACTIONS[e.code], e); return; }
@@ -81,6 +83,7 @@ export class Input {
       this.touch.move = { id: e.pointerId, cx: e.clientX, cy: e.clientY };
       stick.style.left = (e.clientX - r.left) + 'px'; stick.style.top = (e.clientY - r.top) + 'px';
       stick.hidden = false;
+      area.classList.add('used');
     });
     area.addEventListener('pointermove', e => {
       const m = this.touch.move;
@@ -104,6 +107,8 @@ export class Input {
     });
     const endLook = e => { if (this.touch.look?.id === e.pointerId) this.touch.look = null; };
     look.addEventListener('pointerup', endLook); look.addEventListener('pointercancel', endLook);
+    // operator buttons for the two-player mission (FND-004)
+    for (const b of root.querySelectorAll('[data-op]')) b.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); this.onOperator?.(b.dataset.op); });
     for (const b of root.querySelectorAll('[data-act]')) {
       b.addEventListener('pointerdown', e => {
         e.preventDefault(); e.stopPropagation();

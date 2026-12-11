@@ -2,7 +2,9 @@
 // Headless browser check (QA-007): launches Chrome with the preview server, runs a script of
 // page actions, collects console errors and saves screenshots. No dependencies: it speaks the
 // DevTools protocol over Node's built-in WebSocket.
-//   node tools/browser-check.mjs [--steps=steps.json] [--out=shots] [--size=1280x720] [--touch]
+//   node tools/browser-check.mjs [--steps=steps.json] [--out=shots] [--size=1280x720] [--touch] [--dpr=1]
+// Steps: {wait:ms} {eval:js, print:label} {key:code, hold:ms} {shot:name}
+//   {tap:[x,y]} a finger tap   {drag:[x1,y1,x2,y2], ms:600, hold:ms} a finger drag (held at the end for hold ms)
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -44,7 +46,7 @@ try {
     if (msg.method === 'Log.entryAdded' && msg.params.entry.level === 'error') errors.push(msg.params.entry.text + ' ' + (msg.params.entry.url ?? ''));
   });
   await send('Runtime.enable'); await send('Log.enable'); await send('Page.enable');
-  await send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: 1, mobile: Boolean(args.touch) });
+  await send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: Number(args.dpr ?? 1), mobile: Boolean(args.touch) });
   if (args.touch) await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
   if (args.blockStorage) await send('Page.addScriptToEvaluateOnNewDocument', { source: "Object.defineProperty(window,'localStorage',{get(){throw new Error('blocked')}});" });
   await send('Page.navigate', { url: `http://127.0.0.1:${port}/${args.query ?? ''}` });
@@ -56,6 +58,19 @@ try {
       else if (s.print) console.log(s.print + ':', JSON.stringify(r.result.value));
     }
     if (s.key) for (const type of ['keyDown', 'keyUp']) { await send('Input.dispatchKeyEvent', { type, code: s.key, key: s.keyName ?? s.key }); if (type === 'keyDown' && s.hold) await sleep(s.hold); }
+    if (s.tap) {
+      const [x, y] = s.tap;
+      await send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y, id: 1 }] });
+      await sleep(s.ms ?? 60);
+      await send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    }
+    if (s.drag) {
+      const [x1, y1, x2, y2] = s.drag, n = 12, ms = s.ms ?? 600;
+      await send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: x1, y: y1, id: 2 }] });
+      for (let i = 1; i <= n; i++) { await sleep(ms / n); await send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x1 + (x2 - x1) * i / n, y: y1 + (y2 - y1) * i / n, id: 2 }] }); }
+      if (s.hold) await sleep(s.hold);
+      await send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    }
     if (s.shot) {
       const r = await send('Page.captureScreenshot', { format: 'png' });
       fs.writeFileSync(path.join(out, s.shot + '.png'), Buffer.from(r.data, 'base64'));

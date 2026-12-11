@@ -66,7 +66,7 @@ Open the same address on the phone (see *Same Wi-Fi* above); landscape works bes
 
 - **Escape the dungeon:** a generated two-floor dungeon per difficulty (Cellar Echoes, Hunt in the Dark, The Dungeon Remembers) with rooms, a locked shortcut, a secret wall, gate traps, drafts and collapses. **Daily Challenge** with a fixed seed per local date.
 - **The Dungeon Remembers Everyone** (online, on balatrobot.com): one dungeon a week, the same for every player, against creatures with one shared memory that every run there teaches. A new layout and a fresh memory every Monday. Your personal creatures are not affected.
-- **Side maps:** Service Wing (fuse, breaker, cameras or shutters), Flooded Cistern (pump, sluice, the Lurker), Bell Tower (three floors, bell, ladder stakeout, cage bluff), Iron Foundry (30-second lift crank, wet footprints, inspection mirror). Each has maintenance notes, an observation grille, a vault and an archive relay.
+- **Side maps:** Service Wing (fuse, breaker, cameras or shutters), Flooded Cistern (pump, sluice, the Lurker), Bell Tower (three floors, bell, ladder stakeout, cage bluff), Iron Foundry (30-second lift crank, wet footprints, inspection mirror). Each has maintenance notes, an observation grille, a vault and an archive relay. Power Plant (turbine hall and reactor gallery under failing wall lamps and strip lights that flicker; the key is up on the gallery with the Lurker).
 - **The Keeper's Route:** a four-chapter campaign ending in the three-site Blackout; site changes persist, general habits carry between chapters.
 - **Bell Tower demo:** two escapes; the second shows the tower using what it learned from the first.
 - **Contracts, expedition, Service Wing rescue, two-player operator mission, Challenge Workshop.**

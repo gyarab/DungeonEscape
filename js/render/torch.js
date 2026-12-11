@@ -6,6 +6,7 @@ import * as THREE from '../../vendor/three.module.js';
 import { loadModel } from './assets.js';
 import { plain } from './textures.js';
 import { FLOOR_H } from '../core/grid.js';
+import { flicker } from './flicker.js';
 
 let fireModule = null;
 async function fireLib() {
@@ -90,12 +91,35 @@ export class TorchView {
       this.wall.push({ holder, fire, slot: -1 });
     }
     this.statics = [];
-    for (const wt of world.wallTorches ?? []) {
+    world.flickerLamps ??= [];
+    const lampModels = {};
+    for (const [i, wt] of (world.wallTorches ?? []).entries()) {
+      if (wt.lamp) {
+        // a caged wall lamp in place of the torch: its own material so it flickers on its own
+        const lm = lampModels[wt.lamp] ??= await loadModel(wt.lamp);
+        if (!lm) continue;
+        const m = new THREE.Mesh(lm.whole, lm.material.clone());
+        const back = 0.5 - lm.depth / 2 - 0.01;
+        m.position.set(wt.cx + wt.dx * back, lm.info?.fixedAt ?? 1.55, wt.cz + wt.dz * back);
+        m.rotation.y = Math.atan2(-wt.dx, -wt.dz);
+        world.floors[wt.f]?.add(m);
+        this.statics.push(m);
+        // most lamps dip like tired bulbs; every third is failing outright: it stutters and goes dark
+        world.flickerLamps.push({ mesh: m, f: wt.f, x: wt.x, z: wt.z, kind: i % 3 === 0 ? 'tube' : 'bulb', seed: i * 7 + 3, light: true, out: wt.out });
+        continue;
+      }
       const m = torchMesh(model);
       m.position.set(wt.x, 1.17, wt.z);
       m.rotation.y = wt.yaw;
       world.floors[wt.f]?.add(m);
       this.statics.push(m);
+    }
+    // the nearest lamps light the scene; the rest only glow (a light per lamp would be too many)
+    this.lampLights = [];
+    if (world.flickerLamps.some(l => l.light)) for (let i = 0; i < 4; i++) {
+      const l = new THREE.PointLight(0xffc98a, 0, 7, 1.7);
+      l.visible = false; world.root.add(l);
+      this.lampLights.push(l);
     }
   }
 
@@ -162,9 +186,10 @@ export class TorchView {
     // held: the flame is the player's light (17 x level)
     const base = sim.level.meta.lightsOn ? 4 : 0;
     world.playerLight.intensity = 17 * b * this.level + base * b;
+    this.flickerLamps(sim, world);
     // wall torch flames on the nearest statics
     if (this.wall.length && world.wallTorches?.length) {
-      const near = world.wallTorches.map((wt, i) => [i, wt.f === p.f ? Math.hypot(wt.x - p.x, wt.z - p.z) : 99]).sort((a, b2) => a[1] - b2[1]).slice(0, this.wall.length);
+      const near = world.wallTorches.map((wt, i) => [i, wt.f === p.f && !wt.lamp ? Math.hypot(wt.x - p.x, wt.z - p.z) : 99]).sort((a, b2) => a[1] - b2[1]).slice(0, this.wall.length);
       near.forEach(([i, d], k) => {
         const slot = this.wall[k];
         const wt = world.wallTorches[i];
@@ -179,6 +204,28 @@ export class TorchView {
         slot.fire.update(dt, world.camera, h);
       });
     }
+  }
+  // failing lamps (power plant): every lamp's glow follows flicker(); the nearest few carry lights
+  flickerLamps(sim, world) {
+    const lamps = world.flickerLamps;
+    if (!lamps?.length) return;
+    const p = sim.player, t = this.time, b = world.settings.brightness ?? 1;
+    const steady = world.settings.reducedMotion;   // no strobing for players who asked for less motion
+    for (const L of lamps) {
+      if (L.f !== p.f) continue;
+      L.level = steady ? 0.85 : flicker(t, L.seed, L.kind);
+      L.mesh.material.emissiveIntensity = 0.05 + 1.8 * L.level;
+    }
+    if (!this.lampLights.length) return;
+    const near = lamps.filter(L => L.light && L.f === p.f).map(L => [L, Math.hypot(L.x - p.x, L.z - p.z)]).sort((a, c) => a[1] - c[1]);
+    this.lampLights.forEach((light, k) => {
+      const hit = near[k];
+      if (!hit || hit[1] > 16) { light.visible = false; return; }
+      const [L] = hit;
+      light.visible = true;
+      light.position.set(L.x + L.out.x * 0.25, L.f * FLOOR_H + 1.5, L.z + L.out.z * 0.25);
+      light.intensity = 9 * b * L.level;
+    });
   }
   dispose() {
     this.hand?.parent?.remove(this.hand);

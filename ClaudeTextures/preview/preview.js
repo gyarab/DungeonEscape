@@ -1,12 +1,13 @@
 // Game-condition preview for ClaudeTextures models.
 // Uses the game's own three.js build, and copies its fitting rules (js/local-art.js) and
 // lighting (js/render.js) so a model looks here the way it will in a corridor.
-//   ?m=<model>&v=a|b|c|d|h   optional: walk (jointed models: animate the bones; walk=<radians> holds a phase) wall=<name> mix=<wall>,<wall> floorm=<name> theme=0..5 floor=0|1 clean (no caption)
+//   ?m=<model>&v=a|b|c|d|h   optional: steady (no flicker), flicker=<seconds> (hold a moment), own=<0..1> (player's light), ceilm=<ceiling tile> walk (jointed models: animate the bones; walk=<radians> holds a phase) wall=<name> mix=<wall>,<wall> floorm=<name> theme=0..5 floor=0|1 clean (no caption)
 //   In the page: drag to orbit, wheel to zoom, keys 1-4 switch view, H = torch held in hand,
 //   L = light the torch / put it out (lit=1 starts lit), K = the player's own light on/off.
 //                          cam=x,y,z look=x,y,z bright=1
 import * as T from '../../vendor/three.module.min.js';
 import {OBJLoader} from '../../vendor/OBJLoader.js';
+import {flicker} from './flicker.js';
 
 const q=new URLSearchParams(location.search);
 const name=q.get('m')||'crypt-wall', view=(q.get('v')||(q.has('walk')?'b':'a'));
@@ -49,13 +50,16 @@ const placement={
   'foundry-furnace':[.968,2.07,1.079],'foundry-lift':[1.05,2.07,.79],puddle:[.701,.004,.503],'inspection-mirror':[.102,.242,.061],
   'transfer-gate':[.93,2.07,.14],bootprints:[.294,.001,.554],'foundry-grating':[.997,.045,.997],
   worker:[.62,1.72,.46],
-  'plant-column':[.3,2.07,.3],'plant-truss':[1.029,.32,.074],'plant-rail':[1.0,1.016,.031],'plant-pipe':[.997,.28,.305],'plant-riser':[.27,2.07,.531],
-  'plant-vessel':[.406,.964,.479],'plant-tank':[.993,.613,.39],'plant-console':[.8,1.09,.47],'plant-generator':[.9,1.19,.65],'plant-reactor':[.86,2.07,.86],
-  'plant-warhead':[.992,.55,.47],'plant-drum':[.594,.876,.594],'plant-hazard-sign':[.3,.3,.005],'plant-striplight':[1.0,.07,.13],
+  'plant-column':[.3,2.07,.3],'plant-truss':[1.041,.38,.074],'plant-rail':[1.0,1.016,.031],'plant-pipe':[.997,.34,.313],'plant-riser':[.27,2.07,.531],
+  'plant-vessel':[.406,.964,.479],'plant-tank':[.999,.888,.56],'plant-console':[.8,1.09,.47],'plant-generator':[.94,1.045,.69],'plant-reactor':[.94,2.07,.86],
+  'plant-warhead':[.997,.55,.47],'plant-drum':[.594,.876,.594],'plant-hazard-sign':[.3,.3,.005],'plant-striplight':[1.0,.07,.13],'plant-pipe-bundle':[.46,2.07,.172],'plant-catwalk':[1.0,1.416,.801],'plant-cable-tray':[1.0,.17,.289],'plant-duct':[1.0,.25,.356],'plant-ceiling':[.997,.045,.997],
+  'plant-door':[.93,2.07,.181],'plant-wardrobe':[.882,1.96,.525],'plant-portal':[.95,2.07,.24],'plant-table':[.68,.805,.57],'plant-chair':[.434,.906,.456],
+  'plant-box':[.529,.36,.432],'plant-key':[.105,.169,.034],'plant-lamp':[.15,.3,.149],'plant-wall-strip':[.62,.2,.1],'plant-helmet':[.268,.146,.33],'plant-flask':[.119,.274,.082],
+  'plant-toolbox':[.42,.253,.2],'plant-extinguisher':[.178,.606,.202],'plant-geiger':[.2,.171,.13],
   'ladder-caged':[.46,1.0,.526],'hanging-metal':[.262,.66,.247],'belfry-arch':[.95,2.07,.2],'tower-wall':[.997,2.12,.075,Math.PI/2]
 };
 const fixedAt={'service-pipe':1.82,'service-pipe-elbow':1.7,'service-pipe-bracket':1.8,'service-sign':1.62,'service-camera':1.78,
-  'service-terminal':.82,'service-shutter-box':1.1,'service-vent':1.55,'service-breaker':1.14,'gate-lever':.95,'shortcut-lever':.95,'route-plaque':1.35,'water-gauge':.6,'intake-grate':.3,'drain-outlet':.5,'hanging-metal':1.0,'observation-grille':1.4,'archive-relay':1.1,'plant-pipe':1.7,'plant-vessel':.75,'plant-hazard-sign':1.35};   // wall fixtures and the height of their underside
+  'service-terminal':.82,'service-shutter-box':1.1,'service-vent':1.55,'service-breaker':1.14,'gate-lever':.95,'shortcut-lever':.95,'route-plaque':1.35,'water-gauge':.6,'intake-grate':.3,'drain-outlet':.5,'hanging-metal':1.0,'observation-grille':1.4,'archive-relay':1.1,'plant-pipe':1.7,'plant-pipe-bundle':0,'plant-lamp':1.55,'plant-wall-strip':1.7,'plant-extinguisher':.9,'plant-vessel':.75,'plant-hazard-sign':1.35};   // wall fixtures and the height of their underside
 // [fog, sky, ground, torch warmth, fog density] per play option and floor (js/render.js)
 const lighting=[
   [[0x151718,0xa6adb7,0x4d3e35,0xffbd89,.145],[0x142222,0x8dbbb3,0x293b3a,0xffac70,.18]],
@@ -67,9 +71,10 @@ const lighting=[
 ];
 const wallMounts=new Set(['under-ornament','crypt-torch']);
 const burning=new Set(['crypt-torch']);   // models with an emissive map and a flame
-const glowing=new Set(['potion-speed','potion-invisible','crypt-bonfire','hunter','lurker','service-lamp','service-terminal','service-shutter-box','lantern','archive-relay','foundry-furnace','plant-console','plant-striplight']);   // models with a plain emissive map
+const glowing=new Set(['potion-speed','potion-invisible','crypt-bonfire','hunter','lurker','service-lamp','service-terminal','service-shutter-box','lantern','archive-relay','foundry-furnace','plant-console','plant-striplight','plant-lamp','plant-wall-strip','plant-geiger']);   // models with a plain emissive map
+const flickering={'plant-lamp':['bulb',0xffc98a],'plant-wall-strip':['tube',0xdfeaff],'plant-striplight':['tube',0xdfeaff]};   // lamps that light the scene and flicker (&steady stops it)
 const isWallName=n=>['plant-wall','plant-wall-b','cave-wall-b','wall-b','wall-c','service-concrete-b','service-concrete-c','wall','crypt-wall','crypt-wall-b','crypt-wall-c','service-concrete','cave-wall','cistern-wall','cistern-wall-b','tower-wall','tower-wall-b'].includes(n);
-const isFloorName=n=>['floor','crypt-floor','service-tile','crypt-ceiling','castle-ceiling','cave-floor','cave-ceiling','cistern-floor','foundry-grating','plant-floor'].includes(n);
+const isFloorName=n=>['floor','crypt-floor','service-tile','crypt-ceiling','castle-ceiling','cave-floor','cave-ceiling','cistern-floor','foundry-grating','plant-floor','plant-ceiling'].includes(n);
 const loader=new OBJLoader(), textures=new T.TextureLoader();
 const bust='?t='+(q.get('t')??Date.now());  // always fetch freshly baked files
 
@@ -187,18 +192,20 @@ const filled=new Set(), focus=new T.Vector3(), stage={};
 async function build(){
   // dark shell so the hairline gaps between panels show rock-dark, not the fog colour
   scene.add(new T.Mesh(new T.BoxGeometry(40,40,40),new T.MeshBasicMaterial({color:0x0b0a09,side:T.BackSide,fog:false})));
-  const floats=new Set(['key','service-key','key-bronze','stone-throw','map-fragment','door-wedge','noise-decoy','oil-flask','paper-sketch','paper-roster','paper-survey','inspection-mirror']);   // pickups: the game hangs them at y=1 in mid-cell and turns them
-  const kind=isWallName(name)?'wall':isFloorName(name)?'floor':wallMounts.has(name)||name in fixedAt?'mount':floats.has(name)||name==='service-fuse'||name==='gate-chain'?'float':name==='service-lamp'||name==='gate-pulley'||name==='tower-bell'||name==='plant-truss'||name==='plant-striplight'?'ceil':'prop';
+  const floats=new Set(['key','service-key','key-bronze','stone-throw','map-fragment','door-wedge','noise-decoy','oil-flask','paper-sketch','paper-roster','paper-survey','inspection-mirror','plant-key','plant-geiger','plant-flask','plant-helmet']);   // pickups: the game hangs them at y=1 in mid-cell and turns them
+  const kind=isWallName(name)?'wall':isFloorName(name)?'floor':wallMounts.has(name)||name in fixedAt?'mount':floats.has(name)||name==='service-fuse'||name==='gate-chain'?'float':name==='service-lamp'||name==='gate-pulley'||name==='tower-bell'||name==='plant-truss'||name==='plant-striplight'||name==='plant-cable-tray'||name==='plant-duct'?'ceil':'prop';
   const attempt=async n=>{ try{ return await load(n); }catch(error){ console.warn('missing',n,error.message); return null; } };
   const subject=await load(name);
   const wall=kind==='wall'?subject:await attempt(q.get('wall')||'crypt-wall');
   const floor=kind==='floor'?subject:await attempt(q.get('floorm')||'crypt-floor');
   const walls=[wall]; for(const n of (q.get('mix')||'').split(',').filter(Boolean)) walls.push(await attempt(n));
+  const lid=q.get('ceilm')?await attempt(q.get('ceilm')):null;   // &ceilm=<ceiling tile>: laid upside down overhead
   for(const cell of cells){
     const [x,z]=cell.split(',').map(Number);
     if(floor) scene.add(instance(floor,x+.5,0,z+.5));
     else { const m=new T.Mesh(new T.BoxGeometry(1.2,.05,1.2),plain(0x2b2723)); m.position.set(x+.5,-.025,z+.5); scene.add(m); }
     const top=new T.Mesh(new T.BoxGeometry(1.2,.1,1.2),plain(0x3b3733)); top.position.set(x+.5,2.17,z+.5); scene.add(top);
+    if(lid){ const c=instance(lid,x+.5,2.115,z+.5); c.rotation.x=Math.PI; scene.add(c); }
     for(const {dx,dz,yaw} of directions){
       if(cells.has(key(x+dx,z+dz))) continue;
       const solid=key(x+dx,z+dz);
@@ -229,6 +236,7 @@ async function build(){
   if(kind==='ceil'){   // hung under the ceiling
     const c=[.5,2.105-subject.height,2.5];
     stage.model=instance(subject,.5,2.105-subject.height,2.5,Math.PI/2); scene.add(stage.model);
+    if(flickering[name]){ stage.lamp=new T.PointLight(flickering[name][1],0,7,1.7); stage.lamp.position.set(.5,2.105-subject.height-.12,2.5); scene.add(stage.lamp); }
     views.ceil={a:[[.5,1.48,5.2],c],b:[[.5,1.48,3.7],c],c:[[.75,1.3,3.1],c],d:[[.5,1.48,2.9],c]};
   }
   if(kind==='float'){
@@ -240,6 +248,7 @@ async function build(){
     const px=.5-(.48-subject.depth/2), pz=2.5;
     const my=+(q.get('y')??fixedAt[name]??1.17);
     stage.model=instance(subject,px,my,pz,Math.PI/2); stage.out=new T.Vector3(1,0,0);
+    if(flickering[name]){ stage.lamp=new T.PointLight(flickering[name][1],0,7,1.7); stage.lamp.position.set(px+.22,my+subject.height*.5,pz); scene.add(stage.lamp); }
     if(view!=='h') scene.add(stage.model);
     const c=[px,my+subject.height*.6,pz];
     views.mount={a:[[.62,1.5,3.0],c],b:[[.9,1.45,2.5],c],c:[[.6,1.5,2.05],c],d:[[.75,1.48,4.6],c],h:[[.5,1.48,6],[.5,1.4,0]]};
@@ -351,8 +360,15 @@ build().then(async subject=>{
   if(view!=='h') controls(target);
   const animate=burning.has(name)&&stage.model?await kindle(subject):null;
   const note=document.getElementById('note');
-  if(note&&!q.has('clean')) note.textContent=`${name} · ${subject.triangles} triangles · view ${view} · drag to look around, wheel to zoom, keys 1-4 change view`+(stage.rig?' · walk test: joints animated':'')
+  if(note&&!q.has('clean')) note.textContent=`${name} · ${subject.triangles} triangles · view ${view} · drag to look around, wheel to zoom, keys 1-4 change view`+(stage.rig?' · walk test: joints animated':'')+(stage.lamp?' · this lamp lights the scene and flickers':'')
     +(wallMounts.has(name)?', H = held in hand':'')+(animate?', L = light / put out'+(view==='h'?'':', K = your own light on/off'):'');
+  if(stage.lamp){   // the lamp is the light here: the player's own light is turned down so its flicker shows (&own=1 keeps it)
+    const [kind]=flickering[name], glow=+(q.get('glow')??1), steady=q.has('steady'), hold=q.get('flicker');
+    torch.intensity=17*brightness*(+(q.get('own')??.12));
+    const set=t=>{ const level=steady?1:flicker(t,3,kind); subject.material.emissiveIntensity=glow*(.15+1.6*level); stage.lamp.intensity=9*level; };
+    if(hold!==null&&hold!==''&&!isNaN(+hold)) set(+hold);      // &flicker=<seconds> holds one moment (for screenshots)
+    else { const t0=performance.now(); const beat=now=>{ set((now-t0)/1000); frame(); requestAnimationFrame(beat); }; requestAnimationFrame(beat); }
+  }
   if(stage.rig){
     const bones=stage.rig.userData.bones, fixed=q.get('walk');
     if(fixed!==''&&fixed!==null&&!isNaN(+fixed)&&fixed!=='1'){ walk(bones,+fixed); }

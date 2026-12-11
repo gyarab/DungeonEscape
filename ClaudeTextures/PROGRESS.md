@@ -152,10 +152,15 @@ agent against the references and fixed, but not yet seen by the user.
 | tower-wall-b, cistern-wall-b | walls_c | built, browser-checked mixed with their originals; review pending | 1762 each |
 | wall-b, wall-c, service-concrete-b, service-concrete-c | walls, walls_b | built, browser-checked mixed with their originals; review pending | 1762 each |
 | cave-wall-b | walls_c | built, browser-checked mixed with cave-wall; review pending | 1762 |
-| plant-wall, plant-wall-b, plant-floor | walls_b | built, browser-checked; review pending | 1762 / 1762 / 1154 |
-| plant-column, plant-truss, plant-rail, plant-striplight, plant-hazard-sign | props_n | built, browser-checked; review pending | 188 / 120 / 92 / 164 / 12 |
-| plant-pipe, plant-riser, plant-vessel, plant-tank | props_n | built, browser-checked; review pending | 152 / 524 / 476 / 588 |
-| plant-console, plant-generator, plant-reactor, plant-warhead, plant-drum | props_n | built, browser-checked; review pending | 440 / 354 / 528 / 696 / 288 |
+| plant-wall, plant-wall-b, plant-floor, plant-ceiling | walls_b | reviewed 2026-12-11, fixes applied | 1762 / 1762 / 1154 / 1154 |
+| plant-column, plant-truss, plant-rail, plant-striplight, plant-hazard-sign | props_n | reviewed 2026-12-11, fixes applied | 60 / 120 / 92 / 68 / 12 |
+| plant-pipe, plant-riser, plant-vessel, plant-tank | props_n | reviewed 2026-12-11, fixes applied | 408 / 684 / 508 / 460 |
+| plant-console, plant-generator, plant-reactor, plant-warhead, plant-drum | props_n | reviewed 2026-12-11, fixes applied | 344 / 536 / 760 / 544 / 396 |
+| plant-cable-tray, plant-duct, plant-pipe-bundle, plant-catwalk | props_n | built after the review, browser-checked; review pending | 376 / 44 / 212 / 316 |
+| plant-door, plant-wardrobe, plant-portal | props_o | built, browser-checked; review pending | 436 / 232 / 60 |
+| plant-table, plant-chair, plant-box, plant-toolbox | props_o | built, browser-checked; review pending | 144 / 232 / 64 / 52 |
+| plant-key, plant-helmet, plant-flask, plant-geiger, plant-extinguisher | props_o | built, browser-checked; review pending | 184 / 196 / 180 / 60 / 316 |
+| plant-lamp, plant-wall-strip | props_o | built, browser-checked lit and flickering; review pending | 148 / 72 |
 | hunter | monsters | user: "much better"; four reviews, fixes applied; jointed limbs (elbow, wrist, knee, ankle) | 18866 |
 | lurker | monsters | same; sack over the head, heavy slack body; jointed limbs | 19892 |
 
@@ -473,9 +478,38 @@ plant-tank (on a skid), plant-console (one pilot light emissive), plant-generato
 (fills a cell, floor to ceiling), plant-warhead (on a cradle, 0.99 m long), plant-drum,
 plant-hazard-sign, plant-striplight (emissive tube). Helpers there: `turned()` (lathe along any
 axis), `capsule()`, `trefoil()` with `on_cyl()` to lay the hazard sign on a curved surface as a
-thin sheet that bakes onto it. Surfaces (walls_b): plant-wall and plant-wall-b (the concrete
+thin sheet that bakes onto it. Added after the review: plant-cable-tray and plant-duct (under the
+ceiling), plant-pipe-bundle (four pipes up a wall, one a red fire main), plant-catwalk (grating
+at 0.4 m with yellow rails) and plant-ceiling (ribbed steel deck; view with `&ceilm=plant-ceiling`).
+Review of the first pass (6 passed, 10 fixed) and what it taught:
+- Cream enamel read warm and clean; LAG is now a cold dirty grey-white and every plant model
+  gets more rust and grime by default. Only the hazard yellow and oxide red carry colour.
+- A lathed flange needs its inner radius on the game mesh too, or it renders as a hollow hoop.
+- `Metal.plate` no longer chamfers the game mesh (the strips baked as dark dashes). Older Metal
+  models keep their dashes until they are rebuilt.
+- A sign sheet laid on a curved body must clear the high-poly surface by about a centimetre: the
+  body's spline bulges past the coarse profile and buried half the warhead's disc.
+- Deep ribs on a 24 x 24 tile mesh leave unbaked pale stripes: the deck's ribs are 12 mm deep.
+- Things under the ceiling hang 0.6 m from the player's light: make them very dark.
+Surfaces (walls_b): plant-wall and plant-wall-b (the concrete
 generator with a grey-blue dado under a yellow line), plant-floor (sealed screed, saw cuts on the
 tile edge). View: `&wall=plant-wall&mix=plant-wall-b&floorm=plant-floor`. No lettering anywhere.
+
+Plant, everyday props (user, 2026-12-11: "now make doors, wardrobe... with this theme", then
+"make there also instead of torches on wall lights that are flickering"). `_lib/props_o.py`:
+plant-door (bulkhead door; parts frame, leaf hung on the left, wheel on its spindle),
+plant-wardrobe (switchgear cabinet to hide in; parts body, door-l, door-r; same box as the other
+wardrobes, front toward -y like service-locker), plant-portal (doorway frame), plant-table
+(workbench), plant-chair, plant-box (transit crate), plant-key (hangs upright), plant-helmet,
+plant-flask, plant-toolbox, plant-extinguisher (wall), plant-geiger (pilot lamp emissive),
+plant-lamp (caged bulkhead lamp, the torch's place on the wall) and plant-wall-strip (wall tube
+light). Helpers: `stripes()` (diagonal hazard bars as a sheet over a yellow plate), `wheel()`.
+Flicker: `preview/flicker.js` exports `flicker(t, seed, kind)`, brightness 0 to about 1 for time
+t, stateless (same inputs, same value), kind 'tube' (stutters and goes out) or 'bulb' (dips);
+multiply the lamp's emissive intensity and its point light by it. The preview does this for
+plant-lamp, plant-wall-strip and plant-striplight and turns the player's own light down to 12%
+so it shows (`&steady` stops it, `&flicker=<seconds>` holds one moment, `&own=1` keeps the
+player's light). The flicker and the light are code: the game has to adopt them.
 
 Gallery: `python3 _lib/gallery.py` writes `preview/gallery.html`, every model with its triangle
 count, parts and screenshots (open http://127.0.0.1:8137/ClaudeTextures/preview/gallery.html).

@@ -117,9 +117,7 @@ class Metal:
             C.mod(h, 'SUBSURF', subdivision_type='SIMPLE', levels=max(1, math.ceil(math.log2(max(size) / fine))))
         self.hi[layer].append(h)
         if lo:
-            l = C.box('lo', size, loc, rot)
-            if min(size) > 0.012:
-                C.bevel(l, 0.003, 1, 40)
+            l = C.box('lo', size, loc, rot)        # no chamfer on the game mesh: the thin strips bake as rows of dark dashes
             self._lo(l, part)
         return h
 

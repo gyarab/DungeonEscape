@@ -1,0 +1,26 @@
+{
+ "body": {
+  "file": "plant-wardrobe-body.obj",
+  "pivot": [
+   0,
+   0,
+   0
+  ]
+ },
+ "door-l": {
+  "file": "plant-wardrobe-door-l.obj",
+  "pivot": [
+   -0.436,
+   0.0,
+   0.225
+  ]
+ },
+ "door-r": {
+  "file": "plant-wardrobe-door-r.obj",
+  "pivot": [
+   0.436,
+   0.0,
+   0.225
+  ]
+ }
+}

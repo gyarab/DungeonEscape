@@ -1,0 +1,26 @@
+{
+ "frame": {
+  "file": "plant-door-frame.obj",
+  "pivot": [
+   0,
+   0,
+   0
+  ]
+ },
+ "leaf": {
+  "file": "plant-door-leaf.obj",
+  "pivot": [
+   -0.383,
+   0.0,
+   0.035
+  ]
+ },
+ "wheel": {
+  "file": "plant-door-wheel.obj",
+  "pivot": [
+   0.0,
+   0.98,
+   0.09
+  ]
+ }
+}

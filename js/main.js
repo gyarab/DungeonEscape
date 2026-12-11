@@ -98,7 +98,7 @@ class App {
         el('button', { onclick: () => m.everyone?.(this) }, 'The Dungeon Remembers Everyone', el('small', {}, 'One dungeon a week, one memory shared by every player')),
         el('button', { onclick: () => this.startDaily() }, 'Daily Challenge', el('small', {}, `${dailySeed().key} · Castle Crypt and Ashen Catacombs`)),
         el('button', { onclick: () => m.campaignMenu?.(this) }, "The Keeper's Route", el('small', {}, 'Campaign: four chapters')),
-        el('button', { onclick: () => m.sideMenu?.(this) }, 'Side maps', el('small', {}, 'Service Wing · Flooded Cistern · Bell Tower · Iron Foundry')),
+        el('button', { onclick: () => m.sideMenu?.(this) }, 'Side maps', el('small', {}, 'Service Wing · Flooded Cistern · Bell Tower · Iron Foundry · Power Plant')),
         el('button', { onclick: () => m.demo?.(this) }, 'Bell Tower demo', el('small', {}, 'Two escapes: the tower learns your first')),
         el('button', { onclick: () => m.extrasMenu?.(this) }, 'Contracts, expedition and more', el('small', {}, unlocks.rescue ? 'Rescue unlocked' : 'Contracts · Expedition · Co-op · Workshop')),
         el('button', { onclick: () => m.challengeImport?.(this) }, 'It Knows My Route', el('small', {}, 'Play a friend challenge code')),
@@ -198,7 +198,7 @@ class App {
       const list = progress.records(`dungeon:${d.id}`);
       return el('div', {}, el('h3', {}, d.name), list.length ? el('table', { class: 'board' }, ...list.map((r, i) => el('tr', {}, el('td', {}, `${i + 1}.`), el('td', {}, fmtTime(r.time)), el('td', {}, r.date)))) : el('p', { class: 'note' }, 'No escapes yet'));
     });
-    const side = ['service', 'cistern', 'tower', 'foundry'].map(m => { const list = progress.records(`map:${m}`); return list.length ? el('p', {}, `${THEMES[m]?.name ?? m}: best ${fmtTime(list[0].time)}`) : null; });
+    const side = ['service', 'cistern', 'tower', 'foundry', 'plant'].map(m => { const list = progress.records(`map:${m}`); return list.length ? el('p', {}, `${THEMES[m]?.name ?? m}: best ${fmtTime(list[0].time)}`) : null; });
     const daily = progress.daily();
     this.screen(
       el('h2', {}, 'Records'), ...boards, ...side,

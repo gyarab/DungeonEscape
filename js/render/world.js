@@ -256,6 +256,21 @@ export class World {
       if (level.xyf(hide.id)[2] !== f) continue;
       group.add(await this.hideFixture(level, hide, theme));
     }
+    for (const d of level.meta.def?.decor ?? []) if (d.at[2] === f) { const obj = await this.decor(level, d); if (obj) group.add(obj); }
+    // tube lights under the ceiling of a lamp-lit theme, along the corridors (glow only; they flicker)
+    if (theme.lamp) {
+      const strip = hasModel('plant-striplight') ? await loadModel('plant-striplight') : null;
+      if (strip) for (let y = 1; y < level.h - 1; y++) for (let x = 1; x < level.w - 1; x++) {
+        const id = level.id(x, y, f);
+        if (!level.walkable(id) || level.type[id] === T.STAIR || level.type[id] === T.LADDER || (x * 5 + y * 11 + f * 3) % 9 !== 0) continue;
+        const alongX = this.open(level, level.id(x - 1, y, f)) || this.open(level, level.id(x + 1, y, f));
+        const m = new THREE.Mesh(strip.whole, strip.material.clone());
+        m.position.set(x + 0.5, WALL_H - strip.height - 0.02, y + 0.5);
+        m.rotation.y = alongX ? 0 : Math.PI / 2;
+        group.add(m);
+        (this.flickerLamps ??= []).push({ mesh: m, f, x: x + 0.5, z: y + 0.5, kind: 'tube', seed: x * 13 + y * 7 + f * 31 });
+      }
+    }
     // wall-mounted torches (only the nearest few carry real lights)
     this.wallTorches ??= [];
     let count = 0;
@@ -264,7 +279,7 @@ export class World {
       if (level.type[id] !== T.FLOOR || (x * 7 + y * 13 + f * 5) % 23 !== 0) continue;
       const d = DIRS.find(d => !this.open(level, level.id(x + d.dx, y + d.dz, f)));
       if (!d) continue;
-      this.wallTorches.push({ x: x + 0.5 + d.dx * 0.47, z: y + 0.5 + d.dz * 0.47, f, yaw: d.yaw + Math.PI, out: new THREE.Vector3(-d.dx, 0, -d.dz) });
+      this.wallTorches.push({ x: x + 0.5 + d.dx * 0.47, z: y + 0.5 + d.dz * 0.47, f, yaw: d.yaw + Math.PI, out: new THREE.Vector3(-d.dx, 0, -d.dz), lamp: theme.lamp && hasModel(theme.lamp) ? theme.lamp : null, cx: x + 0.5, cz: y + 0.5, dx: d.dx, dz: d.dz });
       count++;
     }
     void count;
@@ -313,6 +328,25 @@ export class World {
     for (let i = 0; i < 4; i++) { const r = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.03, 0.03), wood); r.position.set(0, 0.12 + i * 0.25, 0); g.add(r); }
     g.rotation.y = Math.PI / 2;
     const w = new THREE.Group(); w.add(g); return w;
+  }
+
+  // a side map's set piece: on a blocked cell or the floor, or against the nearest wall
+  async decor(level, d) {
+    const model = await loadModel(d.model);
+    if (!model) return null;
+    const [x, y, f] = d.at;
+    const g = new THREE.Group();
+    g.add(new THREE.Mesh(model.whole, model.material));
+    const wallD = d.wall ? DIRS.find(w => !this.open(level, level.id(x + w.dx, y + w.dz, f))) : null;
+    if (wallD) {
+      const back = 0.5 - (model.depth ?? 0.3) / 2 - 0.01;
+      g.position.set(x + 0.5 + wallD.dx * back, model.info?.fixedAt ?? 0, y + 0.5 + wallD.dz * back);
+      g.rotation.y = Math.atan2(-wallD.dx, -wallD.dz);
+    } else {
+      g.position.set(x + 0.5, 0, y + 0.5);
+      g.rotation.y = d.yaw ?? 0;
+    }
+    return g;
   }
 
   async prop(name, rr = Math.random) {
@@ -444,12 +478,17 @@ export class World {
       group.add(holder);
       let view = { holder, type: t, open: level.open[id], anim: level.open[id] };
       if (t === T.DOOR || t === T.LOCKED) {
-        const name = theme.style === 'industrial' || theme.style === 'foundry' ? 'service-door' : 'door-wood';
+        const name = theme.door && hasModel(theme.door) ? theme.door : theme.style === 'industrial' || theme.style === 'foundry' ? 'service-door' : 'door-wood';
         const model = await loadModel(name);
         if (model?.parts?.leaf) {
           if (model.parts.frame) holder.add(new THREE.Mesh(model.parts.frame.geometry, model.material));
           const pivot = new THREE.Group(); pivot.position.copy(model.parts.leaf.pivot);
           pivot.add(new THREE.Mesh(model.parts.leaf.geometry, model.material));
+          if (model.parts.wheel) {   // the bulkhead door's wheel turns on its spindle as the door opens
+            const wheel = new THREE.Group(); wheel.position.copy(model.parts.wheel.pivot).sub(model.parts.leaf.pivot);
+            wheel.add(new THREE.Mesh(model.parts.wheel.geometry, model.material));
+            pivot.add(wheel); view.wheel = wheel;
+          }
           holder.add(pivot); view.leaf = pivot;
         } else {
           const pivot = new THREE.Group(); pivot.position.set(-0.45, 0, 0);
@@ -536,7 +575,8 @@ export class World {
         obj.position.set(x + 0.5 + d.dx * 0.44, 0.95, y + 0.5 + d.dz * 0.44);
         obj.rotation.y = d.yaw + Math.PI;
       } else if (PICKUP_MODELS[e.kind] || e.model) {
-        const name = e.model ?? PICKUP_MODELS[e.kind];
+        const th = this.floorThemes[f] ?? {};
+        const name = e.model ?? (e.kind === 'key' && th.key && hasModel(th.key) ? th.key : PICKUP_MODELS[e.kind]);
         const model = name ? await loadModel(name) : null;
         obj = new THREE.Group();
         if (model) obj.add(new THREE.Mesh(model.whole, model.material));
@@ -634,6 +674,7 @@ export class World {
       const target = sim.level.open[id] === 1 ? 1 : 0;
       v.anim += (target - v.anim) * Math.min(1, dt * 5);
       if (v.leaf) v.leaf.rotation.y = -v.anim * 1.7;
+      if (v.wheel) v.wheel.rotation.z = v.anim * 7;   // spun open before the leaf swings
       if (v.slab) { v.slab.position.y = WALL_H / 2 - v.anim * (WALL_H - 0.02); v.slab.visible = v.anim < 0.98; }
       if (v.curtain) v.curtain.position.y = (v.curtainRest ??= v.curtain.position.y) + v.anim * 1.8;
       if (v.planks) { for (const pl of v.planks) pl.visible = target === 0; if (v.remains) v.remains.visible = target !== 0; }
@@ -756,7 +797,7 @@ export class World {
       this.root.traverse(o => { if (o.isInstancedMesh) o.dispose(); if (o.geometry && !o.userData.shared) o.geometry.dispose?.(); });
     }
     this.torch?.dispose();
-    this.floors = []; this.waterMeshes = null; this.hideViews = null; this.wallTorches = [];
+    this.floors = []; this.waterMeshes = null; this.hideViews = null; this.wallTorches = []; this.flickerLamps = [];
     this.root = null;
   }
   // dispose of per-level resources between runs (TECH-002)

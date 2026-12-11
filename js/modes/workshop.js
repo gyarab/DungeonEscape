@@ -9,7 +9,7 @@ import { progress } from '../progress.js';
 import { itemName } from '../ui/report.js';
 import { download } from './replay.js';
 
-const MAPS = ['tower', 'service', 'cistern', 'foundry'];
+const MAPS = ['tower', 'service', 'cistern', 'foundry', 'plant'];
 const sig = d => JSON.stringify([d.map, d.key, d.items, d.habit]);
 
 function defaults(map) {

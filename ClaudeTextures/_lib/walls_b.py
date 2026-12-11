@@ -168,11 +168,37 @@ def plant_floor():
     col = col * (1 - 0.6 * oil[..., None]) + np.array((0.003, 0.003, 0.0028)) * 0.6 * oil[..., None]
     col *= (1 - 0.5 * craze - 0.6 * pit - 0.85 * cut)[..., None]
     seal = C.sstep(-0.6, 1.0, fb(2.4, 1.5, 12, 10))                                                            # worn sealer: shiny where it survives
-    rough = np.clip(0.78 - 0.22 * seal + 0.15 * track[..., 0] - 0.3 * oil + 0.2 * cut, 0.35, 1)
+    rough = np.clip(0.82 - 0.07 * seal + 0.1 * track[..., 0] - 0.25 * oil + 0.15 * cut, 0.45, 1)       # nearly even: patches of shine read as a noise map
     W.build_floor('plant-floor', H - H.min(), col, rough, size)
 
 
-BUILD = {'plant-wall': lambda: W.panel('plant-wall', _plant), 'plant-wall-b': lambda: W.panel('plant-wall-b', _plant, 400), 'plant-floor': plant_floor,
+def plant_ceiling():
+    """Plant ceiling: the underside of a ribbed steel deck, eight ribs to the metre, painted long ago:
+    rust in the troughs and along the laps, soot, a water stain or two."""
+    size = (1.0, 1.0)
+    X, Y = W.coords(size)
+    sh = X.shape
+    fb = lambda beta, k0, k1, seed, stretch=(1, 1): C.fbm(sh, size, beta, k0, k1, stretch=stretch, seed=seed)
+    d = wrapd(X, 0.125)                                              # ribs run along the passage
+    rib = C.sstep(0.014, 0.05, d)                                    # 0 in the trough, 1 on the flat that hangs lowest
+    H = 0.012 * rib          # shallow, with easy slopes: the 24 x 24 game mesh cannot follow deep ribs and the bake leaves pale stripes + 0.0004 * fb(2.4, 2, 30, 1)
+    lap = C.sstep(0.004, 0.0015, wrapd(Y - 0.5, 1.0)) * rib          # where two sheets overlap, once per tile
+    H += 0.0015 * C.sstep(0.0, 0.5, Y - 0.5) * 0 + 0.0012 * lap
+    for sx in (0.1875, 0.6875):                                      # fixings
+        fx = np.exp(-(((X - sx) ** 2 + (wrapd(Y - 0.25, 0.5)) ** 2) / 0.007 ** 2))
+        H += 0.003 * fx
+    mott = fb(2.0, 4, 200, 2)
+    col = np.array((0.0058, 0.0068, 0.0085)) * ((0.85 + 0.18 * mott) * (1 + 0.04 * fb(0.8, 120, 500, 3)))[..., None]      # dark: it hangs 0.6 m from the player's light
+    rust = np.clip(C.sstep(0.2, 1.4, fb(2.2, 3, 60, 4)) * (0.35 + 0.9 * (1 - rib)) + 1.2 * lap + C.sstep(1.2, 2.0, fb(2.4, 1.5, 10, 5)), 0, 1)[..., None]
+    col = col * (1 - 0.85 * rust) + np.array((0.016, 0.007, 0.003)) * (0.7 + 0.5 * C.sstep(-1, 1, fb(1.0, 60, 400, 6)))[..., None] * 0.85 * rust
+    soot = C.sstep(-0.8, 1.4, fb(2.4, 1.5, 9, 7))[..., None]
+    col *= 1 - 0.5 * soot
+    col *= (1 - 0.45 * (1 - rib))[..., None]                         # the troughs sit in their own dark
+    rough = np.clip(0.82 + 0.12 * rust[..., 0] + 0.05 * soot[..., 0], 0.5, 1)
+    W.build_floor('plant-ceiling', H - H.min(), col, rough, size)
+
+
+BUILD = {'plant-ceiling': plant_ceiling, 'plant-wall': lambda: W.panel('plant-wall', _plant), 'plant-wall-b': lambda: W.panel('plant-wall-b', _plant, 400), 'plant-floor': plant_floor,
          'service-concrete': lambda: W.panel('service-concrete', _concrete), 'service-concrete-b': lambda: W.panel('service-concrete-b', _concrete, 400),
          'service-concrete-c': lambda: W.panel('service-concrete-c', _concrete, 800), 'service-tile': tile}
 

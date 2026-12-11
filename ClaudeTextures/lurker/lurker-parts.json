@@ -1,0 +1,42 @@
+{
+ "body": {
+  "file": "lurker-body.obj",
+  "pivot": [
+   0.0,
+   0.0,
+   -0.0
+  ]
+ },
+ "arm-l": {
+  "file": "lurker-arm-l.obj",
+  "pivot": [
+   0.2031,
+   1.6749,
+   -0.0228
+  ]
+ },
+ "arm-r": {
+  "file": "lurker-arm-r.obj",
+  "pivot": [
+   -0.2083,
+   1.743,
+   -0.0628
+  ]
+ },
+ "leg-l": {
+  "file": "lurker-leg-l.obj",
+  "pivot": [
+   0.0895,
+   0.9535,
+   -0.2595
+  ]
+ },
+ "leg-r": {
+  "file": "lurker-leg-r.obj",
+  "pivot": [
+   -0.1308,
+   0.953,
+   -0.2613
+  ]
+ }
+}

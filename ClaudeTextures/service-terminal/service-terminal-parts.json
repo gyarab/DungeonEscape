@@ -1,0 +1,18 @@
+{
+ "body": {
+  "file": "service-terminal-body.obj",
+  "pivot": [
+   0,
+   0,
+   0
+  ]
+ },
+ "screen": {
+  "file": "service-terminal-screen.obj",
+  "pivot": [
+   0,
+   0.345,
+   0.109
+  ]
+ }
+}

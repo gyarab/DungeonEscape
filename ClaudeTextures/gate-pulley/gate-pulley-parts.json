@@ -1,0 +1,18 @@
+{
+ "cheek": {
+  "file": "gate-pulley-cheek.obj",
+  "pivot": [
+   0,
+   0,
+   0
+  ]
+ },
+ "wheel": {
+  "file": "gate-pulley-wheel.obj",
+  "pivot": [
+   0,
+   0.13,
+   0
+  ]
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "bracket": {
+  "file": "service-camera-bracket.obj",
+  "pivot": [
+   0,
+   0,
+   0
+  ]
+ },
+ "head": {
+  "file": "service-camera-head.obj",
+  "pivot": [
+   0.0,
+   0.125,
+   -0.0
+  ]
+ }
+}

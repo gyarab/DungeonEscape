@@ -1,0 +1,12 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>loading</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}canvas{width:100vw;height:100vh;display:block;cursor:grab}
+#note{position:fixed;left:12px;bottom:10px;font:13px system-ui,sans-serif;color:#d8cfc0;text-shadow:0 1px 2px #000;pointer-events:none}
+#fire{position:fixed;right:14px;bottom:12px;font:14px system-ui,sans-serif;padding:8px 14px;border-radius:6px;border:1px solid #6b5a44;background:#221b14;color:#ecdcc0;cursor:pointer}
+#fire:disabled{opacity:.55;cursor:default}
+#fire:hover:enabled{background:#33271b}</style>
+<canvas id="c"></canvas>
+<div id="note"></div>
+<button id="fire" hidden></button>
+<script type="module">import(`./preview.js?t=${Date.now()}`);</script>

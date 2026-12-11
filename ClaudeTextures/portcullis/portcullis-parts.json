@@ -1,0 +1,18 @@
+{
+ "frame": {
+  "file": "portcullis-frame.obj",
+  "pivot": [
+   0,
+   0,
+   0
+  ]
+ },
+ "gate": {
+  "file": "portcullis-gate.obj",
+  "pivot": [
+   0,
+   0,
+   0
+  ]
+ }
+}

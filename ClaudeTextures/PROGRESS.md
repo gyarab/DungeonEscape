@@ -1,0 +1,281 @@
+# ClaudeTextures progress
+
+Original models for Dungeon Escape, made to replace the downloaded ones in `.local-art/`.
+Nothing here is copied from `TEXTURES/` or `.local-art/`; existing models were only measured.
+
+## How to continue (read this first)
+
+- Tools: Blender 5.3 flatpak (GPU/OptiX works headless). It cannot see the host `/tmp`, so everything lives here.
+- Build one model: `_lib/run.sh <script.py> <name> [<name>...]`, e.g. `_lib/run.sh walls.py crypt-wall`.
+  Each build is self-contained and rewrites `ClaudeTextures/<name>/` completely.
+- Scripts: `_lib/ctlib.py` (shared library: mesh helpers, shader builder, material kit, high-to-low
+  bake, tiling heightfield, export, preview, save), `_lib/walls.py` (walls, floors),
+  `_lib/props_a.py` (barrels, torch), `_lib/props_b.py` (bottle, candle, vase, potions),
+  `_lib/props_c.py` (furniture, crate, wardrobes, basket), `_lib/props_d.py` (stone props, skeleton,
+  fire pit), `_lib/props_e.py` (keys and Service Wing steelwork).
+  A build takes 20 s to 5 min; run long batches in the background (foreground limit is 10 min).
+- Judge in the browser, not in Blender:
+  `python3 -m http.server 8137 --bind 127.0.0.1 --directory /home/vlada/dungeons` then open
+  `http://127.0.0.1:8137/ClaudeTextures/preview/index.html?m=<name>&v=a` (views a, b, c, d; `h` = held torch).
+  The page uses the game's own three.js, its fitting rules (copied from `js/local-art.js`) and its
+  lighting (copied from `js/render.js`). Screenshots go to `preview/shots/` (taken with the Playwright browser tool; it leaves a
+  `.playwright-mcp/` log folder in the project root, delete it afterwards).
+- Before showing the user anything: a fresh agent compares the browser screenshots with the mood
+  references and lists what looks fake; fix that first. At least two views and two fix rounds per model.
+
+## Per-model folder
+
+`<name>.blend` (game mesh + hidden `high` collection with the high-poly source and its procedural
+materials), `<name>.obj`, `<name>-color.png` (sRGB, ambient occlusion already multiplied in),
+`<name>-normal.png` (OpenGL), `<name>-roughness.png`, `<name>-ao.png` (kept for reference),
+`preview.png` (Blender render), `preview-game.png` (browser page, game lighting). `<name>` matches the file name in `.local-art/`.
+
+## Style decisions
+
+- All surfaces are dielectric (metalness 0). The game has no environment map, so metal is done with
+  dark colour, roughness contrast and normal detail.
+- The game's light is a very strong point light 10-40 cm from the camera, with no shadows. Up close
+  everything is over-lit and flat, so depth has to come from baked AO and cavity dirt in the colour map.
+  Albedo is kept low (stone about 0.05-0.10 linear, aged wood 0.01-0.06, iron 0.03). The downloaded
+  textures are 2-5x brighter and blow out next to the player.
+- Anything held in the hand sits about 0.4 m from the light: even black reads as pale tan there
+  (specular floor of the standard material). The torch therefore uses roughness near 1.
+- Props are judged at walking distance (1.3-3 m), not at 0.5 m.
+- Walls: irregular coursed blocks, chisel facets, recessed gritty mortar, soot towards the ceiling,
+  damp and moss towards the floor. Periodic in x; contrast between blocks is kept modest so the 1 m
+  repeat does not jump out. No unique landmarks on a tiling surface.
+- Wall panel OBJ: long in Z, stone face toward -X (the loader turns it +90 deg). A flat back face with
+  the same UVs is included in case a panel is ever seen from behind.
+- Props: origin bottom centre, front toward +Z in the OBJ. Exceptions follow the loader: wooden
+  wardrobes are exported like wall panels (front -X, `turn=True`), the skeleton is exported tipped
+  up (`lay=True`) because the loader lays it down, keys are centred and hang at y = 1.
+- Value separation matters more than detail: under the game light every mid-grey stone turns the
+  same sandy brown as the walls. Props get their own value and material: wood very dark
+  (0.004-0.025), shrine stone near black, burial stone and bone pale, boulder cold slate, iron and
+  paint dark with roughness contrast.
+- Service Wing = old power plant: thick grey-green enamel flaking to rust (`paint_s` in props_e),
+  rivets and spot welds, bare steel hinges and handles, brass plates, bakelite, conduit. No text.
+- Moving parts: `finish_prop(parts={...})` writes `<name>-<part>.obj` with the pivot at the origin and
+  `<name>-parts.json` with each pivot in the whole model's OBJ coordinates. All parts share the
+  model's one texture set. Done for: wardrobe and crypt-wardrobe (body, door-l, door-r),
+  service-locker (body, door-l, door-r), service-breaker (body, lever), service-door (frame, leaf).
+- Budgets: walls and floors < 2k triangles, props < 5k, monsters < 20k; textures 1024 (monsters 2048).
+
+## Notes for the game side (not changed by me)
+
+- `js/local-art.js` loads `.webp` from `/_local-art/`; these folders hold PNG. Converting and wiring
+  them in is a separate step outside `ClaudeTextures/`.
+- The loader skips normal/roughness maps for some names (`under-*`, `service-key`, `service-breaker`,
+  `skeleton`, `boulder`, monsters) and uses flat colours for `key`, `tomb`, `service-door` and the
+  potions. My versions of those will ship full map sets; the loader has to opt in to show them.
+- Wall panels are scaled to 0.997 m, which leaves a 3 mm gap between panels (dark hairline).
+
+Preview page controls: drag orbits the model, wheel zooms, keys 1-4 switch the preset views, H shows a
+wall-mounted model held in the hand; add `&clean` to hide the caption and button for screenshots.
+`index.html` loads `preview.js` with a time stamp, so a plain reload always picks up edits.
+
+### Fire (torch lighting and putting out)
+
+- `preview/fire.js` is a self-contained effect: `createFire(T, {anchor, scene, ...})` gives a procedural
+  flame (two billboard layers locked to world-up, GLSL noise, no textures), sparks, smoke, a point
+  light, and two timed animations: `ignite()` (three flint strikes, the third catches, the flame
+  creeps then whooshes up) and `extinguish(direction)` (gust bends and shreds the flame, embers are
+  blown off, smoke plume, embers cool over about 8 s). `emberMaterial()` makes a model's emissive
+  map behave like cooling embers. It takes the three.js module as an argument, so the game can
+  import it unchanged.
+- `crypt-torch-emissive.png` is the ember glow map (baked like the other maps). Any material can
+  get one: pass `glow=<colour socket>` to `NB.finish()` and `bake_hilo` writes `<name>-emissive.png`.
+- In the page: L or the button lights / puts out; `&lit=1` starts lit; K switches the player's own
+  light off so only the torch lights the corridor. In the held view (H) the flame drives the
+  player's light exactly like the game's `effects.light` (17 x level) and the hand moves: the head
+  is brought in and knocked by each strike; putting out is two sharp shakes.
+- Recordings: `preview/shots/crypt-torch-fire-wall.mp4|gif`, `crypt-torch-fire-held.mp4|gif`.
+- Game side (not done, outside ClaudeTextures/): the game's held torch has a small lathe "ember"
+  flame and no way to put the torch out; wiring needs `fire.js`, the emissive map in the loader
+  and a key binding. Reuse the same effect for crypt-bonfire and castle-candle (smaller scale).
+
+## Status
+
+Test set approved by the user on 2026-12-10 ("barrel and walls are really good", torch "looks good").
+Everything after that has been built, browser-checked from at least two views, reviewed by a fresh
+agent against the references and fixed, but not yet seen by the user.
+
+| Model | Script | State | Triangles |
+|---|---|---|---|
+| crypt-wall | walls | approved by the user | 1762 |
+| crypt-barrel | props_a | approved by the user | 1940 |
+| crypt-torch | props_a | approved; ember map and lighting / putting-out mode added | 1302 |
+| crypt-floor, floor | walls | reviewed, fixed (coursed flags, seamless edges measured) | 1154 each |
+| wall (castle brick on a stone plinth) | walls | reviewed, fixed | 1762 |
+| real-barrel | props_a | reviewed, fixed (dark bark hoops, darker staves) | 1940 |
+| castle-bottle, castle-candle, crypt-vase | props_b | reviewed, fixed | 388 / 424 / 932 |
+| potion-speed, potion-invisible | props_b | reviewed, fixed; emissive maps | 508 / 476 |
+| castle-table, crypt-table, castle-chair, under-box | props_c | reviewed, fixed | 616 / 484 / 880 / 440 |
+| wardrobe, crypt-wardrobe | props_c | reviewed, fixed; door parts | 1440 / 820 |
+| crypt-basket | props_c | reviewed, rebuilt with a real over-under weave | 872 |
+| under-pillar, under-ornament | props_d | reviewed, passed | 884 / 128 |
+| under-altar, boulder, tomb, skeleton, crypt-bonfire | props_d | second review fixes applied, browser-checked | 728 / 2576 / 348 / 4378 / 1128 |
+| key, service-key | props_e | second review fixes applied, browser-checked | 772 / 604 |
+| service-breaker, service-locker, service-door | props_e | reviewed, passed, polish applied | 404 / 388 / 752 |
+| service-concrete, service-tile | walls_b | built, two rounds, browser-checked; review pending | 1762 / 1154 |
+| service-pipe, service-pipe-elbow, service-pipe-bracket | props_f | built, browser-checked; review pending | 200 / 260 / 196 |
+| service-lamp, service-fuse, service-sign | props_f | built, browser-checked; review pending | 108 / 196 / 12 |
+| service-camera, service-terminal, service-vent | props_f | built, browser-checked; review pending | 212 / 178 / 104 |
+| service-shutter, service-shutter-box | props_f | built, browser-checked; review pending | 244 / 208 |
+| key-bronze, stone-throw, map-fragment, oil-flask | props_g | built, browser-checked; review pending | 772 / 80 / 96 / 224 |
+| door-wedge, door-wedge-snapped, noise-decoy, lantern | props_g | built, browser-checked; review pending | 12 / 24 / 244 / 648 |
+| ladder-wood, ladder-iron, trap-plate | props_g | built, browser-checked; review pending | 168 / 152 / 220 |
+| door-wood, portcullis | props_h | built, browser-checked; review pending | 576 / 616 |
+| gate-chain, gate-pulley, gate-lever | props_h | built, browser-checked; review pending | 396 / 252 / 172 |
+| stone-arch, under-arch | props_h | built, browser-checked; review pending | 748 / 748 |
+| hunter | monsters | detail and colour passes done at the user's request; verdict pending | 18086 |
+| lurker | monsters | same, with a stained sack over the head instead of a skull (pending) | 19110 |
+
+Reviewer findings that became rules:
+- Wood: 30-40% darker than first tried, greyer, matt, finer grain, dirt at the floor, dust on tops.
+- Glass is opaque in the game: near-black tinted body, very low roughness, thin dust film, liquid as
+  a dark-to-light gradient with no marbling.
+- Bones must be the palest thing in the scene, rough not waxy, with joint shapes (ball, paired
+  knuckles), not plain tubes.
+- Bake cage must be larger than the deepest chip or relief, or the miss bakes black.
+- The preview's low view (camera under the light) makes table and altar tops look black; that is
+  the game's light sitting 15 cm below the eye, not a texture fault. Judge at eye height 1.48 m.
+
+Service Wing surfaces (`_lib/walls_b.py`): `service-concrete` is board-marked concrete with tie-rod
+holes weeping rust and a works-green painted dado to 1.16 m; `service-tile` is black quarry tile,
+eight to the metre. The game today only loads `service-concrete-*` and `service-tile-*` texture
+sets onto generated geometry (js/industrial.js); the panel OBJs are there if it switches to
+panels. View props in the wing with `&wall=service-concrete&floorm=service-tile`.
+
+Wall and floor generators (`_lib/walls.py`):
+- `masonry()` coursed blocks (walls; `wrap_y=True` for floor slabs; `bounds`, `edge_joint=False` and a
+  length function for brick), `break_slabs()` cracks, `tint_blocks()` colour, `weather()`
+  dirt/damp/moss/soot/salt (`floor=True` for floors).
+- `stone_wall()` + `crypt_wall()` are the approved dungeon wall: do not change their output (it was
+  fingerprinted before `masonry()` was extended and is identical).
+- Floors are 45 mm thick (flat back face) so the game's exact fit does not stretch the relief.
+- Tile edges were measured: the difference across the seam equals the difference between
+  neighbouring pixels inside the tile (colour and normal, both axes for floors, x for walls).
+
+Known limits, told to the user:
+- One 1 m panel repeated along a corridor can always be spotted when you look for it. A real cure
+  is 2-3 panel variants chosen per cell on the game side; the generator can make them (other seeds).
+- The held torch is 0.4 m from the game light and reads pale whatever its colour.
+- The game leaves 3 mm gaps between panels and tiles (0.997 scale); they show as dark hairlines.
+- Wall-mounted props (torch, plaque) are placed by the game about 2-4 cm off the wall face.
+- The game draws `key`, `tomb`, `service-door` and the potions in one flat colour and ignores their
+  textures; only their shape shows until the loader is changed.
+
+Second review (2026-12-10), all applied the same day (kept as a record of what the reviewer looks for):
+- key: darker brass with near-black tarnish in the recesses, thinner bit with two or three wards.
+  Cause of the flat look: `edge_mask` radius 3 mm covers a whole key; use about 1 mm for small things.
+- service-key: dark gunmetal (same edge-mask cause makes it pale), round the tally (24 segments on
+  the game mesh), solid bit with ward cuts, punch marks instead of the three bars.
+- skeleton: black shards on the ribs (bake cage 3.5 mm is smaller than the rib offset: use 6 mm),
+  dirtier bones with stained joints, a patch of dirt or rotted cloth under it.
+- boulder: make it a pile of 5-7 angular blocks with a rubble skirt and pale fresh-break faces.
+- crypt-bonfire: grey angular sooted stones, glow only on faces turned to the fire, embers in an
+  ash bed, not on the log sides, logs as collapsed charred stubs, scorch ring on the floor.
+- under-altar: two black dashes left on the slab edge, pale tallow candles with wicks (keep under
+  5 cm or the uniform fit shrinks the altar), darker dried blood in the bowl and channel.
+- tomb: the gabled lid reads as a tilted slab from the front: use a flat moulded slab pushed askew
+  with a skull and bones visible inside; lid the same value as the chest; black specks round the
+  rosettes come from the chest surface poking through the relief panel (raise the panel 5 mm).
+- optional polish: breaker (bigger paint chips, darker green, one zigzag on the warning plate, dark
+  glass, conduit elbowed into the wall), locker (pressed door panels, rust low down, thicker
+  handles), door (green enamel frame and kick plate, thicker bare-steel bars, dark keyhole).
+- `chip()` in props_d was fixed (one direction per chip); it used to fold edges and bake black.
+- Flat sheets on the floor (shroud, grit, ash) must face up: use `face_up()` in props_d. Facing
+  down, the baked normals point into the floor and the game renders the sheet black.
+- Small things within about 1 m of the player (the floating keys) look pale whatever their
+  texture: that is the game's light, not the albedo.
+- Sizes are fixed by the game's placement boxes, so "make it taller" advice cannot be followed.
+
+Monsters (`_lib/monsters.py`). The user's verdict on the first versions (2026-12-10): "the monsters
+are not scary enough". What changed, and what the reviewer said makes them read as toys:
+- No balls anywhere: sphere joints, bead knuckles, a row of round spine knobs and round buttocks
+  read as an animatronic. Joints are now uneven bone ends (short tubes), fingers are waisted
+  phalanges, spine knobs are uneven ovals.
+- Value: hunter near black (albedo 0.0005-0.004), lurker cold grey; bone shows pale through the
+  skin (`mark_bone` writes a vertex attribute from the clay that stood for bone), eye sockets and
+  nose are painted black (`pits`), mouths near-black red (`mouth`), black slaver below (`drool`).
+  Blood-red patches looked like paint: keep them few and dark brown-red.
+- Faces: a real skull (`skull_clay`, from props_d.skull_shape) added in the last fuse so it stays
+  sharp, far too big for the neck, tilted; eyes are 4.6 mm sparks deep in the sockets.
+- Hunter: stoops, torso twisted, left arm lunging at the player, right arm cocked high, jaw
+  dropped 42 degrees and skewed, needle teeth, claws. Lurker: tall, jawless blind skull lolling
+  42 degrees, one shoulder dropped, a gash from collar bone to navel cut out of the chest
+  (boolean) with two rows of uneven rib-fangs, one arm past the knee, the other hand flat on
+  the wall with long thin fingers. They must differ in value, eye colour (orange-red / cold
+  white) and hands (claws / long fingers).
+- Detail pass (user: "much better but more details would be better"): the skin material gained
+  healed slashes, clusters of boils, raised veins, stronger sinew and cracked, pitted, stained
+  bone (bump strength 1.5); and each creature wears things with their own materials, passed to
+  `assemble(gear=...)`: hunter an iron collar and a wrist shackle trailing chain and sacking rags
+  on a rope belt; lurker a noose with its cut tail, iron spikes driven into the shoulders and
+  strings of flesh across the chest gash. Gear must be placed with care: anything stray widens
+  the bounding box and the exact fit squeezes the whole creature.
+- Colour pass (user: "add colour to it, skull, they look similar (they shouldn't)"): the two must
+  not share a head or a palette. Hunter: burnt red-brown hide, yellowed ivory skull, fresh blood
+  round the teeth and on the lunging hand, orange-red eyes. Lurker: no skull at all, a burlap sack
+  over the head tied with the noose (`sack_head`, `sack_mat`), two cold white points through the
+  weave, drowned blue-green skin with purple mottling, crimson chest gash. `skin_mat` takes
+  `mottle`, `gore` and `slaver` colours for this.
+- The sack's stains (vertex attribute 'stain' under the eyes and mouth) were first baked so
+  soft that the game's light washed them out; they are now thresholded to a hard-edged soaked
+  patch, near black. Check a faint effect in the colour PNG before assuming it failed.
+- Screenshots: `_lib/shot.sh <model> key=query ...` (headless browser, needs the server on 8137).
+- Backup: the user wants the textures committed to the private repo KuranV/ABC as work goes on,
+  and nothing but `ClaudeTextures/` touched there. Copy this folder into `~/ABC/ClaudeTextures`
+  with rsync, add only that folder, commit, `git pull --rebase`, push. Another session commits
+  sounds in the same working copy. Files over 100 MB need Git LFS (three blends are listed in
+  that repo's root .gitattributes): keep new blend files under that size.
+- Method: clay. Balls and tubes fused by voxel remesh and smoothed in three stages (masses 5 mm,
+  bone-under-skin 3.5 mm, hands/feet/sinews/skull 2.4 mm), then decimated to the game mesh.
+  One fused skin; `split_parts()` cuts it at shoulder and hip and gives each face to the nearest
+  limb axis; limbs are exported capped as `<name>-arm-l|arm-r|leg-l|leg-r.obj` with the pivot at
+  the origin (left and right are the creature's own). The build log prints the triangle count of
+  each part; they should be roughly even left to right.
+- Each model is stretched to fill its box exactly, so poses must fill width and depth.
+- Blender's Pointiness saturates on voxel meshes: do not use it in the skin material.
+- The Playwright browser tool lost its browser (version mismatch); screenshots are taken with
+  the headless shell in `~/.cache/ms-playwright/chromium_headless_shell-*/` instead:
+  `chrome-headless-shell --no-sandbox --window-size=960,600 --enable-unsafe-swiftshader
+  --use-angle=swiftshader --virtual-time-budget=25000 --screenshot=out.png "<page url>"`.
+  Monster views used: `v=a`, `v=b`, `v=d`, `v=b&yaw=1.1`, `v=b&yaw=3.14`,
+  `cam=0.45,1.5,1.3&look=0.5,1.5,0.3`.
+
+Service Wing fixtures (`_lib/props_f.py`, built on the `Metal` class in props_e, which now also
+has a 'glow' layer for lamp glass and pilot lights and a 'white' layer for ceramic). These are new
+names, not in the game's placement table; the preview page shows each at the size it was modelled
+(table in preview.js) and hangs wall fixtures at a sensible height (`fixedAt`, or `&y=`).
+Sizes follow js/industrial.js where the game draws the thing today (lamp 0.52 x 0.22 x 0.075 under
+the ceiling, pipe 75 mm at 1.88 m, collar about 0.1 m). Moving parts: service-camera (bracket,
+head: pivot on the bracket pin), service-terminal (body, screen: a flat quad to draw the feed
+on), service-shutter (frame, curtain: origin at the middle of its bottom edge),
+service-shutter-box (body, lamp, button-up, button-down). The lamp glass, the terminal's first
+pilot light and the shutter box's lamp have emissive maps.
+
+Shared pickups and tools (`_lib/props_g.py`): key-bronze (the same key in verdigrised bronze),
+stone-throw, map-fragment (stands upright so its face shows while it turns), door-wedge and
+door-wedge-snapped, noise-decoy (parts body, key), lantern (one model for the hand and the floor;
+parts body, bail; the glass has an emissive map and the game adds the flame), oil-flask,
+ladder-wood and ladder-iron (1 m sections that stack, rungs every 0.25 m), trap-plate.
+
+Castle and dungeon set (`_lib/props_h.py`): door-wood (oak plank door with a bronze lock; parts
+frame, leaf hung on the hinge side), portcullis (parts frame, gate with its origin at the foot),
+gate-chain (0.53 m section), gate-pulley (parts cheek, wheel), gate-lever (parts mount, lever),
+stone-arch (round, keystone) and under-arch (pointed, basalt; same size as the game's
+`under-arch` box). Door, portcullis and arches fill one corridor opening, 0.93-0.95 x 2.07 m.
+
+Checklist entries not started: castle and dungeon ceilings; cave wall, floor, ceiling, outcrop, rubble, under-arch, secret stone door, shortcut
+lever, sliding slab, route plaque; the whole Flooded Cistern, Bell Tower, campaign and Iron
+Foundry sections.
+
+To do, in order:
+1. Get the user's verdict on the redesigned monsters and act on it.
+2. Monsters: hunter, lurker (2048 textures, under 20k triangles). Measure `.local-art/hunter.obj`
+   and `lurker.obj` first (placement boxes .97 x 1.90 x .75 and .98 x 1.97 x .78, exact fit).
+3. Fresh-agent review of the Service Wing set (walls_b, props_f), then fix.
+4. The rest of MODEL_CHECKLIST.md (list above). The user was asked for two or three power-plant
+   reference pictures; none received yet.

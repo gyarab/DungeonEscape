@@ -1,0 +1,18 @@
+{
+ "body": {
+  "file": "service-breaker-body.obj",
+  "pivot": [
+   0,
+   0,
+   0
+  ]
+ },
+ "lever": {
+  "file": "service-breaker-lever.obj",
+  "pivot": [
+   0.117,
+   0.255,
+   -0.02
+  ]
+ }
+}

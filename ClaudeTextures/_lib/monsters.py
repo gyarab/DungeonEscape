@@ -1,0 +1,985 @@
+"""Monsters: hunter and lurker. Each is modelled like clay: overlapping balls and tubes are fused by
+voxel remeshing and smoothed into one skin, bony detail is added and fused again, then anatomy
+(ribs, hollows, sockets) is pushed into the surface. Body, arms and legs stay separate skins that
+overlap at shoulder and hip, so the game can swing the limbs about those joints.
+Usage: blender -b --python monsters.py -- hunter|lurker"""
+import sys, os, math
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import numpy as np
+import bpy
+from mathutils import Vector, Euler, Matrix
+import ctlib as C
+from props_d import co_get, co_set, spline
+
+Z = np.array((0.0, 0.0, 1.0))
+
+
+def V(p):
+    return np.array(p, float)
+
+
+def unit(v):
+    v = np.array(v, float)
+    return v / np.linalg.norm(v)
+
+
+class Frame:
+    """A posed local frame (the head): forward is -y, up is z; pitch tips the nose down."""
+
+    def __init__(self, origin, pitch=0.0, yaw=0.0, roll=0.0):
+        self.rot = Euler((math.radians(pitch), math.radians(roll), math.radians(yaw)), 'XYZ')
+        self.M = np.array(self.rot.to_matrix())
+        self.o = V(origin)
+
+    def __call__(self, p):
+        return self.o + self.M @ V(p)
+
+    def d(self, v):
+        return self.M @ V(v)
+
+
+# ------------------------------------------------------------------ clay
+def ball(c, r, scale=(1, 1, 1), rot=None, segs=24):
+    ob = C.uvsphere('ball', r, tuple(c), scale, segs=segs, rings=max(6, segs // 2))
+    if rot is not None:
+        ob.rotation_euler = rot
+    C.apply_tf(ob)
+    return ob
+
+
+def axes_rot(a, b, c):
+    """Euler rotation that takes x, y, z to the three unit vectors."""
+    return Matrix(np.stack([a, b, c], 1).tolist()).to_euler()
+
+
+def tube(pts, radii, sides=16, flat=1.0, step=0.012, ends=True):
+    """Sausage through the points; radii per point. flat scales the section sideways (see C.sweep)."""
+    pts = np.array(pts, float)
+    radii = [radii] * len(pts) if np.isscalar(radii) else list(radii)
+    seg = np.linalg.norm(np.diff(pts, axis=0), axis=1)
+    d = np.concatenate([[0], np.cumsum(seg)]) / seg.sum()
+    n = max(4, int(seg.sum() / step) + 2)
+    P = spline(pts, n) if len(pts) > 2 else np.linspace(pts[0], pts[-1], n)
+    obs = [C.sweep('tube', [tuple(p) for p in P], lambda u: float(np.interp(u, d, radii)), sides, flat=flat)]
+    if ends:
+        for p, r in ((pts[0], radii[0]), (pts[-1], radii[-1])):
+            if r > 0.003:
+                obs.append(ball(p, r * min(flat, 1.0), segs=sides))
+    return obs
+
+
+def spike(base, tip, r, bend=(0, 0, 0), lo_seg=1):
+    """Claw, tooth or spine: (high-poly, game mesh). Face attribute pid runs 0 at the root to 1 at the tip."""
+    b, t, r = V(base), V(tip), float(r)
+    ctl = np.array([b, (b + t) / 2 + V(bend), t])
+    hi = C.sweep('hi-spike', [tuple(p) for p in spline(ctl, 9)], lambda u: r * (1 - u) ** 0.75 + 0.0004, 10)
+    C.tag(hi, per_face=np.concatenate([np.repeat(np.linspace(0, 1, 8), 10), [0, 1]]))
+    lo = C.sweep('lo-spike', [tuple(p) for p in spline(ctl, lo_seg + 1)], lambda u: r * 1.1 * (1 - u) ** 0.75 + 0.0004, 4, caps=False)
+    return hi, lo
+
+
+def flat_list(obs):
+    out = []
+    for o in obs:
+        out += flat_list(o) if isinstance(o, (list, tuple)) else [o]
+    return out
+
+
+def fuse(obs, name, voxel, smooth=0, factor=0.5):
+    obs = flat_list(obs)
+    ob = C.join(obs, name) if len(obs) > 1 else obs[0]
+    ob.name = name
+    C.mod(ob, 'REMESH', mode='VOXEL', voxel_size=voxel, adaptivity=0.0)
+    if smooth:
+        C.mod(ob, 'SMOOTH', factor=factor, iterations=smooth)
+    return ob
+
+
+def push(ob, fn):
+    """Move every vertex along its normal by fn(positions, normals)."""
+    p, n = co_get(ob), co_get(ob, 'normal')
+    co_set(ob, p + n * fn(p, n)[:, None])
+
+
+def dent(ob, c, rad, depth):
+    c = V(c)
+    push(ob, lambda p, n: -depth * np.exp(-2.5 * (np.linalg.norm(p - c, axis=1) / rad) ** 2))
+
+
+class Surf:
+    """Where the skin is: front or back surface (y) of a mesh at a given x and height."""
+
+    def __init__(self, ob):
+        self.p = co_get(ob)
+
+    def y(self, x, z, front=False, tol=0.007):
+        while True:
+            m = (np.abs(self.p[:, 0] - x) < tol) & (np.abs(self.p[:, 2] - z) < tol)
+            if m.any():
+                return float(self.p[m, 1].min() if front else self.p[m, 1].max())
+            tol *= 1.6
+
+    def front(self, x, z):
+        return self.y(x, z, True)
+
+    def back(self, x, z):
+        return self.y(x, z, False)
+
+
+def cords(ob, specs, n=11):
+    """Sinews lying on the skin of a limb. specs: [(start, end, side direction, reach, radius)]:
+    for points along start-end the skin is found looking out along the direction (no further than
+    reach) and a thin cord is laid there, mostly sunk in."""
+    P = co_get(ob)
+    out = []
+    for a, b, d, reach, rad in specs:
+        a, b = V(a), V(b)
+        ax = unit(b - a)
+        d = unit(V(d) - ax * (V(d) @ ax))
+        pts = []
+        for t in np.linspace(0.06, 0.94, n):
+            c = a + (b - a) * t
+            w = P - c
+            al = w @ ax
+            m = np.abs(al) < 0.008
+            w = w[m] - np.outer(al[m], ax)
+            ln = np.linalg.norm(w, axis=1) + 1e-9
+            k = ((w @ d) / ln > 0.9) & (ln < reach)
+            if k.any():
+                pts.append(c + d * (ln[k].max() - rad * 0.3))
+        if len(pts) > 3:
+            out.append(tube(pts, [rad * 0.7] + [rad] * (len(pts) - 2) + [rad * 0.7], sides=10, step=0.008, ends=False))
+    return out
+
+
+def lowpoly(hi, name, tris):
+    lo = hi.copy()
+    lo.data = hi.data.copy()
+    lo.name = name
+    bpy.context.scene.collection.objects.link(lo)
+    lo.data.materials.clear()
+    C.mod(lo, 'DECIMATE', decimate_type='COLLAPSE', ratio=tris / C.tris(lo), use_collapse_triangulate=True)
+    return lo
+
+
+def fit_box(objs, ref, size):
+    """Scale everything so that ref exactly fills the game's box (x, y, z here), feet on the floor.
+    Returns the same mapping for single points (pivots, material landmarks)."""
+    p = np.concatenate([co_get(o) for o in ref])
+    lo, hi = p.min(0), p.max(0)
+    s = V(size) / (hi - lo)
+    t = -(lo + hi) / 2 * s
+    t[2] = -lo[2] * s[2]
+    for o in objs:
+        co_set(o, co_get(o) * s + t)
+    return lambda q: V(q) * s + t
+
+
+# ------------------------------------------------------------------ limbs
+def hand(W, hd, pn, side, scale=1.0, curl=1.0, seed=0, fingers=4, claw=0.05, reach=1.0, thick=1.0):
+    """Clay and claws for a hand at wrist W. hd: wrist to knuckles, pn: the way the palm faces."""
+    rng = np.random.default_rng(seed)
+    hd = unit(hd)
+    pn = unit(pn - hd * (pn @ hd))
+    sa = side * np.cross(hd, pn)                      # toward the little finger
+    clay, claws = [], []
+    clay.append(ball(W + hd * 0.042 * scale, 1, (0.031 * scale, 0.046 * scale, 0.013 * scale), axes_rot(sa, hd, pn)))
+
+    def digit(b, d, lens, curls, r0, cl):
+        pts = [b]
+        for l, c in zip(lens, curls):
+            d = unit(d + pn * c * curl * rng.uniform(0.8, 1.2))
+            pts.append(pts[-1] + d * l)
+        path, rad = [pts[0]], [r0 * 1.05]
+        for i in range(1, len(pts)):                                          # each bone waisted between its joints
+            t = 1 - 0.16 * i
+            path += [pts[i - 1] * 0.5 + pts[i] * 0.5, pts[i] - pn * r0 * 0.12]
+            rad += [r0 * 0.72 * t, r0 * (1.02 if i < len(pts) - 1 else 0.62) * t]
+        clay.append(tube(path, rad, sides=12, step=0.005))
+        dc = unit(d + pn * 0.6)
+        claws.append(spike(pts[-1] - d * 0.008, pts[-1] + dc * cl, r0 * 0.66, bend=-pn * cl * 0.14, lo_seg=2))
+    for i in range(fingers):
+        k = i - (fingers - 1) / 2
+        clay.append(tube([W - pn * 0.01 * scale, W + hd * 0.078 * scale + sa * k * 0.021 * scale - pn * 0.012 * scale], [0.0085 * scale, 0.0075 * scale],
+                         sides=10, ends=False))                                             # bones of the hand
+        ln = scale * (1 - 0.07 * abs(k) - 0.06 * (k > 0)) * rng.uniform(0.95, 1.05)
+        digit(W + hd * 0.078 * scale + sa * k * 0.021 * scale, unit(hd + sa * k * 0.27 - pn * 0.14),
+              (0.06 * ln * reach, 0.047 * ln * reach, 0.036 * ln * reach), (0.05, 0.5, 0.75), 0.0108 * scale * thick, claw * ln)
+    digit(W + hd * 0.03 * scale - sa * 0.034 * scale, unit(-sa * 0.8 + hd * 0.5 + pn * 0.25),
+          (0.05 * scale * reach, 0.038 * scale * reach), (0.1, 0.5), 0.0115 * scale * thick, claw * 0.85 * scale)
+    return clay, claws
+
+
+def foot(F, fd, side, scale=1.0, toes=3, seed=0, claw=0.048):
+    """Clay and claws for a foot whose pad sits at F on the floor, toes along fd."""
+    rng = np.random.default_rng(seed)
+    fd = unit((fd[0], fd[1], 0))
+    sa = side * np.cross(fd, Z)
+    clay, claws = [ball(F, 1, (0.04 * scale, 0.055 * scale, 0.03 * scale), axes_rot(sa, fd, Z))], []
+    for i in range(toes):
+        k = i - (toes - 1) / 2
+        d = unit(fd + sa * k * 0.45)
+        ln = scale * (1 - 0.12 * abs(k)) * rng.uniform(0.95, 1.05)
+        b = F + d * 0.035 * scale - Z * 0.006 * scale
+        p1 = b + d * 0.055 * ln + Z * 0.012 * scale
+        p2 = p1 + d * 0.042 * ln - Z * 0.016 * scale
+        r0 = 0.0165 * scale
+        clay.append(tube([b, b * 0.5 + p1 * 0.5, p1 + Z * r0 * 0.15, p1 * 0.5 + p2 * 0.5, p2], [r0, r0 * 0.78, r0 * 1.0, r0 * 0.7, r0 * 0.68], sides=12, step=0.006))
+        claws.append(spike(p2 - d * 0.008, p2 + d * claw * ln - Z * (p2[2] - 0.004), r0 * 0.6, bend=Z * 0.012, lo_seg=2))
+    return clay, claws
+
+
+def arm(side, S, E, W, hd, pn, r, seed, hand_scale=1.0, curl=1.0, claw=0.05, fingers=4, reach=1.0, thick=1.0):
+    """Clay for one arm from shoulder S through elbow E to wrist W. r: radii at shoulder, biceps,
+    elbow, forearm, wrist. Returns the layers: core (masses), mid (bone under skin), fine (hand,
+    cords) and the claws."""
+    S, E, W = V(S), V(E), V(W)
+    back = unit(np.cross(E - S, W - E) * side + 1e-6)
+    out = unit(np.cross(W - E, back))
+    core = [ball(S + unit(E - S) * r[0] * 0.6, 1, (r[0] * 0.8, r[0] * 0.85, r[0] * 1.7), axes_rot(out, np.cross(unit(E - S), out), unit(E - S))),   # shoulder muscle
+            tube([S, E], [r[1] * 0.6, r[2] * 0.8]), tube([E, W], [r[2] * 0.8, r[4]])]           # bone
+    sv = np.cross(unit(W - E), out)
+    for k in (-1, 1):                                                                           # a muscle each side of the bone
+        core.append(tube([S + out * k * r[0] * 0.2, S * 0.58 + E * 0.42 + out * k * r[1] * 0.5, E + out * k * r[2] * 0.2],
+                         [r[0] * 0.75, r[1] * (0.82 if k < 0 else 0.7), r[2] * 0.7]))
+        core.append(tube([E + sv * k * r[2] * 0.3, E * 0.72 + W * 0.28 + sv * k * r[3] * 0.48 + out * 0.008, W + sv * k * r[4] * 0.3],
+                         [r[2] * 0.72, r[3] * 0.72, r[4] * 0.75]))
+    el = unit(E - (S + W) / 2)
+    u_, sv_ = unit(W - E), np.cross(unit(W - E), out)
+    mid = [tube([E + el * r[2] * 0.2 - u_ * r[2] * 0.5, E + el * r[2] * 1.0 - u_ * r[2] * 0.1, E + el * r[2] * 0.5 + u_ * r[2] * 1.4], [r[2] * 0.45, r[2] * 0.4, r[2] * 0.2])]   # point of the elbow
+    for k in (-1, 1):                                                                           # knuckles of the joint either side
+        mid.append(tube([E + sv_ * k * r[2] * 0.7 - u_ * r[2] * 0.6, E + sv_ * k * r[2] * 0.85 + u_ * r[2] * 0.3], [r[2] * 0.3, r[2] * 0.42 if k > 0 else r[2] * 0.3], ends=True))
+    clay, claws = hand(W, hd, pn, side, hand_scale, curl, seed, fingers=fingers, claw=claw, reach=reach, thick=thick)
+    fine = [clay, tube([W + sv_ * r[4] * 0.75 - u_ * r[4] * 1.2, W + sv_ * r[4] * 0.95 - u_ * r[4] * 0.1], [r[4] * 0.3, r[4] * 0.5]),
+            tube([W - sv_ * r[4] * 0.7 - u_ * r[4] * 0.9, W - sv_ * r[4] * 0.8], [r[4] * 0.3, r[4] * 0.38])]     # wrist bones
+    for k in (-1, 1):                                                                           # cords along the forearm
+        sv = np.cross(unit(W - E), out) * k
+        fine.append(tube([E * 0.78 + W * 0.22 + out * r[3] * 0.8 + sv * r[3] * 0.35, E * 0.4 + W * 0.6 + out * r[3] * 0.6 + sv * r[3] * 0.3,
+                          W + out * r[4] * 0.7 + sv * r[4] * 0.4], 0.006, sides=10, ends=False))
+    lines = [(S, E, out, r[0] * 1.7, 0.006), (S, E, -out, r[0] * 1.7, 0.0065), (S, E, np.cross(unit(E - S), out), r[0] * 1.7, 0.0055),
+             (S, E, -np.cross(unit(E - S), out), r[0] * 1.7, 0.0055)]
+    axis = [(S, r[0]), (E, r[2]), (W, r[4]), (W + unit(hd) * 0.3 * hand_scale, 0.05 * hand_scale)]
+    return dict(core=core, mid=mid, fine=fine, claws=claws, cords=lines, axis=axis)
+
+
+def leg(side, H, K, A, F, fd, r, seed, foot_scale=1.0, toes=3, claw=0.048):
+    """Clay for one leg: hip H, knee K, hock A, pad F. r: radii at hip, thigh, knee, calf, hock, pastern."""
+    H, K, A, F = V(H), V(K), V(A), V(F)
+    fwd = unit((fd[0], fd[1], 0))
+    top = F + Z * 0.035 * foot_scale
+    lat = np.cross(unit(K - H), fwd)
+    core = [ball(H + unit(K - H) * r[0] * 0.5, 1, (r[0] * 0.8, r[0] * 0.85, r[0] * 1.6), axes_rot(lat, np.cross(unit(K - H), lat), unit(K - H))),
+            tube([H, K], [r[1] * 0.75, r[2] * 0.85]), tube([K, A], [r[2] * 0.85, r[4]]), tube([A, top], [r[4], r[5]]),
+            tube([H + fwd * r[0] * 0.3, H * 0.58 + K * 0.42 + fwd * r[1] * 0.62, K + fwd * r[2] * 0.3], [r[0] * 0.7, r[1] * 0.72, r[2] * 0.7]),     # front of the thigh
+            tube([K - fwd * r[2] * 0.3, K * 0.72 + A * 0.28 - fwd * r[3] * 0.75, A - fwd * r[4] * 0.6], [r[2] * 0.7, r[3] * 0.8, r[4] * 0.6])]     # calf
+    for k in (-1, 1):                                                                           # hamstrings
+        core.append(tube([H - fwd * r[0] * 0.3 + lat * k * r[0] * 0.2, H * 0.55 + K * 0.45 - fwd * r[1] * 0.55 + lat * k * r[1] * 0.28,
+                          K - fwd * r[2] * 0.3 + lat * k * r[2] * 0.4], [r[0] * 0.6, r[1] * 0.62, r[2] * 0.45]))
+    dn = unit(A - K)
+    mid = [ball(K + fwd * r[2] * 0.7, 1, (r[2] * 0.45, r[2] * 0.32, r[2] * 0.6), axes_rot(lat, fwd, np.cross(lat, fwd)), segs=16),   # knee cap
+           tube([K + fwd * r[2] * 0.5 + dn * r[2] * 0.6, K * 0.45 + A * 0.55 + fwd * (r[3] * 0.55)], [r[2] * 0.38, r[2] * 0.2], ends=False),      # shin ridge
+           tube([A - fwd * r[4] * 0.3 - dn * r[4] * 1.5, A - fwd * r[4] * 1.3 + Z * r[4] * 0.6], [r[4] * 0.5, r[4] * 0.6])]         # heel bone
+    for k in (-1, 1):
+        mid.append(tube([K + lat * k * r[2] * 0.75 - dn * r[2] * 0.7, K + lat * k * r[2] * 0.9 + dn * r[2] * 0.5], [r[2] * 0.3, r[2] * 0.42 if k > 0 else r[2] * 0.34]))
+    clay, claws = foot(F, fd, side, foot_scale, toes, seed, claw)
+    fine = [clay, tube([K * 0.5 + A * 0.5 - fwd * (r[3] * 0.85 + 0.004), A - fwd * r[4] * 0.95 + Z * 0.012], [0.0085, 0.007], sides=10, ends=False)]
+    lines = [(H, K, fwd + lat * k, r[0] * 1.7, 0.007) for k in (-0.9, 0.0, 0.9)] + [(H, K, -fwd + lat * k, r[0] * 1.7, 0.0065) for k in (-0.6, 0.6)]
+    lines += [(K, A, fwd, r[3] * 2.0, 0.008), (K, A, lat, r[3] * 2.0, 0.006), (K, A, -lat, r[3] * 2.0, 0.006)]
+    axis = [(H, r[0]), (K, r[2]), (A, r[4]), (F, 0.04 * foot_scale), (F + fwd * 0.12 * foot_scale, 0.03 * foot_scale)]
+    return dict(core=core, mid=mid, fine=fine, claws=claws, cords=lines, axis=axis)
+
+
+def split_parts(lo, cuts, axes):
+    """Mark the limbs of a one-piece game mesh as moving parts. cuts: [(joint, outward normal of
+    the cut, point inside the limb, unused)] per limb; axes: [body, limb, ...], each a list of
+    (point, radius) down its middle. The mesh is cut cleanly along each plane, then every face
+    goes to the axis whose surface it is nearest; close to a joint the cut plane decides."""
+    import bmesh
+    bm = bmesh.new()
+    bm.from_mesh(lo.data)
+    for S, a, seed, test in cuts:
+        S_, a_ = Vector(S), Vector(a)
+        fs = [f for f in bm.faces if (f.calc_center_median() - S_).length < 0.34]
+        geom = list({v for f in fs for v in f.verts}) + list({e for f in fs for e in f.edges}) + fs
+        bmesh.ops.bisect_plane(bm, geom=geom, dist=1e-6, plane_co=S_, plane_no=a_, clear_inner=False, clear_outer=False)
+    bmesh.ops.triangulate(bm, faces=bm.faces[:])
+    bm.faces.ensure_lookup_table()
+    lay = bm.faces.layers.int.get('part') or bm.faces.layers.int.new('part')
+    cen = np.array([f.calc_center_median() for f in bm.faces])
+    score = []
+    for ax in axes:
+        best = np.full(len(cen), 1e9)
+        for (p0, r0), (p1, r1) in zip(ax[:-1], ax[1:]):
+            p0, p1 = V(p0), V(p1)
+            d = p1 - p0
+            t = np.clip((cen - p0) @ d / (d @ d), 0, 1)
+            best = np.minimum(best, np.linalg.norm(cen - (p0 + np.outer(t, d)), axis=1) - (r0 + (r1 - r0) * t))
+        score.append(best)
+    part = np.argmin(np.array(score), axis=0)
+    for i, (S, a, seed, test) in enumerate(cuts, 1):
+        w = cen - V(S)
+        near = np.linalg.norm(w, axis=1) < 0.6 * np.linalg.norm(V(seed) - V(S)) + 0.02
+        side = w @ V(a) > 0
+        part[near & side & (part == 0) & (score[i] < 0.05)] = i
+        part[near & ~side & (part == i)] = 0
+    for f, v in zip(bm.faces, part.tolist()):
+        f[lay] = v
+    print('REPORT parts (body, then limbs):', np.bincount(part, minlength=len(axes)).tolist())
+    bm.to_mesh(lo.data)
+    bm.free()
+
+
+# ------------------------------------------------------------------ materials
+def spheres(nb, pts):
+    """Mask that is 1 inside any of the spheres [(centre, radius)], soft at the edge."""
+    inside = None
+    for q, rad in pts:
+        dn = nb.n('ShaderNodeVectorMath', _operation='DISTANCE')
+        nb.set(dn.inputs[0], nb.n('ShaderNodeTexCoord').outputs['Object'])
+        nb.set(dn.inputs[1], tuple(float(v) for v in q))
+        m = nb.mr(dn.outputs['Value'], rad * 0.7, rad, 1, 0)
+        inside = m if inside is None else nb.math('MAXIMUM', inside, m)
+    return inside
+
+
+def skin_mat(name, pal, seed=0.0, bone=(0.026, 0.021, 0.015), flesh=(0.0055, 0.0011, 0.0009), mouth=(), pits=(), wet=0.5, torn=0.5,
+             fibre=1.0, belly=None, drool=(), scars=1.0, boils=1.0, veins=0.5, mottle=None,
+             gore=((0.0012, 0.0004, 0.0004), (0.009, 0.0016, 0.0016)), slaver=(0.0005, 0.00025, 0.0002)):
+    """Hide of something long dead that still walks: near black and wet, stretched thin and pale
+    over every bone (vertex attribute 'bone', see mark_bone), split open here and there to raw
+    flesh, stringy with sinew. mouth: spheres [(point, radius)] of raw gullet; pits: spheres that
+    are simply black (eye sockets, nose)."""
+    nb = C.NB(name)
+    co = nb.co(1, loc=(seed * 3.1, seed * 1.7, seed * 2.3))
+    big, mid, fine = nb.noise(co, 3.5, 4, 0.55), nb.noise(co, 14, 5, 0.6), nb.noise(co, 80, 4, 0.65)
+    col = nb.ramp(nb.math('ADD', nb.math('MULTIPLY', big, 0.55), nb.math('MULTIPLY', mid, 0.45)),
+                  [(0.32, pal[0]), (0.5, pal[1]), (0.7, pal[2])])
+    if belly is not None:                                                                        # pallid underside
+        ny = nb.n('ShaderNodeSeparateXYZ', Vector=nb.n('ShaderNodeNewGeometry').outputs['Normal']).outputs['Y']
+        col = nb.mix(nb.math('MULTIPLY', nb.mr(ny, -0.1, -0.8, 0, 1), nb.mr(big, 0.3, 0.6, 0.35, 0.8)), col, belly)
+    bn = nb.attr('bone')
+    col = nb.mix(nb.math('MULTIPLY', bn, nb.mr(mid, 0.25, 0.7, 0.3, 0.75)), col, bone)           # thin over the bone
+    col = nb.mix(nb.math('MULTIPLY', bn, nb.mr(nb.noise(co, 9, 4, 0.6), 0.45, 0.65, 0, 0.8)), col, nb.scale(pal[0], 0.8))      # and stained
+    warp = nb.vadd(co, nb.scale(nb.noise(co, 6, 3, 0.5, col=True), 0.12))
+    vein = nb.math('MULTIPLY', nb.mr(nb.voronoi(warp, 11, 'DISTANCE_TO_EDGE'), 0.0, 0.03, 1, 0), nb.mr(nb.noise(co, 2.2, 2, 0.5), 0.45, 0.62, 0, 1))
+    col = nb.mix(nb.math('MULTIPLY', vein, veins), col, (0.001, 0.001, 0.003))
+    cw = nb.vadd(co, nb.scale(nb.noise(co, 25, 3, 0.5, col=True), 0.02))
+    crack = nb.mr(nb.voronoi(cw, 95, 'DISTANCE_TO_EDGE'), 0.0, 0.09, 1, 0)                      # fine plates
+    fold = nb.mr(nb.voronoi(nb.vadd(co, nb.scale(nb.noise(co, 9, 3, 0.5, col=True), 0.09)), 30, 'DISTANCE_TO_EDGE'), 0.0, 0.035, 1, 0)
+    col = nb.mix(nb.math('MULTIPLY', nb.math('MAXIMUM', nb.math('MULTIPLY', crack, 0.2), fold), 0.5), col, nb.scale(pal[0], 0.4))
+    blot = nb.mr(nb.noise(nb.co(1, loc=(2, seed + 4, 1)), 2.6, 3, 0.5), 0.45, 0.62, 0, 0.75)                 # dark mottling, as bruises go
+    col = nb.mix(blot, col, mottle if mottle is not None else nb.scale(pal[0], 0.6))
+    fib = nb.noise(nb.vadd(nb.co((75, 75, 6), loc=(seed, 0, 0)), nb.scale(nb.noise(co, 8, 3, 0.5, col=True), 5.0)), 1.0, 4, 0.65)       # sinew runs down the body
+    crinkle = nb.noise(nb.vadd(co, nb.scale(nb.noise(co, 30, 2, 0.5, col=True), 0.03)), 55, 6, 0.7)
+    pore = nb.mr(nb.voronoi(co, 420, 'F1'), 0.0, 0.5, 1, 0)
+    tw = nb.vadd(nb.co(1, loc=(seed + 3, 1, 5)), nb.scale(nb.noise(co, 28, 4, 0.6, col=True), 0.05))
+    rip = nb.math('MULTIPLY', nb.mr(nb.noise(tw, 6.0, 3, 0.5), 0.63 - 0.05 * torn, 0.655 - 0.05 * torn, 0, 1), 1.0 if torn else 0.0)   # skin gone
+    lip = nb.math('MULTIPLY', nb.mr(nb.noise(tw, 6.0, 3, 0.5), 0.6 - 0.05 * torn, 0.63 - 0.05 * torn, 0, 1), 1.0 if torn else 0.0)     # its curled edge
+    raw = nb.mix(nb.mr(fib, 0.3, 0.7, 0, 1), nb.scale(flesh, 0.25), flesh)
+    col = nb.mix(lip, col, nb.scale(bone, 0.7))
+    col = nb.mix(rip, col, raw)
+    col = nb.mix(nb.mr(fine, 0.6, 0.8, 0, 0.25), col, pal[2])                                   # scurf
+    sw = nb.vadd(nb.co(1, rot=(0.5, 0.3, 0.9), loc=(seed, 3, 1)), nb.scale(nb.noise(co, 3, 3, 0.5, col=True), 0.22))
+    wv, where = nb.wave(sw, 7.0, 0.0, 'X'), nb.mr(nb.noise(nb.co(1, loc=(4, 2, seed)), 4.0, 3, 0.5), 0.5, 0.6, 0, scars)
+    cut = nb.math('MULTIPLY', nb.mr(wv, 0.984, 0.996, 0, 1), where)                              # old slashes, healed badly
+    weal = nb.math('MULTIPLY', nb.math('MULTIPLY', nb.mr(wv, 0.9, 0.975, 0, 1), nb.mr(wv, 0.998, 0.984, 0, 1)), where)
+    col = nb.mix(nb.math('MULTIPLY', weal, 0.6), col, nb.scale(bone, 0.75))
+    col = nb.mix(cut, col, nb.scale(flesh, 0.5))
+    boil = nb.math('MULTIPLY', nb.math('POWER', nb.mr(nb.voronoi(co, 42, 'F1'), 0.0, 0.3, 1, 0), 2.0),
+                   nb.mr(nb.noise(nb.co(1, loc=(1, seed, 6)), 3.2, 3, 0.5), 0.56, 0.66, 0, boils))    # clusters of boils
+    col = nb.mix(nb.math('MULTIPLY', boil, 0.55), col, nb.scale(bone, 0.8))
+    hard = nb.mr(bn, 0.85, 1.0, 0, 1)                                                            # bare bone: cracked, pitted, stained
+    bw = nb.vadd(co, nb.scale(nb.noise(co, 14, 3, 0.5, col=True), 0.05))
+    split = nb.math('MULTIPLY', nb.mr(nb.voronoi(bw, 24, 'DISTANCE_TO_EDGE'), 0.0, 0.01, 1, 0), nb.math('MULTIPLY', hard, nb.mr(nb.noise(co, 7, 3, 0.5), 0.4, 0.6, 0.2, 1)))
+    pitted = nb.math('MULTIPLY', nb.mr(nb.voronoi(co, 300, 'F1'), 0.0, 0.25, 1, 0), hard)
+    col = nb.mix(nb.math('MULTIPLY', nb.math('MAXIMUM', split, nb.math('MULTIPLY', pitted, 0.5)), 0.85), col, (0.0012, 0.0009, 0.0006))
+    col = nb.mix(nb.math('MULTIPLY', hard, nb.mr(nb.noise(nb.co(1, loc=(seed, 9, 4)), 16, 4, 0.6), 0.45, 0.7, 0, 0.7)), col, (0.006, 0.0038, 0.002))
+    h = nb.math('MULTIPLY', crack, -0.0002)
+    for a, k in ((fold, -0.0009), (nb.math('SUBTRACT', fib, 0.5), 0.0036 * fibre), (nb.math('SUBTRACT', crinkle, 0.5), 0.0028), (pore, -0.0003),
+                 (vein, 0.0015), (cut, -0.0024), (weal, 0.0013), (boil, 0.003), (split, -0.0014), (pitted, -0.0005), (nb.math('SUBTRACT', mid, 0.5), 0.0016), (lip, 0.0012), (rip, -0.0022), (bn, 0.0004)):
+        h = nb.math('ADD', h, nb.math('MULTIPLY', a, k))
+    r = nb.mr(mid, 0.3, 0.7, 0.72 - 0.2 * wet, 0.9 - 0.2 * wet)
+    slick = nb.math('MAXIMUM', nb.math('MULTIPLY', fold, 0.6), nb.mr(nb.noise(nb.co(1, loc=(seed, 7, 3)), 4.5, 3, 0.5), 0.55, 0.7, 0, 1))
+    r = nb.mixf(nb.math('MULTIPLY', slick, wet), r, 0.36)                                        # running wet
+    r = nb.mixf(rip, r, 0.3)
+    r = nb.mixf(nb.math('MULTIPLY', boil, 0.8), r, 0.3)
+    if mouth:
+        inside = spheres(nb, mouth)
+        col = nb.mix(inside, col, nb.mix(nb.mr(mid, 0.35, 0.65, 0, 1), gore[0], gore[1]))
+        r = nb.mixf(inside, r, 0.18)
+    if drool:                                                                                    # black slaver run down from the mouth
+        dr = nb.math('MULTIPLY', spheres(nb, drool), nb.mr(nb.noise(nb.co((38, 38, 3)), 1.0, 3, 0.6), 0.35, 0.6, 0.25, 1))
+        col = nb.mix(dr, col, slaver)
+        r = nb.mixf(dr, r, 0.14)
+    if pits:
+        dark = spheres(nb, pits)
+        col = nb.mix(dark, col, (0.0003, 0.0003, 0.0003))
+        r = nb.mixf(dark, r, 0.9)
+    return nb.finish(col, r, h, bump=1.5)
+
+
+def iron_mat(name, seed=0.0):
+    nb = C.NB(name)
+    col, r, h = C.iron_s(nb, base=(0.0035, 0.0035, 0.004), rust=(0.018, 0.0075, 0.003), rust_amt=0.75, seed=seed)
+    return nb.finish(col, r, h, bump=1.5, ao=0.5, ao_dist=0.01)
+
+
+def cloth_mat(name):
+    """Sacking gone black with filth."""
+    nb = C.NB(name)
+    co = nb.co(1)
+    m1 = nb.noise(co, 14, 5, 0.65)
+    weave = nb.math('MULTIPLY', nb.wave(co, 300, 1.5, 'X'), nb.wave(co, 300, 1.5, 'Z'))
+    col = nb.ramp(m1, [(0.3, (0.0016, 0.0014, 0.0012)), (0.55, (0.0042, 0.0035, 0.0028)), (0.8, (0.009, 0.0074, 0.0055))])
+    return nb.finish(col, 0.96, nb.math('ADD', nb.math('MULTIPLY', weave, 0.0007), nb.math('MULTIPLY', m1, 0.003)), bump=2.0)
+
+
+def rope_mat(name):
+    nb = C.NB(name)
+    co = nb.co(1)
+    tw = nb.wave(nb.co(1, rot=(0.9, 0.4, 0.2)), 170, 2.0, 'X')
+    n = nb.noise(co, 60, 4, 0.6)
+    col = nb.ramp(nb.math('ADD', nb.math('MULTIPLY', n, 0.6), nb.math('MULTIPLY', tw, 0.4)),
+                  [(0.3, (0.004, 0.003, 0.002)), (0.55, (0.011, 0.0085, 0.0055)), (0.8, (0.022, 0.017, 0.011))])
+    return nb.finish(col, 0.95, nb.math('ADD', nb.math('MULTIPLY', tw, 0.0012), nb.math('MULTIPLY', n, 0.0006)), bump=2.0)
+
+
+def flesh_mat(name):
+    nb = C.NB(name)
+    n = nb.noise(nb.co(1), 45, 4, 0.6)
+    col = nb.ramp(n, [(0.3, (0.002, 0.0005, 0.0005)), (0.55, (0.008, 0.0015, 0.0015)), (0.8, (0.02, 0.004, 0.004))])
+    return nb.finish(col, 0.22, nb.math('MULTIPLY', n, 0.0004))
+
+
+def sack_mat(name):
+    """Burlap, ochre under the dirt, soaked dark where the vertex attribute 'stain' says."""
+    nb = C.NB(name)
+    co = nb.co(1)
+    m1 = nb.noise(co, 12, 5, 0.65)
+    weave = nb.math('MULTIPLY', nb.wave(co, 230, 1.0, 'X'), nb.wave(co, 230, 1.0, 'Z'))
+    col = nb.ramp(m1, [(0.3, (0.008, 0.0055, 0.0026)), (0.55, (0.017, 0.012, 0.006)), (0.8, (0.03, 0.022, 0.012))])
+    col = nb.mix(nb.mr(weave, 0.0, 0.3, 0.55, 0.0), col, (0.003, 0.002, 0.001))
+    col = nb.mix(nb.mr(nb.noise(co, 4, 4, 0.6), 0.5, 0.7, 0, 0.7), col, (0.004, 0.003, 0.0018))          # filth
+    st = nb.mr(nb.math('MULTIPLY', nb.attr('stain'), nb.mr(nb.noise(co, 30, 4, 0.6), 0.2, 0.7, 0.55, 1.0)), 0.2, 0.42, 0, 1)      # a soaked patch has an edge
+    col = nb.mix(st, col, nb.mix(nb.mr(m1, 0.3, 0.7, 0, 1), (0.0003, 0.0001, 0.0001), (0.0035, 0.0005, 0.0004)))
+    h = nb.math('ADD', nb.math('MULTIPLY', weave, 0.0009), nb.math('MULTIPLY', nb.math('SUBTRACT', m1, 0.5), 0.003))
+    return nb.finish(col, nb.mixf(st, 0.95, 0.3), h, bump=2.0)
+
+
+def sack_head(head):
+    """A sack pulled over the head and gathered at the neck, posed by the head frame: [high-poly,
+    game mesh]. Stains under the eyes and mouth are written to the vertex attribute 'stain'."""
+    prof = [(0.0005, 0.165), (0.06, 0.155), (0.105, 0.11), (0.125, 0.04), (0.122, -0.03), (0.1, -0.09), (0.072, -0.125), (0.085, -0.15),
+            (0.11, -0.19), (0.118, -0.215)]
+    wrap = lambda a: (a + math.pi) % (2 * math.pi) - math.pi
+    nose = lambda a, z: 0.07 * math.exp(-(wrap(a - 1.5 * math.pi) / 0.45) ** 2) * math.exp(-((z + 0.01) / 0.05) ** 2)
+
+    def fold(a, z, r, fine=True):
+        g = 0.3 + 0.7 * min(max((0.02 - z) / 0.14, 0.0), 1.0)                   # gathered toward the rope
+        return r * (1 + (0.05 * math.sin(7 * a + 2.0 * math.sin(26 * z)) + (0.02 * math.sin(13 * a + 1.3) if fine else 0.0)) * g + nose(a, z))
+    P3 = spline(np.array([(r, 0.0, z) for r, z in prof]), 48)[::-1]
+    out = []
+    for hi_ in (True, False):
+        pr = [(max(float(p[0]), 0.0005), float(p[2])) for p in P3] if hi_ else prof[::-1]
+        ob = C.lathe('hi-sack' if hi_ else 'lo-sack', pr, 96 if hi_ else 21, rfun=fold if hi_ else (lambda a, z, r: fold(a, z, r, False)))     # the game mesh follows the big folds
+        q = co_get(ob)
+        a = np.arctan2(q[:, 1], q[:, 0])
+        hem = q[:, 2] < -0.2
+        q[hem, 2] += 0.018 * np.sin(5 * a[hem] + 1) + 0.01 * np.sin(11 * a[hem])     # ragged hem
+        co_set(ob, q)
+        nr = np.empty(len(ob.data.polygons) * 3, np.float32)
+        ob.data.polygons.foreach_get('normal', nr)
+        cen = np.empty(len(ob.data.polygons) * 3, np.float32)
+        ob.data.polygons.foreach_get('center', cen)
+        if (nr.reshape(-1, 3)[:, :2] * cen.reshape(-1, 3)[:, :2]).sum() < 0:
+            ob.data.flip_normals()
+        if hi_:
+            z = q[:, 2]
+            da = (a + 0.5 * math.pi + math.pi) % (2 * math.pi) - math.pi       # 0 at the face
+            st = 1.4 * np.exp(-((da * 0.12) ** 2 + (z + 0.055) ** 2) / 0.055 ** 2)   # where the mouth is, and what ran from it
+            st = np.maximum(st, 1.2 * np.exp(-(da * 0.12 / 0.05) ** 2) * np.clip((-0.05 - z) / 0.03, 0, 1))
+            for e in (-0.3, 0.3):                                              # and under each eye
+                de = da - e
+                st = np.maximum(st, 1.5 * np.exp(-((de * 0.12) ** 2 + (z - 0.03) ** 2) / 0.038 ** 2))
+                st = np.maximum(st, 1.2 * np.exp(-(de * 0.12 / 0.02) ** 2) * np.clip((0.03 - z) / 0.02, 0, 1) * np.clip((z + 0.12) / 0.12, 0, 1))
+            at = ob.data.attributes.new('stain', 'FLOAT', 'POINT')
+            at.data.foreach_set('value', np.clip(st, 0, 1).astype(np.float32))
+            C.displace(ob, 0.003, 25, 7)
+            C.displace(ob, 0.001, 80, 8)
+            C.smooth(ob, 80)
+            q = co_get(ob)
+        co_set(ob, q @ head.M.T + head.o)
+        out.append(ob)
+    eyes = [head((0.1285 * math.cos(1.5 * math.pi + e), 0.1285 * math.sin(1.5 * math.pi + e), 0.03)) for e in (-0.3, 0.3)]
+    return out, eyes
+
+
+# ------------------------------------------------------------------ things worn or driven in
+def ring(c, axis, R, r, band=1.0, oval=1.0, res=(40, 10), lres=(10, 4)):
+    """Hoop round something (collar, shackle, belt, noose): [high-poly, game mesh]."""
+    a = unit(axis)
+    b = unit(np.cross(a, Z if abs(a[2]) < 0.9 else (1.0, 0.0, 0.0)))
+    out = []
+    for major, minor in (res, lres):
+        t = C.torus('ring', R, r, tuple(V(c)), axes_rot(b, np.cross(a, b), a), major=major, minor=minor)
+        t.scale = (oval, 1, band)
+        C.apply_tf(t)
+        out.append(t)
+    return out
+
+
+def chain(p0, n, way=(0, 0, -1), R=0.015, r=0.0042):
+    """n links hanging from p0: [(high-poly, game mesh)]."""
+    way = unit(way)
+    u1 = unit(np.cross(way, (1.0, 0.0, 0.0) if abs(way[0]) < 0.9 else (0.0, 1.0, 0.0)))
+    u2 = np.cross(way, u1)
+    out = []
+    for k in range(n):
+        c = V(p0) + way * (R * 2.0 * k + R * 1.3)
+        u = u1 if k % 2 == 0 else u2
+        pair = []
+        for major, minor in ((20, 8), (6, 3)):
+            t = C.torus('link', R, r, tuple(c), axes_rot(way, u, np.cross(way, u)), major=major, minor=minor)
+            t.scale = (1.45, 1, 1)
+            C.apply_tf(t)
+            pair.append(t)
+        out.append(pair)
+    return out
+
+
+def strip(start, out, wd, length, w, seed):
+    """A rag hanging from start: out = away from the body, wd = across the rag. [high, game mesh]."""
+    start, out, wd = V(start), unit(out), unit(wd)
+    res = []
+    for n, m in ((16, 4), (3, 1)):
+        vs, fs = [], []
+        for k in range(n + 1):
+            t = k / n
+            p = start - Z * length * t + out * (0.006 + 0.03 * t * t + 0.006 * math.sin(9 * t + seed)) + wd * 0.012 * math.sin(5 * t + 2 * seed)
+            wk = w * (1 - 0.55 * t * t) * (1 + 0.12 * math.sin(13 * t + seed))
+            for j in range(m + 1):
+                x = j / m - 0.5
+                rag = 0.035 * math.sin(7 * j + 3 * seed) * (t ** 3)                # torn unevenly at the bottom
+                vs.append(p + wd * wk * x + out * 0.006 * math.sin(2.3 * j + 6 * t + seed) - Z * rag)
+        for k in range(n):
+            for j in range(m):
+                a = k * (m + 1) + j
+                fs.append((a, a + 1, a + m + 2, a + m + 1))
+        ob = C.mesh_obj('rag', vs, fs)
+        nr = np.empty(len(ob.data.polygons) * 3, np.float32)
+        ob.data.polygons.foreach_get('normal', nr)
+        if nr.reshape(-1, 3).mean(0) @ out < 0:
+            ob.data.flip_normals()
+        res.append(ob)
+    return res
+
+
+def nail(p, way, ln=0.1, sunk=0.04, w=0.011):
+    """A square iron spike driven in at p. [high, game mesh]."""
+    way = unit(way)
+    u = unit(np.cross(way, Z if abs(way[2]) < 0.9 else (1.0, 0.0, 0.0)))
+    tip = V(p) + way * (ln - sunk)
+    res = []
+    for _ in range(2):
+        sh = C.sweep('nail', [tuple(V(p) - way * sunk), tuple(tip)], w * 0.72, 4, caps=False)
+        hd = C.box('head', (w * 2.3, w * 2.1, w * 0.75), tuple(tip), tuple(axes_rot(u, np.cross(way, u), way)))
+        C.apply_tf(hd)
+        res.append(C.join([sh, hd], 'nail'))
+    C.bevel(res[0], 0.0012, 2, 40)
+    return res
+
+
+def mark_bone(skin, obs, near=0.002, far=0.011):
+    """Vertex attribute 'bone' on the skin: 1 where it lies on one of the bony parts (obs: the
+    clay that stood for knuckles, ribs, spine...), fading to 0 a little way off."""
+    from mathutils import kdtree
+    pts = np.concatenate([co_get(o)[::2] for o in flat_list(obs)])
+    kd = kdtree.KDTree(len(pts))
+    for i, p in enumerate(pts.tolist()):
+        kd.insert(p, i)
+    kd.balance()
+    P = co_get(skin)
+    d = np.fromiter((kd.find(p)[2] for p in P.tolist()), np.float32, len(P))
+    at = skin.data.attributes.get('bone') or skin.data.attributes.new('bone', 'FLOAT', 'POINT')
+    at.data.foreach_set('value', np.clip((far - d) / (far - near), 0, 1).astype(np.float32))
+
+
+def keep(obs):
+    """Copies of clay parts, kept aside so that mark_bone can find them after they are fused."""
+    out = []
+    for o in flat_list(obs):
+        c = o.copy()
+        c.data = o.data.copy()
+        out.append(c)                     # not linked to the scene: only their vertices are read
+    return out
+
+
+def skull_clay(head, sc):
+    """A skull as clay, posed by the head frame; sc stretches it (width, depth, height). Also
+    returns its vertices in head coordinates (x left, -y face, z up) for placing teeth."""
+    from props_d import skull_shape
+    ob = C.uvsphere('skull', 1.0, (0, 0, 0), segs=72, rings=40)
+    C.apply_tf(ob)
+    skull_shape(ob)
+    q = co_get(ob)
+    L = np.stack([q[:, 1] * sc[0], -q[:, 0] * sc[1], q[:, 2] * sc[2]], 1)
+    co_set(ob, L @ head.M.T + head.o)
+    return ob, L
+
+
+def ribcage(chest, rad, n=8, top=0.1, gap=0.036, r=0.0085, stop=(2.95, 2.95, 2.95, 2.9, 2.75, 2.45, 2.1, 1.7), seed=0):
+    """Rib hoops on an egg of radii rad in the chest frame: each drops toward the front, the lower
+    ones stop short of the breast bone. Returns clay tubes."""
+    out = []
+    rng = np.random.default_rng(seed)
+    for i in range(n):
+        for s in (-1, 1):
+            z0, drop = top - gap * i + rng.uniform(-0.006, 0.006), 0.05 + 0.013 * i + rng.uniform(-0.01, 0.012)
+            th = np.linspace(0.22, stop[min(i, len(stop) - 1)] * rng.choice((1.0, 1.0, 0.93, 0.8)), 14)
+            rr = r * rng.uniform(0.8, 1.15)
+            pts = []
+            for t in th:
+                z = z0 - drop * (t / math.pi) ** 1.2
+                k = math.sqrt(max(1 - (z / rad[2]) ** 2, 0.2)) - 0.012
+                pts.append(chest((s * rad[0] * k * math.sin(t), rad[1] * k * math.cos(t), z)))
+            out.append(tube(pts, [rr * 0.8] + [rr] * 12 + [rr * 0.7], sides=10, step=0.008, ends=False))
+    return out
+
+
+def horn_mat(name, root=(0.006, 0.0045, 0.003), mid=(0.028, 0.02, 0.012), tip=(0.085, 0.07, 0.048)):
+    """Claws, teeth and spines: dark and dirty at the root, worn pale at the point."""
+    nb = C.NB(name)
+    co = nb.co(1)
+    t = nb.math('ADD', nb.attr('pid'), nb.math('MULTIPLY', nb.math('SUBTRACT', nb.noise(co, 55, 4, 0.6), 0.5), 0.35))
+    col = nb.ramp(t, [(0.08, root), (0.45, mid), (0.9, tip)])
+    col = nb.mix(nb.mr(nb.noise(co, 140, 3, 0.6), 0.55, 0.7, 0, 0.5), col, root)
+    return nb.finish(col, nb.mr(t, 0, 1, 0.6, 0.28), nb.math('MULTIPLY', nb.noise(co, 260, 3, 0.6), 0.0003))
+
+
+def eye_mat(name, glow):
+    nb = C.NB(name)
+    return nb.finish(tuple(v * 0.05 for v in glow), 0.12, None, glow=glow)
+
+
+# ------------------------------------------------------------------ assembly
+def assemble(name, box, skin, limbs, extra, eyes, mats, tris, spine, gear=(), size=2048):
+    """skin: the one-piece high-poly hide. limbs: {part: (clay dict, joint, direction, inner point,
+    test)}; their claws move with them, extra spikes (teeth, spines) stay on the body.
+    mats(fit) -> (skin, horn, eye) materials, built after everything is scaled to the game's box."""
+    C.smooth(skin, 180)
+    lo = lowpoly(skin, 'lo-skin', tris)
+    order = list(limbs)
+    split_parts(lo, [limbs[k][1:5] for k in order], [spine] + [limbs[k][0]['axis'] for k in order])
+    lows = [lo]
+    for i, k in enumerate(['body'] + order):
+        sp = extra if k == 'body' else limbs[k][0]['claws']
+        if sp:
+            ob = C.join([q[1] for q in sp], 'lo-horn-' + k)
+            C.part_id(ob, i)
+            lows.append(ob)
+    spikes = list(extra) + [q for k in order for q in limbs[k][0]['claws']]
+    horn = C.join([q[0] for q in spikes], 'hi-horn')
+    C.smooth(horn, 180)
+    eye = C.join(list(eyes), 'hi-eyes') if len(eyes) > 1 else eyes[0]
+    C.smooth(eye, 180)
+    for h_, l_, k in gear:                 # gear: [(high-poly with its material, game mesh, part it rides on)]
+        C.smooth(h_, 60)
+        C.part_id(l_, (['body'] + order).index(k))
+        lows.append(l_)
+    his = [skin, horn, eye] + [g[0] for g in gear]
+    fit = fit_box(his + lows, lows, box)
+    for ob, m in zip(his, mats(fit)):
+        ob.data.materials.clear()          # a boolean cut can leave an empty slot behind
+        ob.data.materials.append(m)
+    low = C.join(lows, name)
+    parts = {'body': (0, (0.0, 0.0, 0.0))}
+    parts.update({k: (i, tuple(fit(limbs[k][5] if len(limbs[k]) > 5 else limbs[k][1]))) for i, k in enumerate(order, 1)})
+    C.finish_prop(name, his, low, size=size, cage=0.007, ray=0.018, ao=0.93, ao_dist=0.35, sharp=180, fix=False,
+                  uv=lambda ob: C.uv_smart(ob, 74, 0.0025), parts=parts, light=420.0, cap=True)
+
+
+# ------------------------------------------------------------------ hunter
+def hunter(name='hunter'):
+    """The pursuer: a starved thing that was once shaped like a man. It stoops under the ceiling
+    with its head hung low and cocked, looking up from black sockets with two sparks in them; the
+    jaw has dropped off its hinges, long and full of needles. Its elbows are raised out to the
+    walls like a spider's and the hands hang forward, each finger ending in a hooked blade."""
+    rng = np.random.default_rng(3)
+    chest = Frame((0, 0.09, 1.47), pitch=30, yaw=9, roll=-5)       # twisted into the lunge
+    head = Frame((0.03, -0.25, 1.55), pitch=-4, yaw=-16, roll=20)
+    sc = (1.35, 1.35, 1.6)                                           # a skull too big and too long for the neck
+    SL, SR = chest((0.185, 0, 0.17)), chest((-0.185, 0, 0.17))
+    # the creature's left is +x. Right arm cocked high, left lower; left leg leads.
+    # left arm lunges at whoever is in front, right arm is cocked high; left leg mid-stride
+    arms = {'arm-l': (1, SL, (0.42, 0.1, 1.5), (0.26, -0.1, 1.3), (-0.15, -0.85, -0.5), (0.0, 0.5, -0.85), 0.45),
+            'arm-r': (-1, SR, (-0.45, 0.1, 1.84), (-0.42, -0.14, 1.56), (0.15, -0.7, -0.7), (0.0, 0.7, -0.7), 0.9)}
+    legs = {'leg-l': (1, (0.1, 0.15, 0.9), (0.2, -0.2, 0.58), (0.2, 0.12, 0.3), (0.22, -0.12, 0.035), (0.25, -1, 0)),
+            'leg-r': (-1, (-0.1, 0.15, 0.9), (-0.19, 0.0, 0.56), (-0.2, 0.22, 0.33), (-0.22, 0.1, 0.035), (-0.3, -1, 0))}
+    limbs = {}
+    for k, (s, Sh, E, W, hd, pn, curl) in arms.items():
+        limbs[k] = (arm(s, Sh, E, W, V(hd), V(pn), (0.056, 0.049, 0.03, 0.043, 0.022), seed=5 + s, hand_scale=1.45, curl=curl, claw=0.075),
+                    V(Sh) + V((s * 0.02, 0, 0)), unit(V((s, 0, 0)) + 0.35 * unit(V(E) - V(Sh))), V(E), None)
+    for k, (s, H, K, A, F, fd) in legs.items():
+        limbs[k] = (leg(s, H, K, A, F, fd, (0.085, 0.07, 0.04, 0.062, 0.03, 0.032), seed=9 + s, claw=0.06),
+                    V(H) + unit(V(K) - V(H)) * 0.03, unit(V(K) - V(H)), V(K), (lambda c, s=s: c.x * s > 0.004))
+        A_ = V(A)
+        limbs[k][0]['claws'].append(spike(A_ + V((0, 0.02, 0.01)), A_ + V((0, 0.05, 0.04)), 0.0095, bend=(0, 0.004, -0.008), lo_seg=2))    # hock spur
+    neck = [chest((0, 0.0, 0.19)), V((0.005, -0.17, 1.63)), head((0, 0.07, -0.02))]
+    core = [ball((0, 0.15, 0.93), 1, (0.112, 0.09, 0.085)),                                     # pelvis
+            tube([(0, 0.16, 0.95), (0, 0.175, 1.1), (0, 0.15, 1.27)], [0.082, 0.06, 0.08], flat=0.8),          # wasted waist
+            ball(chest((0, 0, 0)), 1, (0.16, 0.125, 0.2), chest.rot),                           # rib cage
+            ball(chest((0, 0.06, 0.13)), 1, (0.14, 0.075, 0.1), chest.rot),                     # hunch
+            tube(neck, [0.062, 0.05, 0.048])]
+    for s in (-1, 1):
+        core.append(tube([chest((0, 0.03, 0.22)), chest((s * 0.1, 0.03, 0.2)), chest((s * 0.18, 0.0, 0.175))], [0.04, 0.036, 0.034]))   # shoulders
+        core.append(tube([(s * 0.06, 0.2, 1.0), (s * 0.11, 0.2, 0.86)], [0.05, 0.04]))            # what is left of the haunch
+        core.append(ball(chest((s * 0.1, 0.1, 0.1)), 1, (0.07, 0.03, 0.1), chest.rot))          # shoulder blades
+    base = fuse([core] + [limbs[k][0]['core'] for k in limbs], 'base', 0.005, smooth=5)
+
+    def hollow(p, n):
+        x, y, z = p.T
+        return -0.022 * C.sstep(1.0, 1.08, z) * C.sstep(1.34, 1.22, z) * C.sstep(-0.15, -0.6, n[:, 1]) * C.sstep(0.15, 0.1, np.abs(x))
+    push(base, hollow)                                                                           # belly drawn in under the ribs
+    S = Surf(base)
+    rad = (0.16, 0.125, 0.2)
+    kf = lambda z: math.sqrt(max(1 - (z / rad[2]) ** 2, 0.2))
+    bones = [limbs[k][0]['mid'] for k in limbs] + ribcage(chest, rad)
+    bones.append(tube([chest((0, -rad[1] * kf(z) - 0.002, z)) for z in (-0.03, 0.05, 0.13)], [0.011, 0.013, 0.014], sides=12))     # breast bone
+    for s in (-1, 1):
+        bones.append(ball((s * 0.1, S.front(s * 0.1, 0.99) + 0.014, 0.99), 0.03, (1.0, 0.8, 1.3), segs=16))       # hip bones
+        bones.append(tube([chest((s * 0.02, -rad[1] * kf(0.15) - 0.004, 0.15)), chest((s * 0.1, -0.075, 0.175)), chest((s * 0.185, -0.03, 0.175))],
+                          0.013, sides=12))                                                     # collar bones
+        bones.append(tube([chest((s * 0.06, 0.125, 0.19)), chest((s * 0.125, 0.135, 0.1)), chest((s * 0.11, 0.14, 0.0))], [0.012, 0.014, 0.009],
+                          sides=10))                                                            # edge of the shoulder blade
+    skull, L = skull_clay(head, sc)
+    zb = L[:, 2].min()
+    # the jaw: hinged under the ears, dropped far open and knocked a little sideways
+    hinge = V((0, 0.012 * sc[1], -0.05 * sc[2]))
+    jaw_rot = np.array(Euler((math.radians(42), 0, math.radians(15)), 'XYZ').to_matrix())
+    jaw = lambda q: head(hinge + jaw_rot @ (V(q) - hinge))
+    half = [(0.058 * sc[0], 0.012 * sc[1], -0.05 * sc[2]), (0.055 * sc[0], 0.02 * sc[1], zb + 0.012), (0.046 * sc[0], -0.032 * sc[1], zb - 0.008),
+            (0.03 * sc[0], -0.07 * sc[1], zb - 0.01)]
+    path = half + [(0, -0.082 * sc[1], zb - 0.01)] + [(-x, y, z) for x, y, z in half[::-1]]
+    bones.append(tube([jaw(q) for q in path], [0.012, 0.013, 0.013, 0.013, 0.015, 0.013, 0.013, 0.013, 0.012], sides=12, step=0.008))
+    held = keep(bones + [skull])
+    base = fuse([base, bones], 'mid', 0.0035, smooth=4)
+    S = Surf(base)
+    fine = [limbs[k][0]['fine'] for k in limbs] + [cords(base, limbs[k][0]['cords']) for k in limbs] + [skull]     # the skull goes in late so it stays sharp
+    knobs = []
+    for z in np.arange(0.98, 1.72, 0.034):                                                       # backbone
+        knobs.append(ball((rng.uniform(-0.004, 0.004), S.back(0, z) - 0.005, z), 0.011 * rng.uniform(0.8, 1.35), (0.9, 1.0, 1.8), segs=14))
+    for p in spline(np.array(neck), 9)[2:-1]:                                                    # and on over the neck
+        knobs.append(ball(p + V((0, 0.014, 0.045)), 0.011 * rng.uniform(0.8, 1.3), (0.9, 1.5, 1.0), segs=12))
+    fine.append(knobs)
+    for s in (-1, 1):
+        a, b = head((s * 0.05 * sc[0], 0.03, -0.07 * sc[2])), chest((s * 0.022, -rad[1] * kf(0.15) - 0.004, 0.155))
+        fine.append(tube([a, (a + b) / 2 + V((s * 0.008, -0.012, -0.01)), b], 0.0095, sides=12))  # neck cords
+    fine.append(tube([head((0, 0.02, zb - 0.01)), head((0.005, -0.03, zb - 0.045)), jaw((0.004, -0.06 * sc[1], zb + 0.004))], [0.02, 0.017, 0.012],
+                     flat=1.5, sides=12))                                                       # tongue
+    held += keep([knobs] + [limbs[k][0]['fine'][1:3] for k in ('arm-l', 'arm-r')])
+    skin = fuse([base, fine], 'hi-skin', 0.0024, smooth=2)
+    for s in (-1, 1):
+        dent(skin, (s * 0.07, S.front(s * 0.07, 1.6), 1.6), 0.03, 0.008)                         # hollows above the collar bones
+    C.displace(skin, 0.002, 22, 1)
+    C.displace(skin, 0.0006, 90, 2)
+    mark_bone(skin, held)
+    # teeth: needles, uneven, the eye teeth long. The upper row follows the rim of the skull.
+    teeth = []
+    rim = L[L[:, 2] < zb + 0.012]
+    ang = np.arctan2(rim[:, 0], -rim[:, 1])
+    for ph in np.linspace(-1.25, 1.25, 15):
+        m = np.abs(ang - ph) < 0.14
+        if not m.any():
+            continue
+        q = rim[m][np.argmax(np.hypot(rim[m, 0], rim[m, 1]))]
+        ln = (0.062 if abs(abs(ph) - 0.55) < 0.1 else 0.02 + 0.024 * rng.uniform(0, 1)) * (1.0 if abs(ph) < 1.0 else 0.7)
+        b = V((q[0] * 0.93, q[1] * 0.93, zb + 0.004))
+        teeth.append(spike(head(b), head(b + V((rng.uniform(-0.003, 0.003), -0.002 - 0.08 * ln, -ln))), 0.0034 + 0.055 * ln, bend=head.d((0, -0.0015, 0))))
+    arc = spline(np.array(path[2:-2]), 15)
+    for i, q in enumerate(arc):
+        ln = (0.055 if i in (4, 10) else 0.018 + 0.024 * rng.uniform(0, 1))
+        b = V(q) + V((0, 0, 0.009))
+        teeth.append(spike(jaw(b), jaw(b + V((rng.uniform(-0.003, 0.003), -0.1 * ln, ln))), 0.0034 + 0.055 * ln, bend=head.d((0, -0.001, 0))))
+    spines = []
+    for y in np.linspace(0.0, 0.085, 4):                                                         # broken crest on the skull
+        zs = (0.068 * math.sqrt(max(1 - ((y - 0.02) / 0.095) ** 2, 0.05)) - 0.006) * sc[2]
+        ln = rng.uniform(0.025, 0.06)
+        b = head((0, y * sc[1], zs))
+        spines.append(spike(b, b + head.d((rng.uniform(-0.2, 0.2), 0.62, 0.78)) * ln, 0.007, bend=head.d((0, -0.004, 0.004))))
+    S2 = Surf(skin)
+    for z in np.arange(1.16, 1.74, 0.046):                                                       # spines down the back, some snapped short
+        ln = (0.035 + 0.06 * math.exp(-((z - 1.6) / 0.2) ** 2)) * rng.choice((0.35, 0.8, 1.0, 1.2))
+        b = V((0, S2.back(0, z) - 0.008, z))
+        spines.append(spike(b, b + unit(chest.d((rng.uniform(-0.15, 0.15), 0.85, 0.4))) * ln, 0.0085, bend=(0, -0.004, 0.006)))
+    sockets = [head((s * 0.023 * sc[0], -0.06 * sc[1], 0.0)) for s in (-1, 1)]
+    eyes = [ball(head((s * 0.0195 * sc[0], -0.051 * sc[1], 0.0)), 0.0046, segs=14) for s in (-1, 1)]
+
+    def mats(fit):
+        gullet = [(fit(head((0, -0.02, zb - 0.035))), 0.04), (fit(head((0, -0.055, zb - 0.05))), 0.04), (fit(jaw((0, -0.045 * sc[1], zb + 0.0))), 0.035)]
+        pits = [(fit(p), 0.031) for p in sockets] + [(fit(head((0, -0.086 * sc[1], -0.022 * sc[2]))), 0.02)]
+        slaver = [(fit(jaw((0, -0.07 * sc[1], zb - 0.01))), 0.06), (fit(chest((0, -0.13, 0.12))), 0.09), (fit(chest((0, -0.14, 0.0))), 0.07),
+                  (fit(head((0, -0.075 * sc[1], zb + 0.035))), 0.07),                              # blood round the teeth
+                  (fit(V(arms['arm-l'][3]) + unit(V(arms['arm-l'][4])) * 0.22), 0.13)]              # and on the hand that struck
+        return (skin_mat(name + '-skin', ((0.001, 0.0004, 0.0003), (0.0036, 0.0013, 0.0009), (0.0098, 0.0038, 0.0025)), seed=1.0,
+                         bone=(0.062, 0.045, 0.018), flesh=(0.022, 0.0026, 0.002), mouth=gullet, pits=pits, wet=0.5, torn=0.28, drool=slaver,
+                         gore=((0.003, 0.0004, 0.0004), (0.03, 0.003, 0.003)), slaver=(0.0042, 0.0005, 0.0004), mottle=(0.0004, 0.0003, 0.0003)),      # burnt red-brown hide, yellow bone, fresh blood
+                horn_mat(name + '-horn', root=(0.012, 0.002, 0.0015), mid=(0.04, 0.026, 0.01), tip=(0.1, 0.078, 0.04)), eye_mat(name + '-eye', (1.0, 0.2, 0.04)))
+    # what it broke out of: an iron collar and a wrist shackle, both trailing chain; sacking at the waist
+    iron, sack, gear = iron_mat(name + '-iron', 2.0), cloth_mat(name + '-sack'), []
+
+    def wear(pair, mat, part='body'):
+        pair[0].data.materials.append(mat)
+        gear.append((pair[0], pair[1], part))
+    nk = spline(np.array(neck), 9)
+    wear(ring(nk[4], nk[5] - nk[3], 0.058, 0.0085, band=2.2), iron)
+    for pr in chain(nk[4] + V((0.0, -0.062, -0.012)), 5):
+        wear(pr, iron)
+    Wl, El = V(arms['arm-l'][3]), V(arms['arm-l'][2])
+    ul = unit(Wl - El)
+    wear(ring(Wl - ul * 0.04, ul, 0.034, 0.007, band=2.2), iron, 'arm-l')
+    for pr in chain(Wl - ul * 0.04 - Z * 0.036, 4):
+        wear(pr, iron, 'arm-l')
+    wear(ring((0, 0.172, 1.1), Z, 0.068, 0.0075, oval=0.82, res=(40, 8), lres=(10, 3)), sack)
+    for i, (a, ln, w) in enumerate(((-1.57, 0.4, 0.085), (-2.2, 0.16, 0.06), (-0.95, 0.2, 0.065), (-2.9, 0.13, 0.05), (-0.2, 0.15, 0.055), (1.57, 0.36, 0.08),
+                                    (0.75, 0.14, 0.05), (2.5, 0.17, 0.06))):
+        o_, t_ = V((math.cos(a), math.sin(a), 0)), V((-math.sin(a), math.cos(a), 0))
+        wear(strip((0.07 * math.cos(a), 0.172 + 0.058 * math.sin(a), 1.098), o_, t_, ln, w, i * 1.7), sack)
+    spine = [((0, 0.15, 0.93), 0.1), ((0, 0.17, 1.1), 0.07), (chest.o, 0.17), (neck[1], 0.05), (head.o, 0.1)]
+    assemble(name, (0.97, 0.75, 1.90), skin, limbs, teeth + spines, eyes, mats, 15900, spine, gear)
+
+
+# ------------------------------------------------------------------ lurker
+def lurker(name='lurker'):
+    """The ambusher: tall, grey as a drowned man, leaning over whoever comes. A hanged man: the
+    sack is still over its head and the rope round its neck, and the head lolls on the broken
+    neck; the mouth is in the chest, a gash from throat to
+    belly with the ribs bent outward into teeth. One arm hangs to the floor, the other is
+    already reaching."""
+    rng = np.random.default_rng(11)
+    chest = Frame((0, 0.08, 1.47), pitch=24, yaw=-6, roll=9)       # one shoulder dropped
+    rad = (0.2, 0.16, 0.25)
+    head = Frame((0.08, -0.27, 1.75), pitch=24, yaw=14, roll=42)   # lolling on a broken neck
+    sc = (1.5, 1.5, 1.5)
+    SL, SR = chest((0.21, 0, 0.2)), chest((-0.21, 0, 0.2))
+    # left arm hangs past the knee, right hand is spread flat on the wall
+    arms = {'arm-l': (1, SL, (0.44, 0.1, 1.2), (0.43, -0.06, 0.74), (0.0, -0.15, -1.0), (0.0, 1.0, -0.15), 0.4),
+            'arm-r': (-1, SR, (-0.43, 0.12, 1.25), (-0.455, -0.2, 1.42), (0.0, -0.35, 0.94), (-1.0, 0.0, 0.0), 0.15)}
+    legs = {'leg-l': (1, (0.12, 0.24, 0.95), (0.17, 0.11, 0.54), (0.17, 0.3, 0.1), (0.2, 0.15, 0.04), (0.3, -1, 0)),
+            'leg-r': (-1, (-0.12, 0.24, 0.95), (-0.18, 0.14, 0.54), (-0.17, 0.31, 0.1), (-0.21, 0.19, 0.04), (-0.4, -1, 0))}
+    limbs = {}
+    for k, (s, Sh, E, W, hd, pn, curl) in arms.items():
+        limbs[k] = (arm(s, Sh, E, W, V(hd), V(pn), (0.06, 0.05, 0.033, 0.044, 0.027), seed=21 + s, hand_scale=1.3, curl=curl, claw=0.02, reach=1.7, thick=0.8),
+                    V(Sh) + V((s * 0.025, 0, 0)), unit(V((s, 0, 0)) + 0.35 * unit(V(E) - V(Sh))), V(E), None)
+    for k, (s, H, K, A, F, fd) in legs.items():
+        limbs[k] = (leg(s, H, K, A, F, fd, (0.088, 0.074, 0.048, 0.052, 0.034, 0.034), seed=25 + s, foot_scale=1.3, claw=0.035),
+                    V(H) + unit(V(K) - V(H)) * 0.03, unit(V(K) - V(H)), V(K), (lambda c, s=s: c.x * s > 0.004))
+    neck = [chest((0, 0.03, 0.22)), V((0.01, -0.13, 1.76)), head((0, 0.075, -0.035))]
+    core = [ball((0, 0.24, 0.98), 1, (0.145, 0.12, 0.11)),                                      # pelvis
+            tube([(0, 0.23, 1.0), (0, 0.19, 1.14), (0, 0.14, 1.28), (0, 0.1, 1.4)], [0.135, 0.15, 0.165, 0.17], flat=0.88),     # one slack trunk
+            ball(chest((0, 0, 0)), 1, rad, chest.rot),                                          # chest
+            ball(chest((0, 0.07, 0.16)), 1, (0.16, 0.09, 0.12), chest.rot),                     # stoop
+            tube(neck, [0.075, 0.058, 0.052]), ball(head((0, 0, 0)), 1, (0.09, 0.1, 0.105), head.rot)]
+    for s in (-1, 1):
+        core.append(tube([chest((0, 0.03, 0.26)), chest((s * 0.11, 0.03, 0.235)), chest((s * 0.2, 0.0, 0.205))], [0.045, 0.04, 0.04]))    # shoulders
+        core.append(tube([(s * 0.07, 0.3, 1.04), (s * 0.12, 0.28, 0.9)], [0.06, 0.05]))          # wasted buttocks
+    base = fuse([core] + [limbs[k][0]['core'] for k in limbs], 'base', 0.005, smooth=5)
+    cut = ball(chest((0, -0.168, -0.02)), 1, (0.105, 0.12, 0.235), chest.rot, segs=32)          # the gash, collar bone to navel
+    C.mod(base, 'BOOLEAN', operation='DIFFERENCE', object=cut, solver='EXACT')
+    bpy.data.objects.remove(cut)
+    S = Surf(base)
+    kf = lambda z: math.sqrt(max(1 - (z / rad[2]) ** 2, 0.2))
+    yf = lambda x, z: -rad[1] * kf(z) * math.sqrt(max(1 - (x / (rad[0] * kf(z))) ** 2, 0.0))
+    bones = [limbs[k][0]['mid'] for k in limbs] + ribcage(chest, rad, n=9, top=0.15, gap=0.04, r=0.009, stop=(2.45, 2.4, 2.35, 2.35, 2.35, 2.35, 2.25, 2.0, 1.7), seed=3)
+    lips = {}
+    for s in (-1, 1):
+        pts = []
+        for u in np.linspace(0.03, 0.97, 18):
+            z = -0.25 + 0.46 * u
+            x = s * (0.108 + 0.012 * math.sin(9 * u + s)) * math.sin(math.pi * u) ** 0.8
+            pts.append(chest((x, yf(x, z) - 0.004, z)))
+        lips[s] = np.array(pts)
+        bones.append(tube(pts, [0.008] + [0.015] * 16 + [0.008], sides=12, step=0.01))          # the lips of it
+        bones.append(ball((s * 0.11, S.front(s * 0.11, 1.04) + 0.012, 1.04), 0.032, (1.0, 0.8, 1.3), segs=16))    # hip bones
+        bones.append(tube([chest((s * 0.03, yf(s * 0.03, 0.2) - 0.004, 0.2)), chest((s * 0.12, -0.06, 0.215)), chest((s * 0.21, -0.02, 0.21))], 0.014, sides=12))   # collar bones
+    held = keep(bones)
+    base = fuse([base, bones], 'mid', 0.0035, smooth=4)
+    S = Surf(base)
+    fine = [limbs[k][0]['fine'] for k in limbs] + [cords(base, limbs[k][0]['cords']) for k in limbs]
+    knobs = []
+    for z in np.arange(1.03, 1.7, 0.04):                                                         # backbone
+        knobs.append(ball((rng.uniform(-0.005, 0.005), S.back(0, z) - 0.006, z), 0.013 * rng.uniform(0.8, 1.35), (0.9, 1.0, 1.8), segs=14))
+    for p in spline(np.array(neck), 8)[1:-1]:
+        knobs.append(ball(p + V((0, 0.04, 0.014)), 0.012 * rng.uniform(0.8, 1.3), (0.9, 1.0, 1.5), segs=12))
+    fine.append(knobs)
+    for s in (-1, 1):
+        a, b = head((s * 0.075, 0.04, -0.11)), chest((s * 0.03, yf(s * 0.03, 0.2) - 0.004, 0.2))
+        fine.append(tube([a, (a + b) / 2 + V((s * 0.01, -0.015, 0)), b], 0.009, sides=12))       # neck cords
+    held += keep([knobs] + [limbs[k][0]['fine'][1:3] for k in ('arm-l', 'arm-r')])
+    skin = fuse([base, fine], 'hi-skin', 0.0024, smooth=2)
+
+    def sag(p, n):
+        x, y, z = p.T
+        ph = 2 * np.pi * z / 0.11 + 2.0 * np.sin(7 * x + 1.0) + 1.5 * np.sin(6 * y)
+        return 0.005 * (np.abs(np.sin(ph / 2)) ** 0.5 - 0.72) * C.sstep(0.98, 1.06, z) * C.sstep(1.36, 1.26, z) * C.sstep(0.19, 0.14, np.abs(x))
+    push(skin, sag)                                                                              # loose skin on the belly
+    C.displace(skin, 0.0024, 18, 5)
+    C.displace(skin, 0.0007, 85, 6)
+    mark_bone(skin, held)
+    teeth = []
+    for s in (-1, 1):                                                                            # ribs bent outward into teeth
+        for u in np.sort(rng.uniform(0.07, 0.93, 11)):                                            # broken ribs for fangs, no two alike
+            b = lips[s][int(round(u * 17))]
+            ln = rng.choice((0.035, 0.06, 0.085, 0.12)) * rng.uniform(0.8, 1.15) * (0.7 + 0.45 * math.sin(math.pi * u))
+            way = unit(chest.d((-s * rng.uniform(0.4, 1.0), -0.7, rng.uniform(-0.35, 0.35))))
+            teeth.append(spike(b - way * 0.012, b + way * ln, 0.0075 + 0.035 * ln, bend=chest.d((s * 0.25, -0.1, 0)) * ln, lo_seg=2))
+        for u in np.sort(rng.uniform(0.1, 0.9, 9)):                                               # a second row further in
+            b = lips[s][int(round(u * 17))] + chest.d((-s * 0.022, 0.035, 0))
+            ln = rng.uniform(0.02, 0.045)
+            way = unit(chest.d((-s * 1.0, -0.25, rng.uniform(-0.3, 0.3))))
+            teeth.append(spike(b - way * 0.01, b + way * ln, 0.005 + 0.04 * ln))
+    (sack_hi, sack_lo), seen = sack_head(head)
+    eyes = [ball(p, 0.006, segs=14) for p in seen]                                               # two cold points through the weave
+
+    def mats(fit):
+        maw = [(fit(chest((0, -0.1, z))), 0.105) for z in (-0.2, -0.1, 0.0, 0.1, 0.17)]
+        slaver = [(fit(chest((0, -0.15, -0.3))), 0.1), (fit((0, 0.03, 1.12)), 0.1)]
+        return (skin_mat(name + '-skin', ((0.002, 0.0036, 0.0042), (0.0058, 0.0102, 0.0115), (0.0135, 0.0215, 0.0235)), seed=4.0,
+                         bone=(0.026, 0.036, 0.038), flesh=(0.014, 0.0013, 0.004), mouth=maw, wet=0.4, torn=0.12, fibre=0.7, veins=0.9, boils=1.3,
+                         belly=(0.014, 0.022, 0.0235), drool=slaver, mottle=(0.0075, 0.0028, 0.0098),
+                         gore=((0.004, 0.0005, 0.0008), (0.036, 0.004, 0.005))),        # drowned blue-green, purple where the blood settled, crimson inside
+                horn_mat(name + '-horn', tip=(0.085, 0.08, 0.066)), eye_mat(name + '-eye', (0.5, 0.62, 0.8)))
+    # the rope it was hanged with, iron spikes somebody drove into it, and strings of flesh across the gash
+    iron, rope, meat, gear = iron_mat(name + '-iron', 5.0), rope_mat(name + '-rope'), flesh_mat(name + '-meat'), []
+
+    def wear(pair, mat, part='body'):
+        pair[0].data.materials.append(mat)
+        gear.append((pair[0], pair[1], part))
+    nk = spline(np.array(neck), 9)
+    wear([sack_hi, sack_lo], sack_mat(name + '-sack'))
+    wear(ring(head((0, 0, -0.125)), head.d((0, 0, 1)), 0.08, 0.011, res=(40, 10), lres=(10, 4)), rope)
+    knot = head((-0.09, 0.01, -0.125))
+    kn = [C.uvsphere('knot', 1.0, tuple(knot), (0.02, 0.02, 0.036), segs=sg, rings=rg) for sg, rg in ((16, 10), (6, 4))]
+    for o in kn:
+        C.apply_tf(o)
+    wear(kn, rope)
+    tail = [knot, knot + V((-0.015, -0.02, -0.14)), knot + V((-0.03, -0.03, -0.3)), knot + V((-0.025, -0.02, -0.46))]
+    wear([tube(tail, [0.0095, 0.0095, 0.0095, 0.012], sides=12, ends=False)[0], C.sweep('lo-rope', [tuple(p) for p in tail], 0.0105, 5)], rope)
+    P, N = co_get(skin), co_get(skin, 'normal')
+    for q, tilt in ((chest((0.16, 0.0, 0.27)), (0.3, 0.0, 0.2)), (chest((-0.17, 0.02, 0.26)), (-0.2, -0.2, 0.3)), (chest((0.07, 0.1, 0.29)), (0.0, 0.3, 0.3)),
+                    (chest((-0.13, -0.11, 0.2)), (-0.1, -0.5, 0.2)), (chest((0.19, -0.06, 0.12)), (0.5, -0.4, 0.0)), (chest((-0.03, 0.16, 0.12)), (0.0, 0.4, 0.1))):
+        i = int(np.argmin(np.linalg.norm(P - V(q), axis=1)))
+        wear(nail(P[i], N[i] + V(tilt), ln=rng.uniform(0.08, 0.12), sunk=0.035, w=rng.uniform(0.009, 0.012)), iron)
+    for i, j in ((2, 4), (5, 3), (7, 9), (9, 8), (11, 13), (14, 12), (15, 15)):                   # strings across the gash
+        a_, b_ = lips[-1][i], lips[1][j]
+        mid_ = (a_ + b_) / 2 + chest.d((0, -0.012, -0.02)) * rng.uniform(0.5, 1.5)
+        wear([tube([a_, mid_, b_], [0.006, 0.003, 0.006], sides=8, step=0.006, ends=False)[0], C.sweep('lo-string', [tuple(a_), tuple(mid_), tuple(b_)], 0.0045, 3)], meat)
+    spine = [((0, 0.24, 0.98), 0.13), ((0, 0.17, 1.2), 0.16), (chest.o, 0.2), (neck[1], 0.06), (head.o, 0.11)]
+    assemble(name, (0.98, 0.78, 1.97), skin, limbs, teeth, eyes, mats, 16300, spine, gear)
+
+
+BUILD = {'hunter': hunter, 'lurker': lurker}
+
+if __name__ == '__main__':
+    for nm in C.arg():
+        C.reset()
+        BUILD[nm]()

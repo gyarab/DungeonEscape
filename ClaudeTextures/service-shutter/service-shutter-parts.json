@@ -1,0 +1,18 @@
+{
+ "frame": {
+  "file": "service-shutter-frame.obj",
+  "pivot": [
+   0,
+   0,
+   0
+  ]
+ },
+ "curtain": {
+  "file": "service-shutter-curtain.obj",
+  "pivot": [
+   0,
+   0,
+   0
+  ]
+ }
+}

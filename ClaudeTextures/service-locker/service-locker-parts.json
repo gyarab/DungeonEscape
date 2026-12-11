@@ -1,0 +1,26 @@
+{
+ "body": {
+  "file": "service-locker-body.obj",
+  "pivot": [
+   0,
+   0,
+   0
+  ]
+ },
+ "door-l": {
+  "file": "service-locker-door-l.obj",
+  "pivot": [
+   -0.441,
+   0.0,
+   0.225
+  ]
+ },
+ "door-r": {
+  "file": "service-locker-door-r.obj",
+  "pivot": [
+   0.441,
+   0.0,
+   0.225
+  ]
+ }
+}

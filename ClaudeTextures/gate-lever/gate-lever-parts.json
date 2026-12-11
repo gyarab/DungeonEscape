@@ -1,0 +1,18 @@
+{
+ "mount": {
+  "file": "gate-lever-mount.obj",
+  "pivot": [
+   0,
+   0,
+   0
+  ]
+ },
+ "lever": {
+  "file": "gate-lever-lever.obj",
+  "pivot": [
+   0.0,
+   0.09,
+   -0.0
+  ]
+ }
+}

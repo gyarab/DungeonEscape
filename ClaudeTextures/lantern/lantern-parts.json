@@ -1,0 +1,18 @@
+{
+ "body": {
+  "file": "lantern-body.obj",
+  "pivot": [
+   0,
+   0,
+   0
+  ]
+ },
+ "bail": {
+  "file": "lantern-bail.obj",
+  "pivot": [
+   0.0,
+   0.21,
+   -0.0
+  ]
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "body": {
+  "file": "crypt-wardrobe-body.obj",
+  "pivot": [
+   0,
+   0,
+   0
+  ]
+ },
+ "door-l": {
+  "file": "crypt-wardrobe-door-l.obj",
+  "pivot": [
+   -0.215,
+   0.0,
+   -0.41
+  ]
+ },
+ "door-r": {
+  "file": "crypt-wardrobe-door-r.obj",
+  "pivot": [
+   -0.215,
+   0.0,
+   0.41
+  ]
+ }
+}

@@ -247,11 +247,12 @@ export class World {
     const [x, y] = level.xyf(id);
     const isLadder = level.type[id] === T.LADDER;
     // shaft walls between the two floors
-    const stone = mats.wall;
+    // faced into the shaft and drawn from both sides, so a climber sees them (they used to face outward)
+    const stone = mats.shaftWall ??= Object.assign(mats.wall.clone(), { side: THREE.DoubleSide });
     for (const d of DIRS) {
-      const wall = new THREE.Mesh(new THREE.PlaneGeometry(1, FLOOR_H - WALL_H + 0.05), stone);
+      const wall = new THREE.Mesh(new THREE.PlaneGeometry(1.02, FLOOR_H - WALL_H + 0.12), stone);
       wall.position.set(x + 0.5 + d.dx * 0.5, WALL_H + (FLOOR_H - WALL_H) / 2, y + 0.5 + d.dz * 0.5);
-      wall.rotation.y = d.yaw + Math.PI;
+      wall.rotation.y = d.yaw;
       g.add(wall);
     }
     if (isLadder) {

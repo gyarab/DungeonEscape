@@ -1,6 +1,6 @@
 {
  "generated": "tools/sync-assets.mjs",
- "version": "1d0786672c",
+ "version": "579e7e7341",
  "models": {
   "archive-relay": {
    "source": "ClaudeTextures/archive-relay/",
@@ -1397,6 +1397,50 @@
    "triangles": 188,
    "parts": []
   },
+  "keeper": {
+   "source": "ClaudeTextures/keeper/",
+   "use": "scenery",
+   "state": "new plant monster (user asked 2026-12-11); six rounds, one reviewer pass with fixes applied, fixes not re-reviewed",
+   "script": "monsters",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "9b64d64a08",
+   "placement": [
+    0.95,
+    1.96,
+    0.78
+   ],
+   "glowing": true,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "keeper.bin",
+    "color": "keeper-color.webp",
+    "normal": "keeper-normal.webp",
+    "roughness": "keeper-roughness.webp",
+    "emissive": "keeper-emissive.webp"
+   },
+   "triangles": 18416,
+   "parts": [
+    "body",
+    "arm-l",
+    "arm-l-upper",
+    "arm-l-fore",
+    "arm-l-hand",
+    "arm-r",
+    "arm-r-upper",
+    "arm-r-fore",
+    "arm-r-hand",
+    "leg-l",
+    "leg-l-thigh",
+    "leg-l-shin",
+    "leg-l-foot",
+    "leg-r",
+    "leg-r-thigh",
+    "leg-r-shin",
+    "leg-r-foot"
+   ]
+  },
   "key": {
    "source": "ClaudeTextures/key/",
    "use": "gold escape key",
@@ -1807,10 +1851,10 @@
   "plant-box": {
    "source": "ClaudeTextures/plant-box/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "reviewed 2026-12-11, chair and box fixed",
    "script": "props_o",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "2b8e2fdaa9",
+   "version": "e9517d9da9",
    "placement": [
     0.529,
     0.36,
@@ -1832,7 +1876,7 @@
   "plant-cable-tray": {
    "source": "ClaudeTextures/plant-cable-tray/",
    "use": "scenery",
-   "state": "built after the review, browser-checked; review pending",
+   "state": "reviewed 2026-12-11, duct fixed",
    "script": "props_n",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "fb21ac8445",
@@ -1857,7 +1901,7 @@
   "plant-catwalk": {
    "source": "ClaudeTextures/plant-catwalk/",
    "use": "scenery",
-   "state": "built after the review, browser-checked; review pending",
+   "state": "reviewed 2026-12-11, duct fixed",
    "script": "props_n",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "20657029fa",
@@ -1907,10 +1951,10 @@
   "plant-chair": {
    "source": "ClaudeTextures/plant-chair/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "reviewed 2026-12-11, chair and box fixed",
    "script": "props_o",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "9f866651f9",
+   "version": "4386bcefb8",
    "placement": [
     0.434,
     0.906,
@@ -1926,7 +1970,7 @@
     "normal": "plant-chair-normal.webp",
     "roughness": "plant-chair-roughness.webp"
    },
-   "triangles": 232,
+   "triangles": 512,
    "parts": []
   },
   "plant-column": {
@@ -1983,7 +2027,7 @@
   "plant-door": {
    "source": "ClaudeTextures/plant-door/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "reviewed 2026-12-11, passed",
    "script": "props_o",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "def178856b",
@@ -2037,10 +2081,10 @@
   "plant-duct": {
    "source": "ClaudeTextures/plant-duct/",
    "use": "scenery",
-   "state": "built after the review, browser-checked; review pending",
+   "state": "reviewed 2026-12-11, duct fixed",
    "script": "props_n",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "cacb4edf1d",
+   "version": "6f73d2ddfc",
    "placement": [
     1,
     0.25,
@@ -2056,13 +2100,13 @@
     "normal": "plant-duct-normal.webp",
     "roughness": "plant-duct-roughness.webp"
    },
-   "triangles": 44,
+   "triangles": 92,
    "parts": []
   },
   "plant-extinguisher": {
    "source": "ClaudeTextures/plant-extinguisher/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "reviewed 2026-12-11, key, helmet and geiger fixed",
    "script": "props_o",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "505c11f647",
@@ -2087,7 +2131,7 @@
   "plant-flask": {
    "source": "ClaudeTextures/plant-flask/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "reviewed 2026-12-11, key, helmet and geiger fixed",
    "script": "props_o",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "9223eb5e69",
@@ -2137,10 +2181,10 @@
   "plant-geiger": {
    "source": "ClaudeTextures/plant-geiger/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "reviewed 2026-12-11, key, helmet and geiger fixed",
    "script": "props_o",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "013b801da9",
+   "version": "a3527bf2a8",
    "placement": [
     0.2,
     0.171,
@@ -2157,7 +2201,7 @@
     "roughness": "plant-geiger-roughness.webp",
     "emissive": "plant-geiger-emissive.webp"
    },
-   "triangles": 60,
+   "triangles": 112,
    "parts": []
   },
   "plant-generator": {
@@ -2213,10 +2257,10 @@
   "plant-helmet": {
    "source": "ClaudeTextures/plant-helmet/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "reviewed 2026-12-11, key, helmet and geiger fixed",
    "script": "props_o",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "dd78b7c52b",
+   "version": "857bfd65e1",
    "placement": [
     0.268,
     0.146,
@@ -2232,16 +2276,16 @@
     "normal": "plant-helmet-normal.webp",
     "roughness": "plant-helmet-roughness.webp"
    },
-   "triangles": 196,
+   "triangles": 476,
    "parts": []
   },
   "plant-key": {
    "source": "ClaudeTextures/plant-key/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "reviewed 2026-12-11, key, helmet and geiger fixed",
    "script": "props_o",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "40d4d4e61c",
+   "version": "7d45d2f22b",
    "placement": [
     0.105,
     0.169,
@@ -2257,16 +2301,16 @@
     "normal": "plant-key-normal.webp",
     "roughness": "plant-key-roughness.webp"
    },
-   "triangles": 184,
+   "triangles": 284,
    "parts": []
   },
   "plant-lamp": {
    "source": "ClaudeTextures/plant-lamp/",
    "use": "scenery",
-   "state": "built, browser-checked lit and flickering; review pending",
+   "state": "reviewed 2026-12-11, lamp fixed",
    "script": "props_o",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "62763240d2",
+   "version": "8dd32916f0",
    "placement": [
     0.15,
     0.3,
@@ -2283,7 +2327,7 @@
     "roughness": "plant-lamp-roughness.webp",
     "emissive": "plant-lamp-emissive.webp"
    },
-   "triangles": 148,
+   "triangles": 468,
    "parts": []
   },
   "plant-pipe": {
@@ -2314,7 +2358,7 @@
   "plant-pipe-bundle": {
    "source": "ClaudeTextures/plant-pipe-bundle/",
    "use": "scenery",
-   "state": "built after the review, browser-checked; review pending",
+   "state": "reviewed 2026-12-11, duct fixed",
    "script": "props_n",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "56dc8980e3",
@@ -2339,7 +2383,7 @@
   "plant-portal": {
    "source": "ClaudeTextures/plant-portal/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "reviewed 2026-12-11, passed",
    "script": "props_o",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "eec6b4fbb2",
@@ -2468,7 +2512,7 @@
   "plant-table": {
    "source": "ClaudeTextures/plant-table/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "reviewed 2026-12-11, chair and box fixed",
    "script": "props_o",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "c2db25de69",
@@ -2518,7 +2562,7 @@
   "plant-toolbox": {
    "source": "ClaudeTextures/plant-toolbox/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "reviewed 2026-12-11, chair and box fixed",
    "script": "props_o",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "e4337c33bb",
@@ -2645,7 +2689,7 @@
   "plant-wall-strip": {
    "source": "ClaudeTextures/plant-wall-strip/",
    "use": "scenery",
-   "state": "built, browser-checked lit and flickering; review pending",
+   "state": "reviewed 2026-12-11, lamp fixed",
    "script": "props_o",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "dc3378d41b",
@@ -2671,7 +2715,7 @@
   "plant-wardrobe": {
    "source": "ClaudeTextures/plant-wardrobe/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "reviewed 2026-12-11, passed",
    "script": "props_o",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "d02a137e4b",

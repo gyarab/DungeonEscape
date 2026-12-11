@@ -80,9 +80,11 @@ export class CreatureView {
       v.turn = 0;
     }
     // eyes: two small points, orange-red for the Hunter, cold white for the Lurker
-    const eyeColor = cr.kind === 'hunter' ? 0xff5020 : 0xe8f0ff;
+    // (the Keeper: one live lens in its gas mask, a dirty yellow-green, head thrust forward)
+    const eyeColor = { hunter: 0xff5020, keeper: 0xb8f060 }[cr.kind] ?? 0xe8f0ff;
     v.eyes = new THREE.PointLight(eyeColor, 0.35, 2.5, 2);
-    v.eyes.position.set(0, 1.7, cr.kind === 'hunter' ? 0.25 : 0.2);
+    if (cr.kind === 'keeper') v.eyes.position.set(0.06, 1.58, 0.32);
+    else v.eyes.position.set(0, 1.7, cr.kind === 'hunter' ? 0.25 : 0.2);
     inner.add(v.eyes);
     // hip height (for keeping the standing foot down) and which way "forward" bends this figure
     v.hip = Math.max(0.5, v.limbs['leg-l']?.position.y ?? 0.85);
@@ -172,6 +174,12 @@ export class CreatureView {
       eL = lerp(eL, 0.2 + 0.1 * Math.sin(t * 7), r); eR = lerp(eR, 0.2 - 0.1 * Math.sin(t * 7 + 2), r);
       wL = lerp(wL, -0.45 + 0.15 * Math.sin(t * 13), r); wR = lerp(wR, -0.45 + 0.15 * Math.sin(t * 13 + 1.3), r);
     }
+    // the Keeper drags a pipe in its right hand: that arm hangs back and low, barely swinging, and
+    // only the left hand reaches for you
+    if (G.pipe && !climbing) {
+      sR = -0.18 + 0.05 * Math.sin(this.phase) * going; eR = 0.1; wR = 0.12;
+      if (this.reach > 0.01) { sL = lerp(sL, 1.1 + 0.1 * Math.sin(t * 6), this.reach); eL = lerp(eL, 0.15, this.reach); }
+    }
     // a real crouch while lying in wait: thighs forward, knees bent twice as far, feet flat
     this.crouch = ease(this.crouch, waiting && going < 0.3 ? 1 : 0, 3);
     const ca = 0.42 * this.crouch * (LG.l.shin > 0 ? 1 : 0.25);
@@ -225,6 +233,8 @@ export class CreatureView {
 const GAITS = {
   hunter: { stride: 4.4, walkAmp: 0.4, runAmp: 0.62, armWalk: 0.45, armRun: 0.75, sway: 0.045, twist: 0.08, hunch: 0.04, runLean: 0.24,
     kneeBase: 0.05, kneeWalk: 0.75, kneeRun: 1.35, elbowBase: 0.25, elbowRun: 0.5 },
+  keeper: { stride: 3.8, walkAmp: 0.34, runAmp: 0.5, armWalk: 0.3, armRun: 0.6, sway: 0.07, twist: 0.05, hunch: 0.2, runLean: 0.2,
+    kneeBase: 0.1, kneeWalk: 0.65, kneeRun: 1.1, elbowBase: 0.2, elbowRun: 0.5, pipe: true },
   lurker: { stride: 3.6, walkAmp: 0.32, runAmp: 0.5, armWalk: 0.22, armRun: 0.45, sway: 0.1, twist: 0.05, hunch: 0.16, runLean: 0.16,
     kneeBase: 0.14, kneeWalk: 0.6, kneeRun: 1.0, elbowBase: 0.12, elbowRun: 0.4 },
 };

@@ -10,7 +10,7 @@ export const PLACEMENT = {
   'crypt-vase': [.30, .54, .30], 'crypt-bonfire': [.58, .43, .58], 'crypt-wardrobe': [.86, 1.94, .5, Math.PI / 2],
   'crypt-table': [.62, .68, .55], 'crypt-torch': [.16, .4, .13], 'under-altar': [.65, .84, .48],
   'under-pillar': [.32, 2.01, .32], 'under-arch': [.95, 2.07, .20], 'under-ornament': [.25, .62, .08],
-  'under-box': [.45, .36, .42], key: [.26, .26, .26], hunter: [.97, 1.90, .75], lurker: [.98, 1.97, .78],
+  'under-box': [.45, .36, .42], key: [.26, .26, .26], hunter: [.97, 1.90, .75], lurker: [.98, 1.97, .78], keeper: [.95, 1.96, .78],
   'service-locker': [.89, 1.96, .50], 'service-breaker': [.35, .42, .20], 'service-key': [.23, .24, .20],
   'service-door': [.93, 2.07, .15], wardrobe: [.88, 1.96, .5, Math.PI / 2], 'real-barrel': [.59, .86, .59],
   boulder: [.72, .44, .62], tomb: [.78, .53, .74], skeleton: [.76, .25, .74],
@@ -21,10 +21,10 @@ export const PLACEMENT = {
   'service-shutter-box': [.18, .285, .12], 'service-vent': [.5, .3, .13],
 };
 // Models fitted exactly into their box (stretched); the rest keep their proportions.
-export const EXACT = n => isWall(n) || isFloor(n) || n === 'hunter' || n === 'lurker' || n.endsWith('wardrobe') || n === 'service-locker' || n === 'skeleton';
+export const EXACT = n => isWall(n) || isFloor(n) || n === 'hunter' || n === 'lurker' || n === 'keeper' || n.endsWith('wardrobe') || n === 'service-locker' || n === 'skeleton';
 export const isWall = n => /(^|-)wall(-[a-z])?$/.test(n) || n === 'service-concrete';
 export const isFloor = n => /(^|-)(floor|ceiling)$/.test(n) || n === 'service-tile' || n === 'foundry-grating';
-export const GLOWING = new Set(['potion-speed', 'potion-invisible', 'crypt-bonfire', 'hunter', 'lurker', 'service-lamp', 'service-terminal', 'service-shutter-box']);
+export const GLOWING = new Set(['potion-speed', 'potion-invisible', 'crypt-bonfire', 'hunter', 'lurker', 'keeper', 'service-lamp', 'service-terminal', 'service-shutter-box']);
 export const BURNING = new Set(['crypt-torch']);
 
 // Intended use of each slot, for the asset manifest (REPO-005)
@@ -38,7 +38,7 @@ export const USES = {
   'under-altar': 'room centrepiece (shrine, hall)', 'under-box': 'shrine prop', boulder: 'cave prop and collapse rubble', tomb: 'room centrepiece (catacombs, crypt)',
   skeleton: 'floor decoration', 'crypt-bonfire': 'fire pit prop', key: 'gold escape key', 'service-key': 'Service Wing key',
   'service-breaker': 'Service Wing breaker', 'service-locker': 'hiding locker (Service Wing, Foundry)', 'service-door': 'industrial door',
-  'service-concrete': 'Service Wing walls', 'service-tile': 'Service Wing floor', hunter: 'the Hunter', lurker: 'the Lurker',
+  'service-concrete': 'Service Wing walls', 'service-tile': 'Service Wing floor', hunter: 'the Hunter', lurker: 'the Lurker', keeper: 'the Keeper (power plant)',
   'service-pipe': 'wall pipe run', 'service-pipe-elbow': 'pipe elbow', 'service-pipe-bracket': 'pipe bracket', 'service-lamp': 'ceiling lamp',
   'service-fuse': 'fuse pickup', 'service-sign': 'wall sign', 'service-camera': 'security camera', 'service-terminal': 'camera terminal',
   'service-shutter': 'noisy shutter shortcut', 'service-shutter-box': 'shutter control box', 'service-vent': 'wall vent',

@@ -9,7 +9,7 @@ const BLURB = {
   service: 'Dark concrete halls. Fit a fuse in the breaker, then power cameras or shutters, never both. Restoring the lights draws the Hunter.',
   cistern: 'Wade through water that slows and splashes. Start the pump to drain the basin and open a shorter sluice; the pump wakes the Lurker.',
   tower: 'Three floors to the belfry. Ring the bell to call the creature up, take the ladder while it climbs. It learns your ladder escapes.',
-  plant: 'A turbine hall and a reactor gallery under failing lamps that stutter and go dark. The key is up on the gallery, where the Lurker walks the steel.',
+  plant: 'A turbine hall and a reactor gallery under failing lamps that stutter and go dark. The key is up on the gallery, where the Keeper drags his pipe: half-blind behind his mask, he hears far more than the others.',
   foundry: 'Wind the exit lift for thirty seconds at a noisy crank. Wet boots leave prints on the dry grates. Use the inspection mirror (V) to look round corners.',
 };
 

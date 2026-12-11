@@ -1184,7 +1184,207 @@ def worker(name='worker'):
     assemble(name, (0.62, 0.46, 1.72), skin, limbs, [], eyes, mats, 14500, spine, gear)
 
 
-BUILD = {'hunter': hunter, 'lurker': lurker, 'worker': worker}
+# ------------------------------------------------------------------ keeper (power plant)
+def suit_mat(name, pal, growth=(), rubber=(), rips=(), seed=0.0, glowcol=(0.45, 1.0, 0.22)):
+    """A rubberised protective suit gone hard and filthy; where the spheres `growth` are it has
+    burst over swollen flesh with veins that glow; `rubber` spheres are black gloves and boots;
+    `rips` are tears with dark burnt flesh inside."""
+    nb = C.NB(name)
+    co = nb.co(1, loc=(seed, seed * 2, seed))
+    n1, n2 = nb.noise(co, 7, 5, 0.6), nb.noise(co, 90, 4, 0.65)
+    col = nb.ramp(n1, [(0.3, pal[0]), (0.55, pal[1]), (0.8, pal[2])])
+    stain = nb.mr(nb.noise(nb.co(1, loc=(4, seed, 2)), 4.5, 4, 0.6), 0.5, 0.68, 0, 0.9)          # oil, soot, old water
+    col = nb.mix(stain, col, (0.0018, 0.0017, 0.0014))
+    z = nb.xyz()[2]
+    col = nb.mix(nb.math('MULTIPLY', nb.mr(z, 0.6, 0.0, 0, 1), 0.7), col, (0.003, 0.0028, 0.0022))      # filth to the knees
+    craze = nb.math('MULTIPLY', nb.mr(nb.voronoi(nb.vadd(co, nb.scale(nb.noise(co, 20, 2, 0.5, col=True), 0.03)), 70, 'DISTANCE_TO_EDGE'), 0.0, 0.03, 1, 0),
+                    nb.mr(nb.noise(co, 5, 3, 0.5), 0.45, 0.62, 0, 1))                             # perished rubber, cracked
+    col = nb.mix(nb.math('MULTIPLY', craze, 0.8), col, (0.001, 0.001, 0.0008))
+    fold = nb.noise(nb.vadd(nb.co((9, 9, 30), loc=(seed, 0, 0)), nb.scale(nb.noise(co, 5, 3, 0.5, col=True), 2.0)), 1.0, 4, 0.6)
+    h = nb.math('ADD', nb.math('MULTIPLY', nb.math('SUBTRACT', fold, 0.5), 0.007), nb.math('MULTIPLY', craze, -0.0012))
+    r = nb.mixf(stain, nb.mr(n2, 0.3, 0.7, 0.8, 0.94), 0.62)          # dull: at 0.5 the suit shone like bronze
+    glow = None
+    if rubber:
+        rb = spheres(nb, rubber)
+        col = nb.mix(rb, col, nb.scale((0.0011, 0.0011, 0.0012), nb.mr(n2, 0.2, 0.8, 0.7, 1.4)))
+        r = nb.mixf(rb, r, 0.5)                         # 0.42 read as chrome, 0.8 as tan cloth
+    if rips:
+        rp = nb.math('MULTIPLY', spheres(nb, rips), nb.mr(nb.noise(nb.co(1, loc=(1, 3, seed)), 16, 4, 0.6), 0.35, 0.5, 0, 1))
+        col = nb.mix(rp, col, nb.mix(nb.mr(n2, 0.3, 0.7, 0, 1), (0.0012, 0.0005, 0.0004), (0.012, 0.003, 0.002)))
+        h = nb.math('ADD', h, nb.math('MULTIPLY', rp, -0.003))
+        r = nb.mixf(rp, r, 0.35)
+    if growth:
+        g = spheres(nb, growth)
+        warp = nb.vadd(co, nb.scale(nb.noise(co, 5, 3, 0.5, col=True), 0.22))                      # well warped, or the veins make a football
+        vein = nb.mr(nb.voronoi(warp, 24, 'DISTANCE_TO_EDGE'), 0.0, 0.022, 1, 0)
+        boil = nb.math('POWER', nb.mr(nb.voronoi(co, 34, 'F1'), 0.0, 0.34, 1, 0), 2.0)
+        flesh = nb.ramp(n2, [(0.3, (0.006, 0.0025, 0.002)), (0.55, (0.02, 0.008, 0.006)), (0.8, (0.045, 0.022, 0.014))])      # scalded, yellowing
+        flesh = nb.mix(nb.math('MULTIPLY', boil, 0.6), flesh, (0.05, 0.04, 0.012))
+        flesh = nb.mix(vein, flesh, (0.01, 0.03, 0.004))
+        col = nb.mix(g, col, flesh)
+        r = nb.mixf(g, r, 0.3)
+        h = nb.math('ADD', h, nb.math('MULTIPLY', g, nb.math('ADD', nb.math('MULTIPLY', boil, 0.004), nb.math('MULTIPLY', vein, 0.0012))))
+        pulse = nb.mr(nb.noise(nb.co(1, loc=(seed, 5, 9)), 6, 3, 0.5), 0.35, 0.65, 0.05, 1.0)
+        glow = nb.scale(glowcol, nb.math('MULTIPLY', nb.math('MULTIPLY', g, vein), pulse))            # the veins glow, unevenly
+    return nb.finish(col, r, h, bump=1.4, glow=glow) if glow is not None else nb.finish(col, r, h, bump=1.4)
+
+
+def lens_mat(name, glow):
+    """A mask lens lit from behind: fogged and dirty, brightest off-centre, never an even disc."""
+    nb = C.NB(name)
+    co = nb.co(1)
+    fog = nb.mr(nb.noise(co, 55, 4, 0.6), 0.3, 0.7, 0.12, 1.0)
+    smear = nb.mr(nb.noise(nb.co((90, 90, 12)), 1.0, 3, 0.6), 0.4, 0.65, 0.45, 1.0)
+    lit = nb.math('ADD', 0.45, nb.math('MULTIPLY', nb.math('MULTIPLY', fog, smear), 0.55))        # never below half: the lenses are how he is found in the dark
+    return nb.finish(nb.scale(tuple(v * 0.03 for v in glow), lit), 0.2, None, glow=nb.scale(glow, lit))
+
+
+def rubber_mat(name):
+    nb = C.NB(name)
+    n = nb.noise(nb.co(1), 60, 4, 0.6)
+    return nb.finish(nb.scale((0.0014, 0.0014, 0.0016), nb.mr(n, 0.2, 0.8, 0.6, 1.5)), nb.mr(n, 0.3, 0.7, 0.5, 0.65), nb.math('MULTIPLY', n, 0.0004))
+
+
+def keeper(name='keeper'):
+    """The plant's monster: the last man of the last shift, still in his protective suit. A hooded
+    head behind a gas mask with two glowing lenses, a ribbed hose from the mask to a filter box on
+    his chest; the suit has split over one shoulder and down the back where the flesh has swollen
+    into growths with glowing veins. He stoops, reaches with the left hand and drags a length of
+    flanged pipe in the right. Limbs are jointed like the other figures'."""
+    rng = np.random.default_rng(53)
+    chest = Frame((0.0, 0.07, 1.3), pitch=24, yaw=5, roll=0)
+    head = Frame((0.03, -0.27, 1.6), pitch=30, yaw=-12, roll=-16)      # thrust forward and down, cocked
+    SL, SR = chest((0.25, 0, 0.27)), chest((-0.24, 0, 0.16))             # the shoulder with the growth rides high
+    arms = {'arm-l': (1, SL, (0.43, 0.07, 1.16), (0.41, -0.1, 0.88), (-0.05, -0.3, -0.95), (0.0, 0.95, -0.3), 1.7),      # hanging, the fingers hooked
+            'arm-r': (-1, SR, (-0.41, 0.12, 1.12), (-0.43, 0.0, 0.8), (0.0, -0.25, -0.97), (1.0, 0.0, 0.0), 2.3)}
+    legs = {'leg-l': (1, (0.13, 0.09, 0.95), (0.17, -0.08, 0.52), (0.17, 0.06, 0.16), (0.18, -0.02, 0.07), (0.2, -1, 0)),
+            'leg-r': (-1, (-0.13, 0.09, 0.95), (-0.17, 0.04, 0.5), (-0.18, 0.17, 0.16), (-0.19, 0.09, 0.07), (-0.3, -1, 0))}
+    limbs, gloves, boots = {}, [], []
+    for k, (s, Sh, E, W, hd, pn, curl) in arms.items():
+        d = arm(s, Sh, E, W, V(hd), V(pn), (0.09, 0.082, 0.064, 0.07, 0.052), seed=61 + s, hand_scale=1.2, curl=curl, claw=0.003, reach=0.62, thick=2.3)
+        d['cords'] = []
+        d['core'] = [tube([V(Sh), V(E)], [0.105, 0.092]), tube([V(E), V(W)], [0.092, 0.074])]      # a sleeve: no shoulder ball, no muscle
+        d['mid'] = []
+        d['fine'].append(tube([V(W) - unit(V(W) - V(E)) * 0.1, V(W) - unit(V(W) - V(E)) * 0.04], [0.058, 0.064], sides=14))      # the cuff of the gauntlet
+        gloves.append((V(W) + unit(V(hd)) * 0.1, 0.19))
+        limbs[k] = (d, V(Sh) + V((s * 0.02, 0, 0)), unit(V((s, 0, 0)) + 0.35 * unit(V(E) - V(Sh))), V(E), None)
+    for k, (s, H, K, A, F, fd) in legs.items():
+        d = leg(s, H, K, A, F, fd, (0.125, 0.112, 0.088, 0.092, 0.07, 0.066), seed=65 + s, foot_scale=1.25, toes=0)
+        d['cords'] = []
+        d['core'] = [tube([V(H), V(K)], [0.14, 0.122]), tube([V(K), V(A)], [0.122, 0.1])]          # a trouser leg
+        d['mid'] = []
+        fw = unit((fd[0], fd[1], 0))
+        heel, toe = V((A[0], A[1], 0.0)) - fw * 0.05, V((F[0], F[1], 0.0)) + fw * 0.17
+        d['fine'] = [tube([V(A), heel * 0.5 + toe * 0.5 + Z * 0.09, toe + Z * 0.055], [0.078, 0.07, 0.056], flat=0.85),            # boot, flat on the floor
+                     tube([heel + Z * 0.03, toe + Z * 0.03], [0.064, 0.06], flat=0.5)]                                        # sole
+        d['fine'].append(tube([V(K) * 0.45 + V(A) * 0.55, V(K) * 0.4 + V(A) * 0.6], [0.098, 0.1], sides=14))                          # the top of the boot
+        boots += [(V(F) + fw * 0.08, 0.2), (V(A), 0.14), (V(K) * 0.25 + V(A) * 0.75, 0.13)]
+        limbs[k] = (d, V(H) + unit(V(K) - V(H)) * 0.03, unit(V(K) - V(H)), V(K), (lambda c, s=s: c.x * s > 0.004))
+    neck = [chest((0, 0.0, 0.3)), None, head((0, 0.04, -0.07))]
+    neck[1] = (V(neck[0]) + V(neck[2])) / 2
+    core = [tube([(0, 0.09, 0.9), (0, 0.09, 1.05), chest((0, 0.0, -0.04)), chest((0, 0.02, 0.16))], [0.2, 0.225, 0.235, 0.215], flat=0.8),       # the suit: one bag, no waist
+            tube([SL, chest((0, 0.04, 0.3)), SR], [0.1, 0.12, 0.1], flat=0.9),                  # the yoke, slumped to one side
+            tube(neck, [0.1, 0.092, 0.09]),                                                     # the hood's drape over the neck
+            ball(head((0, 0.012, 0.0)), 1, (0.118, 0.135, 0.14), head.rot),                     # hood
+            ball(head((0, -0.085, -0.02)), 1, (0.09, 0.055, 0.1), head.rot)]                    # face piece of the mask
+    base = fuse([core] + [limbs[k][0]['core'] for k in limbs], 'base', 0.005, smooth=6)
+    # the growths: his left shoulder, the back of the neck, down the spine
+    lumps = [(chest((0.17, 0.11, 0.27)), 0.125), (chest((0.04, 0.16, 0.31)), 0.105), (chest((0.26, 0.06, 0.34)), 0.085), (chest((0.11, 0.1, 0.42)), 0.075),
+             (head((0.1, 0.09, -0.03)), 0.065), (chest((-0.04, 0.17, 0.1)), 0.08), (chest((0.3, 0.02, 0.2)), 0.07),
+             (chest((0.15, -0.09, 0.3)), 0.085), (head((0.115, -0.01, 0.03)), 0.062), (head((0.1, -0.07, -0.08)), 0.048), (chest((0.26, -0.06, 0.2)), 0.06)]
+    mid = [limbs[k][0]['mid'] for k in limbs] + [ball(c, r, segs=20) for c, r in lumps]
+    for i in range(16):                                                                         # and the boils on them
+        c, r = lumps[int(rng.integers(0, len(lumps)))]
+        dv = unit(rng.normal(0, 1, 3) + np.array((0.3, 0.6, 0.5)))
+        mid.append(ball(V(c) + dv * r * 0.95, rng.uniform(0.02, 0.045), segs=12))
+    base = fuse([base, mid], 'mid', 0.0035, smooth=4)
+    fine = [limbs[k][0]['fine'] for k in limbs]
+    fine.append(tube([chest((0.02, -0.14, 0.26)), chest((0.01, -0.155, 0.1)), chest((0.0, -0.16, -0.1))], 0.011, sides=10, ends=False))     # the suit's front flap
+    for s_ in (-1, 1):                                                                          # housings for the lenses, part of the mask itself
+        fine.append(ball(head((s_ * 0.056, -0.126, 0.015)), 1, (0.027, 0.02, 0.027), head.rot, segs=20))
+    skin = fuse([base, fine], 'hi-skin', 0.0024, smooth=2)
+
+    def creases(p, n):
+        x, y, z = p.T
+        out = np.zeros(len(p))
+        for jt, ax_ in joints:                                                                   # deep folds across the limb at each joint
+            w = p - jt
+            ph = (w @ ax_) * 2 * np.pi / 0.05 + 3.0 * np.sin(23 * x + 3 * y) + 2.0 * np.sin(31 * y + 1.0)
+            out += 0.0065 * np.sin(ph) * np.exp(-(np.linalg.norm(w, axis=1) / 0.095) ** 2)
+        ph = 2 * np.pi * z / 0.11 + 5.0 * np.sin(8 * x + 1) + 4.0 * np.sin(7 * y) + 3.5 * np.sin(29 * x) * np.sin(25 * y)
+        return out + 0.004 * np.sin(ph) * C.sstep(0.85, 1.0, z) * C.sstep(1.45, 1.3, z)          # and slack round the body
+    joints = [(V(arms[k][2]), unit(V(arms[k][3]) - V(arms[k][1]))) for k in arms] + [(V(legs[k][2]), unit(V(legs[k][3]) - V(legs[k][1]))) for k in legs]
+    joints += [(V((s_ * 0.13, 0.09, 0.93)), Z) for s_ in (-1, 1)] + [(V(arms[k][3]) - unit(V(arms[k][3]) - V(arms[k][2])) * 0.08, unit(V(arms[k][3]) - V(arms[k][2]))) for k in arms]
+    push(skin, creases)
+    C.displace(skin, 0.004, 12, 7)
+    C.displace(skin, 0.0007, 90, 8)
+    skin.data.attributes.new('bone', 'FLOAT', 'POINT')
+    lens = [head((s_ * 0.056, -0.143, 0.015)) for s_ in (-1, 1)]                                # on the housings: within 6 mm of the skin, or the bake misses them
+    eyes = [ball(lens[1], 0.018, (1, 0.22, 1), head.rot, segs=20)]                              # one lens still lit; the other is dead                      # the lenses: the only light he gives off besides the veins
+    # the mask's fittings, the hose and filter, the pipe
+    iron, rub, gear = iron_mat(name + '-iron', 7.0, rust=0.35), rubber_mat(name + '-rubber'), []          # mostly dark steel: rustier, the canister and box read as bright tin
+
+    def wear(pair, mat, part='body', seg=None):
+        pair[0].data.materials.append(mat)
+        gear.append((pair[0], pair[1], part) if seg is None else (pair[0], pair[1], part, seg))
+    fwd = head.d((0, -1, 0))
+    for p in lens:
+        wear(ring(p + fwd * 0.004, fwd, 0.021, 0.006, res=(32, 8), lres=(12, 4)), iron)
+    dead = [ball(lens[0], 0.018, (1, 0.22, 1), head.rot, segs=sg) for sg in (20, 8)]           # cracked and dark
+    nbd = C.NB(name + '-deadlens')
+    wear(dead, nbd.finish((0.0011, 0.0011, 0.001), 0.1, None))                                   # glossy: matt black reads tan under the game's light
+    can0, can1 = head((0.03, -0.12, -0.075)), head((0.115, -0.165, -0.13))                    # hung to one side of the snout
+    wear([C.sweep('can', [tuple(can0), tuple(can1)], 0.037, sd) for sd in (24, 8)], iron)       # filter canister, hung to the side of the snout
+    wear(ring(can1 - unit(can1 - can0) * 0.01, can1 - can0, 0.038, 0.006, res=(24, 6), lres=(10, 4)), iron)
+    box_c = chest((-0.07, -0.19, 0.0))
+    hose = [head((-0.02, -0.13, -0.09)), head((-0.07, -0.2, -0.2)), chest((-0.25, -0.28, 0.1)), chest((-0.24, -0.23, -0.03)), chest((-0.14, -0.2, -0.01))]      # from the snout, a slack loop into the side of the filter
+    hp = spline(np.array(hose), 160)                                                            # fine enough to carry the ribs
+    wear([C.sweep('hose', [tuple(q) for q in hp], lambda u: 0.014 + 0.0032 * math.sin(2 * math.pi * 38 * u), 12), C.sweep('lo-hose', [tuple(q) for q in hp[::16]] + [tuple(hp[-1])], 0.0165, 6)], rub)
+    bx = [C.box('filter', (0.13, 0.07, 0.12), tuple(box_c), tuple(chest.rot)) for _ in range(2)]
+    C.bevel(bx[0], 0.008, 3, 40)
+    ribs = [C.box('rib', (0.095, 0.01, 0.011), tuple(chest((-0.07, -0.226, dz))), tuple(chest.rot)) for dz in (-0.036, -0.012, 0.012, 0.036)]      # the grille
+    for o in ribs:
+        C.bevel(o, 0.003, 2, 40)
+    bx[0] = C.join([bx[0]] + ribs, 'hi-filter')
+    wear(bx, iron)
+    for dz in (0.06, -0.06):                                                                    # straps of the filter box round the body
+        wear(ring(chest((0, 0.0, dz)), chest.d((0, 0, 1)), 0.25, 0.008, band=2.6, oval=0.82, res=(48, 6), lres=(20, 4)), rub)
+    nb = C.NB(name + '-band')
+    bn = nb.noise(nb.co(1), 40, 4, 0.6)
+    yel = nb.mix(nb.mr(nb.noise(nb.co(1), 9, 3, 0.5), 0.45, 0.62, 0, 0.9), nb.ramp(bn, [(0.3, (0.03, 0.02, 0.002)), (0.6, (0.065, 0.043, 0.004)), (0.85, (0.1, 0.07, 0.008))]), (0.004, 0.0035, 0.002))
+    band = nb.finish(yel, 0.85, nb.math('MULTIPLY', bn, 0.0008), bump=1.5)
+    Sr_, Er_ = V(arms['arm-r'][1]), V(arms['arm-r'][2])
+    wear(ring(Sr_ * 0.45 + Er_ * 0.55, Er_ - Sr_, 0.112, 0.01, band=4.0, res=(32, 6), lres=(14, 4)), band, 'arm-r', 0)
+    tape = cloth_mat(name + '-tape', 5.0)
+    for k in arms:
+        Ek, Wk = V(arms[k][2]), V(arms[k][3])
+        wear(ring(Wk - unit(Wk - Ek) * 0.07, Wk - Ek, 0.087, 0.009, band=3.0, res=(28, 6), lres=(12, 4)), tape, k, 1)
+    for k in legs:
+        Kk, Ak = V(legs[k][2]), V(legs[k][3])
+        wear(ring(Kk * 0.42 + Ak * 0.58, Ak - Kk, 0.124, 0.01, band=3.0, res=(28, 6), lres=(14, 4)), tape, k, 1)
+    wear(ring((0, 0.09, 1.0), Z, 0.238, 0.014, band=2.2, oval=0.82, res=(48, 6), lres=(20, 4)), rub)
+    Wr, hd_r = V(arms['arm-r'][3]), unit(V(arms['arm-r'][4]))
+    grip = Wr + hd_r * 0.09
+    pd = unit(V((0.06, 0.72, -0.69)))                                                           # the pipe, trailed behind him
+    p0, p1 = grip - pd * 0.2, grip + pd * 0.78
+    pipe = [C.sweep('pipe', [tuple(p0), tuple(p1)], 0.026, sd) for sd in (20, 8)]
+    fl = ring(p1 - pd * 0.012, pd, 0.045, 0.02, res=(24, 8), lres=(8, 3))
+    ph_ = C.join([pipe[0], fl[0]], 'hi-pipe')
+    ph_.data.materials.append(iron_mat(name + '-pipe', 3.0, rust=0.9))
+    gear.append((ph_, C.join([pipe[1], fl[1]], 'lo-pipe'), 'arm-r', 2))
+
+    def mats(fit):
+        grow = [(fit(c), r * 1.2) for c, r in lumps]
+        rub_ = [(fit(p), r) for p, r in gloves + boots] + [(fit(head((0, -0.105, -0.02))), 0.092)]      # and the face piece of the mask
+        rips = [(fit(V(legs['leg-r'][2]) + V((-0.03, -0.08, 0.12))), 0.1), (fit(V(arms['arm-l'][2]) + V((0.02, -0.05, -0.02))), 0.08), (fit(chest((-0.16, -0.12, -0.02))), 0.09)]
+        return (suit_mat(name + '-suit', ((0.002, 0.0025, 0.0015), (0.005, 0.0062, 0.0038), (0.0105, 0.0125, 0.0078)), grow, rub_, rips, seed=5.0),
+                horn_mat(name + '-nail', root=(0.002, 0.002, 0.002), mid=(0.004, 0.004, 0.004), tip=(0.008, 0.008, 0.008), gloss=0.5),
+                lens_mat(name + '-eye', (0.42, 0.62, 0.1)))
+    spine = [((0, 0.09, 0.99), 0.17), ((0, 0.08, 1.14), 0.18), (chest.o, 0.23), (neck[1], 0.09), (head.o, 0.14)]
+    assemble(name, (0.95, 0.78, 1.96), skin, limbs, [], eyes, mats, 14800, spine, gear)
+
+
+BUILD = {'hunter': hunter, 'lurker': lurker, 'worker': worker, 'keeper': keeper}
 
 if __name__ == '__main__':
     for nm in C.arg():

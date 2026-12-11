@@ -735,7 +735,7 @@ export class Sim {
   onHeard(cr, n) {
     if (n.distraction) { this.stats.distractions++; this.stats.distractionKinds[n.kind] = (this.stats.distractionKinds[n.kind] ?? 0) + 1; }
     const where = this.directionWord(cr);
-    this.emitSound(cr.kind === 'hunter' ? 'hunter_alert' : 'lurker_alert', cr, { caption: `${cr.name} heard ${n.label ?? n.kind}${where}` });
+    this.emitSound(`${cr.kind}_alert`, cr, { caption: `${cr.name} heard ${n.label ?? n.kind}${where}` });
     this.rec.event(this.t, { kind: 'heard', creature: cr.kind, cell: n.cell, noise: n.kind, x: cr.x, z: cr.z, f: cr.f });
   }
   directionWord(cr) {
@@ -752,7 +752,7 @@ export class Sim {
         this.emitSound('stalker_retreat', cr, { caption: 'Footsteps hurry away from you… but one step drags, then stops' });
         (this.flags.traps ??= []).push({ kind: 'retreat', creature: cr.kind, t: this.t, spot: cr.plan?.spot ?? -1, caught: false });
         cr.trap = 'retreat';
-      } else this.emitSound(cr.kind === 'hunter' ? 'hunter_intercept' : 'lurker_intercept', cr, { caption: `${cr.name} moves off to cut you off` });
+      } else this.emitSound(`${cr.kind}_intercept`, cr, { caption: `${cr.name} moves off to cut you off` });
     }
   }
   onCreatureCell(cr) {

@@ -156,11 +156,12 @@ agent against the references and fixed, but not yet seen by the user.
 | plant-column, plant-truss, plant-rail, plant-striplight, plant-hazard-sign | props_n | reviewed 2026-12-11, fixes applied | 60 / 120 / 92 / 68 / 12 |
 | plant-pipe, plant-riser, plant-vessel, plant-tank | props_n | reviewed 2026-12-11, fixes applied | 408 / 684 / 508 / 460 |
 | plant-console, plant-generator, plant-reactor, plant-warhead, plant-drum | props_n | reviewed 2026-12-11, fixes applied | 344 / 536 / 760 / 544 / 396 |
-| plant-cable-tray, plant-duct, plant-pipe-bundle, plant-catwalk | props_n | built after the review, browser-checked; review pending | 376 / 44 / 212 / 316 |
-| plant-door, plant-wardrobe, plant-portal | props_o | built, browser-checked; review pending | 436 / 232 / 60 |
-| plant-table, plant-chair, plant-box, plant-toolbox | props_o | built, browser-checked; review pending | 144 / 232 / 64 / 52 |
-| plant-key, plant-helmet, plant-flask, plant-geiger, plant-extinguisher | props_o | built, browser-checked; review pending | 184 / 196 / 180 / 60 / 316 |
-| plant-lamp, plant-wall-strip | props_o | built, browser-checked lit and flickering; review pending | 148 / 72 |
+| plant-cable-tray, plant-duct, plant-pipe-bundle, plant-catwalk | props_n | reviewed 2026-12-11, duct fixed | 376 / 92 / 212 / 316 |
+| plant-door, plant-wardrobe, plant-portal | props_o | reviewed 2026-12-11, passed | 436 / 232 / 60 |
+| plant-table, plant-chair, plant-box, plant-toolbox | props_o | reviewed 2026-12-11, chair and box fixed | 144 / 512 / 64 / 52 |
+| plant-key, plant-helmet, plant-flask, plant-geiger, plant-extinguisher | props_o | reviewed 2026-12-11, key, helmet and geiger fixed | 284 / 476 / 180 / 112 / 316 |
+| plant-lamp, plant-wall-strip | props_o | reviewed 2026-12-11, lamp fixed | 468 / 72 |
+| keeper | monsters | new plant monster (user asked 2026-12-11); six rounds, one reviewer pass with fixes applied, fixes not re-reviewed | 18416 |
 | hunter | monsters | user: "much better"; four reviews, fixes applied; jointed limbs (elbow, wrist, knee, ankle) | 18866 |
 | lurker | monsters | same; sack over the head, heavy slack body; jointed limbs | 19892 |
 
@@ -510,6 +511,48 @@ multiply the lamp's emissive intensity and its point light by it. The preview do
 plant-lamp, plant-wall-strip and plant-striplight and turns the player's own light down to 12%
 so it shows (`&steady` stops it, `&flicker=<seconds>` holds one moment, `&own=1` keeps the
 player's light). The flicker and the light are code: the game has to adopt them.
+
+Keeper, the plant's monster (user: "now make new monster for the plant theme"). `keeper()` in
+monsters.py: the last man of the last shift in his protective suit. Hood, gas mask with two
+glowing green lenses, canister, ribbed hose to a filter box strapped on the chest; growths with
+glowing veins burst through the suit on his left shoulder and back; black gauntlets and boots;
+he stoops, reaches with the left hand and drags a flanged pipe in the right. Box 0.95 x 0.78 x
+1.96, jointed limbs like the others (the pipe rides on the right hand). Kept apart from the
+other two by shape and colour: hunter starved and ashen with an ivory skull, lurker heavy and
+blue-grey with a sack head, keeper bulky in dull yellow-olive rubber with green light.
+Materials: `suit_mat` (growth, rubber and rip spheres; the veins' glow goes to the emissive
+map), `lens_mat`, `rubber_mat`. Lessons: suit roughness 0.5 read as bronze, 0.8 to 0.94 reads
+as rubber; hi-poly-only detail such as the lenses must lie within about 6 mm of the skin or the
+bake misses it, so the mask has lens housings in the skin itself; warp the vein pattern well.
+
+Keeper after its review (first version scored 5/10 at 3.3 m and 3.5 at 1.7 m: "a smooth clay
+mannequin with owl eyes offering a handshake"). Rebuilt: the limbs are plain sleeves and trouser
+legs (the arm()/leg() cores and muscle are replaced by two tubes each) and the trunk is one bag
+with no waist, with folds pushed in across every joint; head thrust forward and down; the
+growth shoulder rides high and the growths also come over the collar and up the hood; the free
+hand hangs hooked; the pipe trails behind; flat boots. Mask: small lenses set wide, one dead
+(glossy black), one lit dirty yellow-green; canister hung to the side; a corrugated hose in a
+slack loop into the side of a small filter box with a grille; straps, belt, taped cuffs, one
+worn yellow arm band. Lessons: a hoop's game mesh needs enough segments that its chords never
+dip inside the suit (R 0.24 needs 20), otherwise it bakes with black dashes at every chord, and
+it must clear the cloth's folds; rubber at roughness 0.8 read as tan cloth and at 0.42 as
+chrome, 0.5 reads as rubber; hose ribs need a path sampled finer than the ribs (160 points).
+Open: the rigid knee shows a torn edge in mid-stride (same limit as the other figures).
+`&own=<0..1>` in the preview now dims the player's light for any model (keeper-dark.png).
+
+Plant props review (2026-12-11, one fresh reviewer, 18 props not reviewed before): SHIP door,
+wardrobe, portal, table, toolbox, extinguisher, wall-strip, flask, cable-tray, pipe-bundle,
+catwalk; FIX chair, box, lamp, key, helmet, geiger, duct. Fixes applied and browser-checked,
+not re-reviewed: chair (stout legs, foot ring, three-facet back pad on two bent tubes), box
+(latches stood outside the bake cage and baked as black holes: cage 0.018), lamp (guard and hoop
+are real geometry, rounder dome; a bulb now browns out to about a third in flicker.js), key
+(round bow, stepped bit, large red tag), helmet (brighter yellow, round brim, one ridge in the
+outline, dark inside), geiger (lit dial, knobs and lamp on the front, yellow band, probe moved
+to the back), duct (galvanised grey-blue, joints and grille box as real geometry). Left as
+they were (reviewer's minor notes on SHIP items): door wheel thin, portal's foot wedges, table
+top dark, toolbox washes pink when lit close, wall-strip's conduit stub, flask large, cable
+tray's straight cables, catwalk rails clean. The key is still not seen from 3.3 m: a 20 cm
+pickup needs the game's own highlight.
 
 Gallery: `python3 _lib/gallery.py` writes `preview/gallery.html`, every model with its triangle
 count, parts and screenshots (open http://127.0.0.1:8137/ClaudeTextures/preview/gallery.html).

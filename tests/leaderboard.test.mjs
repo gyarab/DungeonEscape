@@ -67,3 +67,22 @@ test('LB-001: names, boards, one entry per player and ranks', async () => {
   const bad = await handleLeaderboard({ method: 'POST', body: JSON.stringify({ board, name: 'Ok', player: '3'.repeat(16), time: 9, trail: [] }), client: 'net' }, store, now);
   eq(bad.status, 422);
 });
+
+test('MON-003: the Keeper hears further than the Hunter and sees less', async () => {
+  const { Creature, KINDS } = await import('../js/ai/creature.js');
+  const { buildSideMap } = await import('../js/maps/sidemaps.js');
+  const { makeNoise } = await import('../js/core/noise.js');
+  const L = buildSideMap('plant');
+  eq(L.meta.creatureSpawns.length, 2, 'two creatures on the Power Plant');
+  const at = L.id(10, 1, 0);
+  const keeper = new Creature('keeper', at, L), hunter = new Creature('hunter', at, L);
+  // a noise far along the corridor: out of the Hunter's reach, inside the Keeper's
+  let heardBy = null;
+  for (const x of [15, 16, 17, 18, 19, 20, 21]) {
+    const n = makeNoise(L.id(x, 1, 0), 7, 'test', 0, { strength: 6 });
+    const k = keeper.hear({ level: L }, [n]), h = hunter.hear({ level: L }, [n]);
+    if (k && !h) { heardBy = x; break; }
+  }
+  ok(heardBy, 'somewhere only the Keeper hears it');
+  ok(KINDS.keeper.sight < KINDS.hunter.sight && KINDS.keeper.dark < KINDS.hunter.dark, 'shorter sight');
+});

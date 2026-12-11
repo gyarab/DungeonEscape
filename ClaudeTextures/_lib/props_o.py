@@ -178,21 +178,28 @@ def bench(name='plant-table'):
 
 
 def chair(name='plant-chair'):
-    """Operator's chair: a five-star base, a pillar, a round seat and a small back pad, both split
-    and worn."""
+    """Operator's chair: five stout tube legs with a foot ring, a pillar, a round seat and a curved
+    back pad carried on two bent tubes."""
     m = plant(name, 309, grime=0.3)
     for k in range(5):
         t = 2 * math.pi * k / 5 + 0.3
-        m.rod([(0, 0, 0.07), (0.225 * math.cos(t), 0.225 * math.sin(t), 0.03)], 0.016, lo=4, flat=0.6)
-        m.rod([(0.225 * math.cos(t), 0.225 * math.sin(t), 0.03), (0.225 * math.cos(t), 0.225 * math.sin(t), 0.0)], 0.014, lo=0, layer='black')
-    m.rod([(0, 0, 0.06), (0, 0, 0.44)], 0.022, lo=6, layer='steel')
-    turned(m, [(0.03, 0.06), (0.045, 0.06), (0.03, 0.12)], ls=0)
-    turned(m, [(0.0005, 0.44), (0.19, 0.44), (0.2, 0.455), (0.2, 0.485), (0.17, 0.505), (0.0005, 0.512)], layer='black', hs=40, ls=12)       # seat
-    m.rod([(0, 0.17, 0.45), (0, 0.235, 0.47), (0, 0.24, 0.75)], 0.016, lo=4, flat=0.4)                 # back stay
-    bp = C.box('hi-back', (0.32, 0.05, 0.2), (0, 0.225, 0.82))
-    C.bevel(bp, 0.02, 3, 40)
-    lb = C.box('lo-back', (0.32, 0.05, 0.2), (0, 0.225, 0.82))
-    m.add(bp, lb, layer='black')
+        m.rod([(0, 0, 0.09), (0.225 * math.cos(t), 0.225 * math.sin(t), 0.035)], 0.021, lo=5)
+        m.rod([(0.225 * math.cos(t), 0.225 * math.sin(t), 0.035), (0.225 * math.cos(t), 0.225 * math.sin(t), 0.0)], 0.017, lo=0, layer='black')
+    m.rod([(0, 0, 0.06), (0, 0, 0.44)], 0.026, lo=8, layer='steel')
+    turned(m, [(0.034, 0.06), (0.05, 0.06), (0.034, 0.13)], ls=0)
+    fr = [C.torus('footring', 0.15, 0.009, (0, 0, 0.23), major=mj, minor=mn) for mj, mn in ((40, 8), (14, 4))]       # foot ring
+    m.add(fr[0], fr[1], layer='steel')
+    for k in range(3):
+        t = 2 * math.pi * k / 3 + 0.9
+        m.rod([(0, 0, 0.23), (0.15 * math.cos(t), 0.15 * math.sin(t), 0.23)], 0.006, lo=3, layer='steel')
+    turned(m, [(0.0005, 0.44), (0.19, 0.44), (0.2, 0.455), (0.2, 0.485), (0.17, 0.505), (0.0005, 0.512)], layer='black', hs=40, ls=18)       # seat
+    for sx in (-1, 1):                                                                  # two bent tubes carry the back
+        m.rod([(sx * 0.11, 0.13, 0.45), (sx * 0.11, 0.235, 0.47), (sx * 0.11, 0.25, 0.8)], 0.012, lo=5, layer='steel')
+    for dx, a in ((-0.115, -22), (0.0, 0), (0.115, 22)):                                # the pad, in three facets round the sitter's back
+        y = 0.238 - 0.022 * (dx != 0)
+        hb = C.box('hi-back', (0.125, 0.045, 0.21), (dx, y, 0.8), (0, 0, R(a)))
+        C.bevel(hb, 0.018, 3, 40)
+        m.add(hb, C.box('lo-back', (0.125, 0.045, 0.21), (dx, y, 0.8), (0, 0, R(a))), layer='black')
     m.finish(cage=0.008, ray=0.02, ao_dist=0.15)
 
 
@@ -200,7 +207,7 @@ def crate(name='plant-box'):
     """Transit case: an olive steel box with corner straps, two toggle latches, drop handles, a yellow
     band and the hazard sign."""
     W, D, H = 0.45, 0.42, 0.36
-    m = plant(name, 311, paint=OLIVE, chips=0.75, rust=0.7, grime=0.3, foot=0.2)
+    m = plant(name, 311, paint=(0.0135, 0.016, 0.0068), chips=0.75, rust=0.7, grime=0.3, foot=0.2)
     m.plate((W, D, H - 0.09), (0, 0, (H - 0.09) / 2), bev=0.006)
     m.plate((W + 0.012, D + 0.012, 0.085), (0, 0, H - 0.0425), bev=0.008)               # lid
     yf = -D / 2
@@ -216,22 +223,26 @@ def crate(name='plant-box'):
     for sx in (-1, 1):
         for sy in (-1, 1):
             m.rivet((sx * (W / 2 - 0.02), sy * (D / 2 + 0.003), 0.04), (0, 1, 0), 0.006, 'steel')
-    m.finish(cage=0.01, ray=0.025, ao_dist=0.15)
+    m.finish(cage=0.018, ray=0.036, ao_dist=0.15)
 
 
 # ------------------------------------------------------------------ small things
 def key(name='plant-key'):
-    """Cabinet key: a T-handle with a square socket, a red tag on a split ring. Hangs upright."""
+    """Cabinet key: a round bow, a long shank and a stepped bit, with a large red tag on a split
+    ring so it is seen from down the corridor. Hangs upright."""
     m = plant(name, 313, chips=0.4, rust=0.5, grime=0.0)
-    m.rod([(0, 0, 0.0), (0, 0, 0.15)], 0.009, lo=6, layer='steel')
-    m.rod([(-0.045, 0, 0.158), (0.045, 0, 0.158)], 0.011, lo=6, layer='steel')
-    m.plate((0.022, 0.022, 0.03), (0, 0, 0.015), layer='steel', bev=0.002)              # socket end
-    m.plate((0.011, 0.011, 0.006), (0, 0, 0.001), lo=False, layer='dark')
-    rg = [C.torus('ring', 0.016, 0.0022, (0.03, -0.004, 0.13), (R(90), 0, R(70)), major=mj, minor=mn) for mj, mn in ((32, 6), (10, 3))]
+    m.rod([(0, 0, 0.0), (0, 0, 0.142)], 0.0075, lo=6, layer='steel')
+    bow = [C.torus('bow', 0.03, 0.0075, (0, 0, 0.17), (R(90), 0, 0), major=mj, minor=mn) for mj, mn in ((36, 8), (12, 4))]
+    for o in bow:
+        C.apply_tf(o)
+    m.add(bow[0], bow[1], layer='steel')
+    m.plate((0.034, 0.007, 0.02), (0.02, 0, 0.012), layer='steel', bev=0.0015)          # the bit, stepped
+    m.plate((0.02, 0.007, 0.016), (0.013, 0, 0.038), layer='steel', bev=0.0015)
+    rg = [C.torus('ring', 0.016, 0.0022, (0.034, -0.004, 0.148), (R(90), 0, R(70)), major=mj, minor=mn) for mj, mn in ((32, 6), (10, 3))]
     for o in rg:
         C.apply_tf(o)
     m.add(rg[0], rg[1], layer='steel')
-    turned(m, [(0.0005, -0.002), (0.024, -0.002), (0.024, 0.002), (0.0005, 0.002)], (0.036, -0.008, 0.09), 'y', 'paint3', hs=32, ls=12)      # tag
+    turned(m, [(0.0005, -0.0025), (0.034, -0.0025), (0.034, 0.0025), (0.0005, 0.0025)], (0.044, -0.009, 0.1), 'y', 'paint3', hs=32, ls=14)      # tag
     m.finish(cage=0.003, ray=0.008, ao_dist=0.03)
 
 
@@ -245,7 +256,7 @@ def lamp(name='plant-lamp'):
     m.lo[-1].data.transform(__import__('mathutils').Matrix.Scale(-1, 4, (0, 1, 0)) @ __import__('mathutils').Matrix.Translation((0, -0.12, 0)))
     C.fix_normals(m.hi['paint'][-1])
     C.fix_normals(m.lo[-1])
-    for sg, rg, lo_ in ((28, 14, False), (10, 5, True)):
+    for sg, rg, lo_ in ((28, 14, False), (16, 8, True)):
         g = C.uvsphere('glass', 0.058, (0, 0.02, 0.13), (1, 1.25, 1), segs=sg, rings=rg)
         C.apply_tf(g)
         if lo_:
@@ -254,9 +265,12 @@ def lamp(name='plant-lamp'):
             m.hi['glow'].append(g)
     for k in range(4):                                                                  # guard
         t = k * math.pi / 2 + math.pi / 4
-        m.rod([(0.066 * math.cos(t), 0.06, 0.13 + 0.066 * math.sin(t)), (0.06 * math.cos(t), -0.02, 0.13 + 0.06 * math.sin(t)), (0, -0.06, 0.13)], 0.004, lo=0,
+        m.rod([(0.068 * math.cos(t), 0.06, 0.13 + 0.068 * math.sin(t)), (0.066 * math.cos(t), -0.01, 0.13 + 0.066 * math.sin(t)), (0, -0.066, 0.13)], 0.006, lo=4,
               layer='steel', sides=8)
-    m.hi['steel'].append(C.torus('hoop', 0.064, 0.004, (0, 0.0, 0.13), (R(90), 0, 0), major=32, minor=6))
+    hoop = [C.torus('hoop', 0.066, 0.006, (0, 0.0, 0.13), (R(90), 0, 0), major=mj, minor=mn) for mj, mn in ((32, 6), (12, 4))]      # the guard is real geometry: baked flat it vanished
+    for o in hoop:
+        C.apply_tf(o)
+    m.add(hoop[0], hoop[1], layer='steel')
     m.rod([(0, 0.08, 0.23), (0, 0.08, 0.33)], 0.012, lo=5, layer='steel')
     m.glow = (1.0, 0.82, 0.5)
     m.finish(minor=lambda c, n: n.y > 0.7 and c.y > 0.095, cage=0.006, ray=0.016, ao_dist=0.06)
@@ -284,14 +298,15 @@ def wall_strip(name='plant-wall-strip'):
 
 def helmet(name='plant-helmet'):
     """Hard hat: a yellow shell with a peak, three ribs over the crown, scuffed and cracked."""
-    m = plant(name, 317, paint=YELLOW, chips=0.6, rust=0.0, grime=0.35)
+    m = plant(name, 317, paint=(0.115, 0.072, 0.005), chips=0.6, rust=0.0, grime=0.2)
     peak = lambda a, z, r: r * (1 + (0.32 * max(math.cos(a + math.pi / 2), 0) ** 2 if z < 0.018 else 0.0)) * (1.12 if abs(math.sin(a)) > 0 else 1) ** (0 if z < 0 else 1) \
         / (1.0 + 0.1 * abs(math.cos(a)))
     prof = [(0.132, 0.0), (0.134, 0.008), (0.112, 0.016), (0.108, 0.05), (0.098, 0.09), (0.075, 0.122), (0.04, 0.14), (0.0005, 0.146)]
-    turned(m, prof, hs=48, ls=14, rfun=peak)
-    for dx in (-0.035, 0.0, 0.035):                                                     # crown ribs
+    turned(m, prof, hs=48, ls=24, rfun=peak)
+    turned(m, [(0.0005, 0.0), (0.124, 0.0), (0.124, 0.004), (0.0005, 0.004)], layer='dark', hs=32, ls=12)       # the dark inside
+    for dx in (0.0,):                                                                   # one ridge over the crown
         pts = [(dx, -0.1 * math.cos(t) * 1.05, 0.02 + 0.13 * math.sin(t)) for t in np.linspace(0.25, math.pi - 0.25, 9)]
-        m.rod(pts, 0.006, lo=0, sides=8)
+        m.rod(pts, 0.011, lo=4, sides=10, flat=0.7)
     m.finish(cage=0.006, ray=0.016, ao_dist=0.05)
 
 
@@ -349,26 +364,33 @@ def extinguisher(name='plant-extinguisher'):
 
 
 def meter(name='plant-geiger'):
-    """Radiation meter: an olive box with a hooded dial, two knobs, a pilot lamp, a carrying handle
-    and a probe on a coiled lead clipped to its side. The lamp has an emissive map."""
+    """Radiation meter: an olive box with its lit dial, two knobs and a pilot lamp on the front, a
+    yellow band, a carrying handle, and a probe on a coiled lead clipped to the back. The dial and
+    lamp have an emissive map."""
     m = plant(name, 325, paint=OLIVE, chips=0.6, rust=0.4, grime=0.2)
     W, D, H = 0.2, 0.1, 0.12
+    yf = -D / 2
     m.plate((W, D, H), (0, 0, H / 2), bev=0.006)
-    m.plate((0.09, 0.07, 0.006), (-0.04, 0, H + 0.002), lo=False, layer='steel', bev=0.002)      # dial bezel
-    m.plate((0.078, 0.056, 0.004), (-0.04, 0, H + 0.005), lo=False, layer='white', bev=0.001)
-    m.plate((0.002, 0.04, 0.003), (-0.03, 0.002, H + 0.007), (0, 0, R(35)), lo=False, layer='dark')
-    for k, x in enumerate((0.035, 0.07)):
-        m.rod([(x, 0.012, H), (x, 0.012, H + 0.016)], 0.012, lo=0, layer='black', sides=14)
-    ln = C.uvsphere('lens', 0.008, (0.052, -0.028, H + 0.002), (1, 1, 0.7), segs=12, rings=8)
+    m.plate((W + 0.003, D + 0.003, 0.018), (0, 0, 0.018), lo=False, layer='paint2', bev=0.001)   # yellow band
+    m.plate((0.1, 0.008, 0.076), (-0.04, yf - 0.003, 0.066), layer='steel', bev=0.002)            # dial bezel, proud of the face
+    dial = C.box('dial', (0.084, 0.004, 0.06), (-0.04, yf - 0.0075, 0.066))
+    m.hi['glow'].append(dial)
+    m.plate((0.002, 0.003, 0.042), (-0.032, yf - 0.0095, 0.062), (0, R(35), 0), lo=False, layer='dark')      # needle
+    for k in range(5):                                                                              # scale marks
+        m.plate((0.002, 0.003, 0.008), (-0.07 + 0.015 * k, yf - 0.0095, 0.088), lo=False, layer='dark')
+    for x in (0.035, 0.072):
+        m.rod([(x, yf, 0.085), (x, yf - 0.018, 0.085)], 0.013, lo=6, layer='black', sides=14)       # knobs
+    ln = C.uvsphere('lens', 0.009, (0.053, yf - 0.002, 0.04), (1, 0.7, 1), segs=12, rings=8)
     C.apply_tf(ln)
     m.hi['glow'].append(ln)
     m.rod([(-0.085, 0, H), (-0.085, 0, H + 0.045), (0.085, 0, H + 0.045), (0.085, 0, H)], 0.006, lo=4, layer='steel')       # handle
-    m.rod([(-0.07, -D / 2 - 0.018, 0.06), (0.07, -D / 2 - 0.018, 0.06)], 0.014, lo=6, layer='steel', sides=16)           # probe
+    yb = D / 2 + 0.018
+    m.rod([(-0.07, yb, 0.06), (0.07, yb, 0.06)], 0.014, lo=6, layer='steel', sides=16)             # probe, clipped to the back
     for x in (-0.04, 0.04):
-        m.plate((0.012, 0.022, 0.034), (x, -D / 2 - 0.01, 0.06), lo=False, layer='steel', bev=0.002)
-    lead = [(0.07 + 0.012 * (k / 12), -D / 2 - 0.018 + 0.012 * math.sin(k * 1.9), 0.06 + 0.012 * math.cos(k * 1.9) - 0.003 * k) for k in range(13)] + [(W / 2, -0.02, 0.03)]
+        m.plate((0.012, 0.022, 0.034), (x, D / 2 + 0.01, 0.06), lo=False, layer='steel', bev=0.002)
+    lead = [(0.07 + 0.012 * (k / 12), yb + 0.012 * math.sin(k * 1.9), 0.06 + 0.012 * math.cos(k * 1.9) - 0.003 * k) for k in range(13)] + [(W / 2, 0.02, 0.03)]
     m.rod(lead, 0.0035, lo=0, layer='black', sides=6)
-    m.glow = (0.35, 1.0, 0.4)
+    m.glow = (0.4, 1.0, 0.35)
     m.finish(cage=0.004, ray=0.012, ao_dist=0.04)
 
 

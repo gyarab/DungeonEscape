@@ -40,6 +40,9 @@ Status: **shipped** = approved and in `sounds/`; otherwise the review status fro
 | `hunter_intercept` | Hunter moves off to cut you off | Fast receding claw steps with a snort | 2 | Positional | missing |
 | `hunter_step` | Hunter moves | Heavy clawed footfall | 4 | Positional, muffled below | shipped |
 | `imitation_decoy` | Creature imitates a decoy | Decoy ticking with one uneven extra tick | 2 | Must stay distinguishable from decoy_tick | missing |
+| `keeper_alert` | The Keeper hears you | Respirator hiss through a gas mask, a valve click | 2 | Positional, carries | missing |
+| `keeper_intercept` | The Keeper moves to cut you off | A pipe dragged fast across concrete and steel | 2 | Positional | missing |
+| `keeper_step` | The Keeper walking | Heavy rubber boot plus the dragged pipe grinding on the floor | 4 | Positional, footsteps bus | missing |
 | `lantern_burn` | Held torch flame loop | Soft crackle loop | 1 loop | Quiet bed under everything | shipped |
 | `lantern_down` | Torch set down | Wood on stone | 1 |  | shipped |
 | `lantern_off` | Torch switched off | Gust snuffing flame | 2 |  | shipped |

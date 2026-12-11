@@ -515,22 +515,21 @@ def cable_tray(name='plant-cable-tray'):
 def duct(name='plant-duct'):
     """One metre of sheet-metal ventilation duct under the ceiling: flanged joints, cross-broken
     panels, a slotted grille underneath, strap hangers. Its top is the ceiling."""
-    m = plant(name, 237, paint=(0.0105, 0.011, 0.0112), chips=0.6, rust=0.8)
+    m = plant(name, 237, paint=(0.0075, 0.0102, 0.0145), chips=0.6, rust=0.8)           # galvanised grey-blue: neutral grey read as a tan beam
     W_, Hd, zc = 0.34, 0.2, 0.11
     m.plate((1.0, W_, Hd), (0, 0, zc), bev=0.003)
     for x in (-0.49, 0.0, 0.49):                                                      # flanged joints
-        for (sy, sz, w, h) in ((0, 1, W_ + 0.04, 0.02), (0, -1, W_ + 0.04, 0.02), (1, 0, 0.02, Hd + 0.04), (-1, 0, 0.02, Hd + 0.04)):
-            m.plate((0.016, w, h), (x, sy * (W_ / 2 + 0.01), zc + sz * (Hd / 2 + 0.01)), lo=False, bev=0.002)
+        m.plate((0.016, W_ + 0.056, Hd + 0.05), (x, 0, zc - 0.003), bev=0.002)          # real geometry, so the joints show in the outline
         for sy in (-1, 1):
             for dz in (-0.07, 0.0, 0.07):
-                m.bolt((x - 0.012, sy * (W_ / 2 + 0.012), zc + dz), (1, 0, 0), 0.005, 0.024)
+                m.bolt((x - 0.012, sy * (W_ / 2 + 0.016), zc + dz), (1, 0, 0), 0.005, 0.024)
     for x0 in (-0.245, 0.245):                                                        # cross breaks in each panel
         for sy in (-1, 1):
             for a, b in (((-0.2, -0.07), (0.2, 0.07)), ((-0.2, 0.07), (0.2, -0.07))):
                 m.rod([(x0 + a[0], sy * (W_ / 2 + 0.0005), zc + a[1]), (x0 + b[0], sy * (W_ / 2 + 0.0005), zc + b[1])], 0.0025, lo=0, sides=6)
     for k in range(7):                                                                # grille underneath
-        m.plate((0.012, 0.2, 0.004), (-0.33 + 0.03 * k, 0, zc - Hd / 2 - 0.0005), lo=False, layer='dark')
-    m.plate((0.26, 0.24, 0.006), (-0.24, 0, zc - Hd / 2 - 0.002), lo=False, bev=0.002)
+        m.plate((0.012, 0.2, 0.004), (-0.33 + 0.03 * k, 0, zc - Hd / 2 - 0.0185), lo=False, layer='dark')
+    m.plate((0.26, 0.25, 0.02), (-0.24, 0, zc - Hd / 2 - 0.009), bev=0.002)            # the grille box hangs below the duct
     for x in (-0.25, 0.25):                                                           # hangers
         for sy in (-1, 1):
             m.rod([(x, sy * (W_ / 2 + 0.006), zc - Hd / 2), (x, sy * (W_ / 2 + 0.006), 0.26)], 0.012, lo=3, layer='steel', flat=0.2)

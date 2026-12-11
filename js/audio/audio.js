@@ -155,6 +155,10 @@ function tone(ctx, out, { freq = 440, to = null, a = 0.01, d = 0.3, peak = 0.3, 
 }
 export function synth(ctx, id, out, opts = {}) {
   const r = Math.random;
+  // the Keeper (power plant): a rubber boot, the dragged pipe grinding on the floor, a respirator
+  if (id === 'keeper_step') { burst(ctx, out, { freq: 220, q: 1, d: 0.12, peak: 0.6 }); burst(ctx, out, { freq: 1900 + r() * 500, q: 4, a: 0.02, d: 0.32, peak: 0.28 }); return; }
+  if (id === 'keeper_alert') { burst(ctx, out, { freq: 1400, q: 0.8, a: 0.12, d: 0.6, peak: 0.45, type: 'lowpass' }); setTimeout(() => burst(ctx, out, { freq: 2600, q: 6, d: 0.06, peak: 0.35 }), 500); return; }
+  if (id === 'keeper_intercept') { burst(ctx, out, { freq: 1700, q: 3, a: 0.1, d: 1.1, peak: 0.32 }); return; }
   if (id.includes('step')) {
     const heavy = id.startsWith('hunter') || id.startsWith('monster') ? 1 : 0, lurk = id.startsWith('lurker');
     const water = id.includes('water'), steel = id.includes('steel');

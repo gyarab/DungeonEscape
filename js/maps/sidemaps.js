@@ -150,7 +150,7 @@ export const SIDE_MAPS = {
     lift: { crankTime: 30 },
   },
   plant: {
-    name: 'Power Plant', theme: 'plant', surface: 'steel', creatures: ['hunter', 'lurker'],
+    name: 'Power Plant', theme: 'plant', surface: 'steel', creatures: ['hunter', 'keeper'],
     floorNames: ['Turbine Hall', 'Reactor Gallery'],
     floors: [
       [
@@ -182,7 +182,7 @@ export const SIDE_MAPS = {
         '#######################',
       ],
     ],
-    notes: ['Shift log, turbine hall: "The gallery lamps keep failing again. Mind the steel floor up there: every step rings, and the thing on the gallery listens for it."'],
+    notes: ['Shift log, turbine hall: "The gallery lamps keep failing again. Whatever is left of Novak still walks the gallery in his suit, dragging that pipe. He cannot see much through the mask any more, but he hears every step on the steel."'],
     // set pieces: generator banks on the hall floor, the reactor bank upstairs, consoles and gear by the walls
     decor: [
       {at: [11, 2, 0], model: 'plant-generator', yaw: 1.5708},
@@ -249,6 +249,7 @@ export function buildSideMap(id, opts = {}) {
   const F = def.floors.length, H = def.floors[0].length, W = Math.max(...def.floors.flat().map(r => r.length));
   const level = new Level(W, H, F);
   const entities = [], spawns = { hunter: [], lurker: [] };
+  spawns.keeper = spawns.lurker;   // the Keeper takes the second lair (u) on maps where it walks
   let spawn = -1, exit = -1, key = -1;
   const hideChars = [];
   for (let f = 0; f < F; f++) for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {

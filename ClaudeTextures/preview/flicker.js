@@ -11,6 +11,6 @@ export function flicker(t,seed=0,kind='tube'){
   if(mood<.3) level=r<.45?.06:r<.7?.45:1;             // a bad spell: stutters between out, half and full
   else if(mood<.38) level=.25+.1*r;                   // a brown-out: glows dull for the whole spell
   else if(r<.04) level=.08;                           // otherwise steady, with the odd blink
-  if(kind==='bulb') level=.55+.45*level;              // a filament lamp dips, it does not go out
+  if(kind==='bulb') level=.32+.68*level;   // a bulb browns out, it never goes fully dark              // a filament lamp dips, it does not go out
   return level*(.94+.06*Math.sin(t*314));             // mains shimmer
 }

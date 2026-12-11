@@ -4,7 +4,9 @@ import { registerMode, modes } from '../modes.js';
 import { drawFloor } from '../ui/mapdraw.js';
 import { FLOOR_H } from '../core/grid.js';
 
-const NAMES = { hunter: 'The Hunter', lurker: 'The Lurker', stalker: 'The Stalker' };
+const NAMES = { hunter: 'The Hunter', lurker: 'The Lurker', keeper: 'The Keeper', stalker: 'The Stalker' };
+const COLORS = { hunter: 0xe03a20, lurker: 0xa050e0, keeper: 0x9ad040 };
+const LABELS = { hunter: ['Hunter', '#ff9a80'], lurker: ['Lurker', '#d0a0ff'], keeper: ['Keeper', '#c8f080'] };
 const EVENT_TEXT = {
   noise: e => `Noise: ${e.noise}`, key: () => 'Key taken', hide: () => 'Hid', check: e => `${NAMES[e.creature] ?? 'A creature'} checks a hiding place${e.occupied ? ' — occupied!' : ''}`,
   spotted: e => `${NAMES[e.creature]} spots the explorer`, heard: e => `${NAMES[e.creature]} hears ${e.noise}`, capture: e => `${NAMES[e.creature]} catches the explorer`,
@@ -189,7 +191,7 @@ registerMode('clip', (app, res, sim, cfg) => {
   const mindBtn = el('button', { onclick: () => { mind = !mind; mindBtn.textContent = `Monster's Mind: ${mind ? 'on' : 'off'}`; } }, "Monster's Mind: on");
   const decBtns = decisions.slice(0, 12).map((d, i) => el('button', { onclick: () => { t = Math.max(t0, d.t); playing = false; playBtn.textContent = 'Play'; stopAt = d; } }, `${fmt(d.t - t0)} ${d.creature} ${d.kind}${i === 0 && d === res.firstDecision ? ' (first)' : ''}`));
   scrub.addEventListener('input', () => { playing = false; playBtn.textContent = 'Play'; t = t0 + dur * scrub.value / 1000; ended = false; stopAt = null; });
-  const C = sim.creatures.map(c => { const m = cr3.mk(c.kind === 'lurker' ? 0xa050e0 : 0xe03a20, 0.36); cr3.markers.add(m); return m; });
+  const C = sim.creatures.map(c => { const m = cr3.mk(COLORS[c.kind] ?? 0xe03a20, 0.36); cr3.markers.add(m); return m; });
   app.world.creatureViews?.forEach((cv, i) => { if (cv) cv.group.userData.f = 0; });
 
   const drawFrame = () => {
@@ -231,7 +233,7 @@ registerMode('clip', (app, res, sim, cfg) => {
       poly(frames.filter(q => q.t <= t && q.p[2] === f).map(q => ({ x: q.p[0], z: q.p[1] })), 'rgba(110,190,255,.85)');
       if (d?.trail?.length) poly(d.trail.filter(c => lvl.xyf(c)[2] === f).map(c => lvl.center(c)), 'rgba(255,130,60,.9)', [8, 6]);
       if (P.f === f) label(P.x, P.z, 'Explorer', '#9ad8ff');
-      for (const a of awake) if (a.f === f) label(a.x, a.z, a.kind === 'lurker' ? 'Lurker' : 'Hunter', a.kind === 'lurker' ? '#d0a0ff' : '#ff9a80');
+      for (const a of awake) if (a.f === f) label(a.x, a.z, ...(LABELS[a.kind] ?? LABELS.hunter));
       if (d && d.target >= 0 && lvl.xyf(d.target)[2] === f) { const tc = lvl.center(d.target); label(tc.x, tc.z, 'destination', '#ffb090'); }
       pctx.textAlign = 'left';
       // copy the finished panel onto the clip canvas, fitted into its slot

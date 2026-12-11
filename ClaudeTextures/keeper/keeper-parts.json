@@ -1,0 +1,154 @@
+{
+ "body": {
+  "file": "keeper-body.obj",
+  "pivot": [
+   0.0,
+   0.0,
+   -0.0
+  ]
+ },
+ "arm-l": {
+  "file": "keeper-arm-l.obj",
+  "pivot": [
+   0.2518,
+   1.6911,
+   0.0693
+  ],
+  "parent": "body"
+ },
+ "arm-l-upper": {
+  "file": "keeper-arm-l-upper.obj",
+  "pivot": [
+   0.2518,
+   1.6911,
+   0.0693
+  ],
+  "parent": "body"
+ },
+ "arm-l-fore": {
+  "file": "keeper-arm-l-fore.obj",
+  "pivot": [
+   0.3892,
+   1.2775,
+   0.0015
+  ],
+  "parent": "arm-l-upper"
+ },
+ "arm-l-hand": {
+  "file": "keeper-arm-l-hand.obj",
+  "pivot": [
+   0.3711,
+   0.9779,
+   0.1331
+  ],
+  "parent": "arm-l-fore"
+ },
+ "arm-r": {
+  "file": "keeper-arm-r.obj",
+  "pivot": [
+   -0.2313,
+   1.5836,
+   0.0679
+  ],
+  "parent": "body"
+ },
+ "arm-r-upper": {
+  "file": "keeper-arm-r-upper.obj",
+  "pivot": [
+   -0.2313,
+   1.5836,
+   0.0679
+  ],
+  "parent": "body"
+ },
+ "arm-r-fore": {
+  "file": "keeper-arm-r-fore.obj",
+  "pivot": [
+   -0.3735,
+   1.2347,
+   -0.0372
+  ],
+  "parent": "arm-r-upper"
+ },
+ "arm-r-hand": {
+  "file": "keeper-arm-r-hand.obj",
+  "pivot": [
+   -0.3917,
+   0.8923,
+   0.0557
+  ],
+  "parent": "arm-r-fore"
+ },
+ "leg-l": {
+  "file": "keeper-leg-l.obj",
+  "pivot": [
+   0.1192,
+   1.0231,
+   -0.0055
+  ],
+  "parent": "body"
+ },
+ "leg-l-thigh": {
+  "file": "keeper-leg-l-thigh.obj",
+  "pivot": [
+   0.1192,
+   1.0231,
+   -0.0055
+  ],
+  "parent": "body"
+ },
+ "leg-l-shin": {
+  "file": "keeper-leg-l-shin.obj",
+  "pivot": [
+   0.1531,
+   0.5928,
+   0.1176
+  ],
+  "parent": "leg-l-thigh"
+ },
+ "leg-l-foot": {
+  "file": "keeper-leg-l-foot.obj",
+  "pivot": [
+   0.1531,
+   0.2077,
+   0.0093
+  ],
+  "parent": "leg-l-shin"
+ },
+ "leg-r": {
+  "file": "keeper-leg-r.obj",
+  "pivot": [
+   -0.1217,
+   1.021,
+   -0.0114
+  ],
+  "parent": "body"
+ },
+ "leg-r-thigh": {
+  "file": "keeper-leg-r-thigh.obj",
+  "pivot": [
+   -0.1217,
+   1.021,
+   -0.0114
+  ],
+  "parent": "body"
+ },
+ "leg-r-shin": {
+  "file": "keeper-leg-r-shin.obj",
+  "pivot": [
+   -0.1556,
+   0.5714,
+   0.0247
+  ],
+  "parent": "leg-r-thigh"
+ },
+ "leg-r-foot": {
+  "file": "keeper-leg-r-foot.obj",
+  "pivot": [
+   -0.1647,
+   0.2077,
+   -0.0759
+  ],
+  "parent": "leg-r-shin"
+ }
+}

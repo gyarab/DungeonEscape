@@ -1,6 +1,7 @@
 // The Keeper's Route campaign (CAM-003, BFL-003, BFL-005), the evidence wall (CAM-005),
 // contracts (REP-004) and the expedition (REP-005), plus the extras menu.
 import { registerMode, modes } from '../modes.js';
+import { CREATURE_NAMES } from '../ai/creature.js';
 import { buildSideMap, SIDE_MAPS, mergeSite } from '../maps/sidemaps.js';
 import { sideConfig } from './side.js';
 import { progress } from '../progress.js';
@@ -59,7 +60,7 @@ registerMode('evidence', (app, from = 'menu') => {
     const f = e.at?.f ?? 0;
     const cv = el('canvas', { width: 420, height: 420 });
     drawFloor(cv.getContext('2d'), L, f, { route: e.route, target: e.target >= 0 ? e.target : null, player: e.player, creatures: [{ ...e.at, kind: e.creature, awake: true }], label: L.floorNames[f] });
-    viewer.replaceChildren(el('h3', {}, `${e.creature === 'lurker' ? 'The Lurker' : 'The Hunter'}: ${e.reason}`), el('p', {}, `${e.outcome === 'escape' ? 'The attempt ended in an escape' : 'The attempt ended in a capture'}${e.bypassed ? ', bypassing the ladder stakeout' : ''}.`), cv,
+    viewer.replaceChildren(el('h3', {}, `${CREATURE_NAMES[e.creature] ?? 'The Hunter'}: ${e.reason}`), el('p', {}, `${e.outcome === 'escape' ? 'The attempt ended in an escape' : 'The attempt ended in a capture'}${e.bypassed ? ', bypassing the ladder stakeout' : ''}.`), cv,
       el('p', { class: 'note' }, 'Blue line: your actual route. Crosshair: its target. Dots: where you and the creature were when it decided.'));
   };
   app.screen(

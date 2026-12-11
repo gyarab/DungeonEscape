@@ -10,7 +10,11 @@ import { odds } from './memory.js';
 export const KINDS = {
   hunter: { walk: 1.85, chase: 3.35, sight: 15, dark: 7, hearMin: 0, horizon: 6, ambushWill: 0.55, step: 'hunter_step', stepLen: 0.72, eye: 'hunter' },
   lurker: { walk: 1.35, chase: 2.95, sight: 13, dark: 6, hearMin: 6, horizon: 9, ambushWill: 0.9, step: 'lurker_step', stepLen: 0.62, eye: 'lurker' },
+  // the power plant's Keeper: half-blind behind a gas mask with one dead lens (short sight, a narrow
+  // view), but it hears far (noises carry 40% further for it); its dragged pipe scrapes as it walks
+  keeper: { walk: 1.6, chase: 3.1, sight: 9, dark: 4.5, hearMin: 0, horizon: 8, ambushWill: 0.75, step: 'keeper_step', stepLen: 0.7, eye: 'keeper', hear: 1.4, cone: 0.85 },
 };
+export const CREATURE_NAMES = { hunter: 'The Hunter', lurker: 'The Lurker', keeper: 'The Keeper', stalker: 'The Stalker' };
 
 let nextId = 1;
 export const HURRY = 1.45;
@@ -54,7 +58,7 @@ export class Creature {
     this.reason = why;
     sim.emitSound('monster_wake', this, { caption: `${this.name} wakes with a roar`, volume: 1 });
   }
-  get name() { return this.kind === 'hunter' ? 'The Hunter' : 'The Lurker'; }
+  get name() { return CREATURE_NAMES[this.kind] ?? 'The Hunter'; }
 
   setPath(sim, goal, opts = {}) {
     if (goal < 0) return false;
@@ -80,7 +84,7 @@ export class Creature {
     if (d > 1.8) {
       const ang = Math.atan2(-dx, -dz);
       let diff = Math.abs(((ang - this.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI);
-      if (diff > 1.25) return false;
+      if (diff > (this.k.cone ?? 1.25)) return false;
     }
     return sim.level.sight(this.x, this.z, p.x, p.z, p.f);
   }
@@ -90,9 +94,10 @@ export class Creature {
     for (const n of noises) {
       if (n.imitation) continue;            // an imitation makes no AI lure event (CAM-002)
       if (n.by === this.id) continue;
-      const d = soundDistance(sim.level, n.cell, this.cell, n.radius);
+      const hearK = this.k.hear ?? 1;   // the Keeper hears further
+      const d = soundDistance(sim.level, n.cell, this.cell, n.radius * hearK);
       if (!Number.isFinite(d)) continue;
-      const strength = n.strength - d * 0.5;
+      const strength = n.strength - d * 0.5 / hearK;
       if (strength < this.k.hearMin && (this.state === 'ambush' || this.state === 'stakeout')) continue;
       if (!best || strength > best.strength) best = { ...n, d, strength };
     }

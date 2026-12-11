@@ -16,7 +16,7 @@ test('MAP-005: jointed creatures keep a sole on the floor walking, chasing and c
     await assets.loadManifest();
     const { CreatureView } = await import('../js/render/creatures.js');
     const scene = new THREE.Scene();
-    for (const kind of ['hunter', 'lurker']) {
+    for (const kind of ['hunter', 'lurker', 'keeper']) {
       if (!assets.modelInfo(kind)?.parts?.includes('leg-l-thigh')) continue;
       for (const [pace, state] of [[0, 'patrol'], [1.2, 'patrol'], [3.2, 'chase'], [0, 'ambush']]) {
         const cr = { kind, x: 0, z: 0, y: 0, f: 0, yaw: 0, state, awake: true };

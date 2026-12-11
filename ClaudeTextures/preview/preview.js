@@ -23,7 +23,7 @@ const placement={
   'crypt-vase':[.30,.54,.30],'crypt-bonfire':[.58,.43,.58],'crypt-wardrobe':[.86,1.94,.5,Math.PI/2],
   'crypt-table':[.62,.68,.55],'crypt-torch':[.16,.4,.13],'under-altar':[.65,.84,.48],
   'under-pillar':[.32,2.01,.32],'under-arch':[.95,2.07,.20],'under-ornament':[.25,.62,.08],
-  'under-box':[.45,.36,.42],key:[.26,.26,.26],hunter:[.97,1.90,.75],lurker:[.98,1.97,.78],
+  'under-box':[.45,.36,.42],key:[.26,.26,.26],hunter:[.97,1.90,.75],lurker:[.98,1.97,.78],keeper:[.95,1.96,.78],
   'service-locker':[.89,1.96,.50],'service-breaker':[.35,.42,.20],'service-key':[.23,.24,.20],
   'service-door':[.93,2.07,.15],wardrobe:[.88,1.96,.5,Math.PI/2],'real-barrel':[.59,.86,.59],
   boulder:[.72,.44,.62],tomb:[.78,.53,.74],skeleton:[.76,.25,.74],
@@ -71,7 +71,7 @@ const lighting=[
 ];
 const wallMounts=new Set(['under-ornament','crypt-torch']);
 const burning=new Set(['crypt-torch']);   // models with an emissive map and a flame
-const glowing=new Set(['potion-speed','potion-invisible','crypt-bonfire','hunter','lurker','service-lamp','service-terminal','service-shutter-box','lantern','archive-relay','foundry-furnace','plant-console','plant-striplight','plant-lamp','plant-wall-strip','plant-geiger']);   // models with a plain emissive map
+const glowing=new Set(['potion-speed','potion-invisible','crypt-bonfire','hunter','lurker','keeper','service-lamp','service-terminal','service-shutter-box','lantern','archive-relay','foundry-furnace','plant-console','plant-striplight','plant-lamp','plant-wall-strip','plant-geiger']);   // models with a plain emissive map
 const flickering={'plant-lamp':['bulb',0xffc98a],'plant-wall-strip':['tube',0xdfeaff],'plant-striplight':['tube',0xdfeaff]};   // lamps that light the scene and flicker (&steady stops it)
 const isWallName=n=>['plant-wall','plant-wall-b','cave-wall-b','wall-b','wall-c','service-concrete-b','service-concrete-c','wall','crypt-wall','crypt-wall-b','crypt-wall-c','service-concrete','cave-wall','cistern-wall','cistern-wall-b','tower-wall','tower-wall-b'].includes(n);
 const isFloorName=n=>['floor','crypt-floor','service-tile','crypt-ceiling','castle-ceiling','cave-floor','cave-ceiling','cistern-floor','foundry-grating','plant-floor','plant-ceiling'].includes(n);
@@ -87,7 +87,7 @@ async function load(name){
   const emissive=burning.has(name)||glowing.has(name)?await tex('emissive').catch(()=>null):null;
   if(emissive&&glowing.has(name)){ emissive.colorSpace=T.SRGBColorSpace; material.emissiveMap=emissive; material.emissive=new T.Color(1,1,1); material.emissiveIntensity=+(q.get('glow')??1); }
   const model=await loader.loadAsync(dir+'.obj'+bust);
-  const isMonster=name==='hunter'||name==='lurker', isFloor=isFloorName(name), isWall=isWallName(name);
+  const isMonster=name==='hunter'||name==='lurker'||name==='keeper', isFloor=isFloorName(name), isWall=isWallName(name);
   const exact=isWall||isFloor||isMonster||name.endsWith('wardrobe')||name==='service-locker'||name==='skeleton';
   const parts=[], bounded=new T.Box3();
   const [w,h,d,heading=0]=placement[name]??[1,1,1];
@@ -362,6 +362,7 @@ build().then(async subject=>{
   const note=document.getElementById('note');
   if(note&&!q.has('clean')) note.textContent=`${name} · ${subject.triangles} triangles · view ${view} · drag to look around, wheel to zoom, keys 1-4 change view`+(stage.rig?' · walk test: joints animated':'')+(stage.lamp?' · this lamp lights the scene and flickers':'')
     +(wallMounts.has(name)?', H = held in hand':'')+(animate?', L = light / put out'+(view==='h'?'':', K = your own light on/off'):'');
+  if(q.has('own')&&!stage.lamp){ torch.intensity=17*brightness*(+q.get('own')); frame(); }   // &own=<0..1> on anything else: how it looks with the player's light turned down
   if(stage.lamp){   // the lamp is the light here: the player's own light is turned down so its flicker shows (&own=1 keeps it)
     const [kind]=flickering[name], glow=+(q.get('glow')??1), steady=q.has('steady'), hold=q.get('flicker');
     torch.intensity=17*brightness*(+(q.get('own')??.12));

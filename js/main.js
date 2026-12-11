@@ -11,6 +11,7 @@ import { storage } from './core/storage.js';
 import { drawFloor } from './ui/mapdraw.js';
 import { modes } from './modes.js';
 import { Report } from './ui/report.js';
+import './modes/side.js';
 
 const $ = s => document.querySelector(s);
 const el = (tag, attrs = {}, ...kids) => {
@@ -26,6 +27,7 @@ const el = (tag, attrs = {}, ...kids) => {
 
 class App {
   constructor() {
+    this.ui = { el, $, fmtTime, toolName };
     this.settings = progress.settings();
     this.canvas = $('#game');
     this.world = new World(this.canvas, this.settings);

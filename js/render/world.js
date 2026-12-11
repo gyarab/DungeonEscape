@@ -14,6 +14,19 @@ const DIRS = [{ dx: 1, dz: 0, yaw: -Math.PI / 2 }, { dx: -1, dz: 0, yaw: Math.PI
 const CHUNK = 8;
 const OPEN_TYPES = new Set([T.FLOOR, T.DOOR, T.WATER, T.GRATE, T.STAIR, T.LADDER, T.HIDE, T.BLOCK, T.LOCKED, T.SECRET, T.RUBBLE, T.GATE, T.SHUTTER, T.EXIT, T.BARRICADE, T.NARROW, T.WALKWAY]);
 const PICKUP_MODELS = { key: 'key', bronzeKey: 'key-bronze', oil: 'oil-flask', stones: 'stone-throw', potionSpeed: 'potion-speed', potionInvis: 'potion-invisible', mapReveal: 'map-fragment', fuse: 'service-fuse', mirror: 'stone-throw', relic: 'castle-candle', serviceKey: 'service-key' };
+const FIXTURES = {
+  breaker: { model: 'service-breaker', wall: true, y: 0.9, size: [0.4, 0.5, 0.15], color: 0x5a6068 },
+  terminal: { model: 'service-terminal', wall: true, size: [0.6, 1.1, 0.4], color: 0x3a4048, light: 0x60c0a0 },
+  camera: { model: 'service-camera', wall: true, hang: true, size: [0.2, 0.15, 0.3], color: 0x2a2a2a },
+  pump: { model: 'cistern-pump', size: [0.8, 1.2, 0.8], color: 0x4a3a2a },
+  bell: { hang: true, shape: 'cyl', open: true, size: [0.9, 0.8, 0.9], color: 0x8a6a2a, metal: 0.9, rough: 0.35 },
+  cage: { size: [0.7, 1.2, 0.7], color: 0x3a3530, bars: true, metal: 0.6 },
+  crank: { model: 'gate-pulley', size: [0.4, 1.0, 0.4], color: 0x50463a },
+  vault: { wall: true, size: [0.8, 1.4, 0.3], color: 0x403a34, bars: true },
+  relay: { wall: true, y: 0.6, size: [0.5, 0.8, 0.3], color: 0x34383c, light: 0x5080ff, glow: 0x203060 },
+  grille: { wall: true, y: 1.2, size: [0.5, 0.35, 0.06], color: 0x2c2c2c, bars: true, metal: 0.7 },
+  note: { model: 'route-plaque', wall: true, y: 1.1, size: [0.3, 0.2, 0.02], color: 0xc8b890 },
+};
 const PICKUP_COLORS = { key: 0xd8a830, bronzeKey: 0x8a5a2a, oil: 0x5a4020, stones: 0x777770, potionSpeed: 0xc04a20, potionInvis: 0x4060c0, mapReveal: 0xc8b890, fuse: 0x707a80, mirror: 0x9aa0a8, relic: 0xc0a060 };
 
 export class World {
@@ -457,7 +470,7 @@ export class World {
         }
         obj.position.set(x + 0.5 + d.dx * 0.44, 0.95, y + 0.5 + d.dz * 0.44);
         obj.rotation.y = d.yaw + Math.PI;
-      } else if (PICKUP_MODELS[e.kind] || e.kind === 'note' || e.model) {
+      } else if (PICKUP_MODELS[e.kind] || e.model) {
         const name = e.model ?? PICKUP_MODELS[e.kind];
         const model = name ? await loadModel(name) : null;
         obj = new THREE.Group();
@@ -470,8 +483,46 @@ export class World {
         obj.userData.spin = e.kind !== 'note';
         if (e.kind === 'key') { const glow = new THREE.PointLight(0xffc860, 0.6, 2.2, 2); glow.position.y = 0.1; obj.add(glow); }
       }
+      else if (FIXTURES[e.kind]) obj = await this.buildFixture(e, x, y, f);
       if (obj) { group.add(obj); this.entityViews.set(e.id, obj); }
     }
+  }
+
+  // Side-map machinery (MAP-002..004, FND-001, BFL-002, BFL-004, CAM-004): owner models where
+  // they exist, otherwise simple stand-ins; wall-mounted pieces face out from the nearest wall.
+  async buildFixture(e, x, y, f) {
+    const spec = FIXTURES[e.kind];
+    const obj = new THREE.Group();
+    const model = spec.model ? await loadModel(spec.model) : null;
+    if (model) {
+      const m = new THREE.Mesh(model.whole, model.material);
+      obj.add(m);
+      if (model.emissive) obj.userData.emissive = model.emissive;
+    } else {
+      const [w, h, d] = spec.size;
+      const m = new THREE.Mesh(spec.shape === 'cyl' ? new THREE.CylinderGeometry(w / 2, w / 2 * 1.15, h, 14, 1, spec.open ?? false) : new THREE.BoxGeometry(w, h, d), plain(spec.color, spec.rough ?? 0.6, { metalness: spec.metal ?? 0.3, emissive: spec.glow ?? 0, emissiveIntensity: spec.glow ? 0.6 : 0 }));
+      m.position.y = h / 2;
+      obj.add(m);
+      if (spec.bars) for (let i = -2; i <= 2; i++) { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, h * 0.9, 5), plain(0x2a2a2a, 0.5, { metalness: 0.7 })); b.position.set(i * w / 5, h / 2, d / 2 + 0.01); obj.add(b); }
+    }
+    if (spec.light) { const l = new THREE.PointLight(spec.light, 0.35, 2.5, 2); l.position.set(0, (spec.size?.[1] ?? 0.4) + 0.1, 0.15); obj.add(l); }
+    const wallD = spec.wall ? DIRS.find(d => !this.open(this.level, this.level.id(x + d.dx, y + d.dz, f))) : null;
+    if (wallD) { obj.position.set(x + 0.5 + wallD.dx * 0.42, spec.y ?? 0, y + 0.5 + wallD.dz * 0.42); obj.rotation.y = wallD.yaw + Math.PI; }
+    else obj.position.set(x + 0.5, spec.y ?? 0, y + 0.5);
+    if (spec.hang) obj.position.y = WALL_H - (spec.size?.[1] ?? 0.5) - 0.05;
+    return obj;
+  }
+
+  placeMirror(ev) {
+    if (this.mirrorView) { this.mirrorView.parent?.remove(this.mirrorView); this.mirrorView = null; }
+    if (ev.cell < 0) return;
+    const [x, y, f] = this.level.xyf(ev.cell);
+    const g = new THREE.Group();
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1.0, 6), plain(0x3a3a3a, 0.4, { metalness: 0.8 })); pole.position.y = 0.5; g.add(pole);
+    const glass = new THREE.Mesh(new THREE.CircleGeometry(0.11, 18), new THREE.MeshStandardMaterial({ color: 0xc8d0d8, roughness: 0.05, metalness: 1, side: THREE.DoubleSide })); glass.position.y = 1.05; glass.rotation.y = Math.PI / 4; g.add(glass);
+    g.position.set(x + 0.5, 0, y + 0.5); g.rotation.y = ev.yaw;
+    this.floors[f].add(g);
+    this.mirrorView = g;
   }
 
   // ---------------- per frame ----------------
@@ -560,6 +611,8 @@ export class World {
     if (ev.type === 'ripple') this.decals?.ripple(ev);
     if (ev.type === 'lantern' || ev.type === 'lanternSpot') this.torch?.onEvent(ev, sim, this);
     if (ev.type === 'sound' && ev.id === 'monster_spotted') this.shake = 0.5;
+    if (ev.type === 'mirror') this.placeMirror(ev);
+    if (ev.type === 'power') this.currentTheme = null;   // re-apply lighting with the power on
   }
 
   clear() {

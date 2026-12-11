@@ -8,6 +8,9 @@ cd "$(dirname "$0")/.."
 rm -rf .deploy && mkdir -p .deploy
 cp index.html .deploy/
 cp -r css js vendor models sounds .deploy/
+# the presentation film at /presentation/ (its export tool stays out)
+mkdir -p .deploy/presentation
+cp -r presentation/index.html presentation/film.css presentation/js presentation/data presentation/media presentation/fonts presentation/vendor .deploy/presentation/
 # keep only browser formats from models/ and sounds/ (as the preview server does)
 find .deploy/models -type f ! -name '*.bin' ! -name '*.webp' ! -name 'manifest.json' -delete
 find .deploy/sounds -type f ! -name '*.ogg' ! -name 'library.json' -delete

@@ -302,7 +302,7 @@ function sProof(t) {
   text(pct(hB[4]), HX(4), HY(hB[4]) + 52, 56, GOLD, seg(t, 130.6, 131) * lerp(1, .5, late), 'center');
   text(pct(hB[8]), HX(8) + 30, HY(hB[8]), 56, GOLD, seg(t, 137.9, 138.3) * lerp(1, .5, late));
   line(hC, 0, eio(seg(t, 140.2, 143.4)) * 8, BONE, 1, 6);
-  text(pct(hC[8]), HX(8) + 30, HY(hC[8]) + 26, 56, BONE, seg(t, 143.3, 143.7));
+  text(pct(hC[8]), HX(5), HY(hC[5]) + 52, 56, BONE, seg(t, 143.3, 143.7), 'center');
 }
 // 159-168: creatures used to float over the floor. Now the standing foot stays planted while the other swings.
 function sGait(t) {
@@ -422,7 +422,7 @@ const CAPS = [
   [123, 128.6, `Bot jde devětkrát stejně: z ${Math.round(D.harness['remembers/route/off'].splitOdds[0] * 100)} na ${pct(D.harness['remembers/route/off'].splitOdds[8])}.`],
   [129.2, 134.6, `Když v půlce změní trasu, pád na ${pct(D.harness['remembers/switch/off'].splitOdds[4])}.`],
   [135, 139.4, `Po čtyřech dalších pokusech zpět na ${pct(D.harness['remembers/switch/off'].splitOdds[8])}.`],
-  [140, 145.6, `Nejlehčí obtížnost: jen ${pct(D.harness['cellar/route/on'].splitOdds[8])}. Skoro hod mincí.`],
+  [140, 145.6, `Nejlehčí obtížnost se učí pomaleji: ${pct(D.harness['cellar/route/on'].splitOdds[8])}.`],
   [147.2, 151, `${D.counts.themes} prostředí, od sklepa po elektrárnu.`], [151.4, 155.2, `${D.counts.models} modelů a ${D.counts.sounds} zvuků.`], [155.6, 158.9, 'Běží v prohlížeči, i na telefonu.'],
   [160.6, 164, 'Příšery se nejdřív vznášely nad zemí.'], [164.5, 167.8, 'Teď stojná noha drží na podlaze.'],
   [169.3, 172.3, 'Skříně na schování ucpaly chodby.'], [172.8, 176.3, 'Teď jsou zapuštěné do skály.'],

@@ -1,0 +1,150 @@
+{
+ "sounds": {
+  "claw_scratch": {
+   "kind": "effect",
+   "purpose": "Creature claws scraping a hiding place",
+   "files": [
+    "claw_scratch_d1.ogg",
+    "claw_scratch_d2.ogg"
+   ],
+   "notes": "Designed from approved recordings with sox (tools/design-sounds.py)."
+  },
+  "false_latch": {
+   "kind": "effect",
+   "purpose": "Habit-trap tell: a door latch that catches twice",
+   "files": [
+    "false_latch_d1.ogg",
+    "false_latch_d2.ogg"
+   ],
+   "notes": "Designed from approved recordings with sox (tools/design-sounds.py)."
+  },
+  "hunter_alert": {
+   "kind": "creature",
+   "purpose": "The Hunter hears the explorer: a sharp snort",
+   "files": [
+    "hunter_alert_d1.ogg",
+    "hunter_alert_d2.ogg"
+   ],
+   "notes": "Designed from approved recordings with sox (tools/design-sounds.py)."
+  },
+  "hunter_intercept": {
+   "kind": "creature",
+   "purpose": "The Hunter moves off to cut the explorer off",
+   "files": [
+    "hunter_intercept_d1.ogg",
+    "hunter_intercept_d2.ogg"
+   ],
+   "notes": "Designed from approved recordings with sox (tools/design-sounds.py)."
+  },
+  "lurker_alert": {
+   "kind": "creature",
+   "purpose": "The Lurker hears the explorer: a long wet click",
+   "files": [
+    "lurker_alert_d1.ogg",
+    "lurker_alert_d2.ogg"
+   ],
+   "notes": "Designed from approved recordings with sox (tools/design-sounds.py)."
+  },
+  "lurker_intercept": {
+   "kind": "creature",
+   "purpose": "The Lurker moves off to cut the explorer off: a dragging scrape",
+   "files": [
+    "lurker_intercept_d1.ogg",
+    "lurker_intercept_d2.ogg"
+   ],
+   "notes": "Designed from approved recordings with sox (tools/design-sounds.py)."
+  },
+  "keeper_step": {
+   "kind": "steps",
+   "purpose": "The Keeper walking: rubber boot and the dragged pipe",
+   "files": [
+    "keeper_step_d1.ogg",
+    "keeper_step_d2.ogg",
+    "keeper_step_d3.ogg",
+    "keeper_step_d4.ogg"
+   ],
+   "notes": "Designed from approved recordings with sox (tools/design-sounds.py)."
+  },
+  "keeper_alert": {
+   "kind": "creature",
+   "purpose": "The Keeper hears the explorer: respirator hiss and valve click",
+   "files": [
+    "keeper_alert_d1.ogg",
+    "keeper_alert_d2.ogg"
+   ],
+   "notes": "Designed from approved recordings with sox (tools/design-sounds.py)."
+  },
+  "keeper_intercept": {
+   "kind": "creature",
+   "purpose": "The Keeper moves off to cut the explorer off: pipe dragged fast",
+   "files": [
+    "keeper_intercept_d1.ogg",
+    "keeper_intercept_d2.ogg"
+   ],
+   "notes": "Designed from approved recordings with sox (tools/design-sounds.py)."
+  },
+  "imitation_decoy": {
+   "kind": "effect",
+   "purpose": "Habit-trap tell: the creature's imitation of the decoy, with an uneven tick",
+   "files": [
+    "imitation_decoy_d1.ogg",
+    "imitation_decoy_d2.ogg"
+   ],
+   "notes": "Designed from approved recordings with sox (tools/design-sounds.py)."
+  },
+  "lift_crank": {
+   "kind": "effect",
+   "purpose": "Foundry lift crank ratchet",
+   "files": [
+    "lift_crank_d1.ogg",
+    "lift_crank_d2.ogg"
+   ],
+   "notes": "Designed from approved recordings with sox (tools/design-sounds.py)."
+  },
+  "lift_drop": {
+   "kind": "effect",
+   "purpose": "Foundry lift dropping",
+   "files": [
+    "lift_drop_d1.ogg"
+   ],
+   "notes": "Designed from approved recordings with sox (tools/design-sounds.py)."
+  },
+  "relay_surge": {
+   "kind": "effect",
+   "purpose": "Archive relay overload",
+   "files": [
+    "relay_surge_d1.ogg",
+    "relay_surge_d2.ogg"
+   ],
+   "notes": "Designed from approved recordings with sox (tools/design-sounds.py)."
+  },
+  "vault_break": {
+   "kind": "effect",
+   "purpose": "Vault latch broken",
+   "files": [
+    "vault_break_d1.ogg"
+   ],
+   "notes": "Designed from approved recordings with sox (tools/design-sounds.py)."
+  },
+  "monster_breath": {
+   "kind": "creature",
+   "purpose": "Creature breathing while it hunts",
+   "files": [
+    "monster_breath_d1.ogg",
+    "monster_breath_d2.ogg",
+    "monster_breath_d3.ogg"
+   ],
+   "notes": "Designed from approved recordings with sox (tools/design-sounds.py)."
+  },
+  "monster_step_water": {
+   "kind": "steps",
+   "purpose": "Creature wading through water",
+   "files": [
+    "monster_step_water_d1.ogg",
+    "monster_step_water_d2.ogg",
+    "monster_step_water_d3.ogg"
+   ],
+   "notes": "Designed from approved recordings with sox (tools/design-sounds.py)."
+  }
+ }
+}

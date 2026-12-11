@@ -210,6 +210,29 @@ function syncSounds() {
     }
     out[s.id] = entry;
   }
+  // cues with no recording yet, designed from the approved recordings (tools/design-sounds.py);
+  // an approved recording of the same ID above always wins
+  const designedDir = path.join(root, 'sounds-designed');
+  const designedFile = path.join(designedDir, 'manifest.json');
+  let designed = 0;
+  if (fs.existsSync(designedFile)) {
+    for (const [id, d] of Object.entries(JSON.parse(fs.readFileSync(designedFile, 'utf8')).sounds ?? {})) {
+      if (out[id]) continue;
+      const files = d.files.map(f => path.join(designedDir, id, f)).filter(f => fs.existsSync(f));
+      if (!files.length) continue;
+      const version = hashFiles(files), dir = path.join(SOUNDS, id);
+      if (old.sounds[id]?.version !== version || !fs.existsSync(dir)) {
+        fs.rmSync(dir, { recursive: true, force: true });
+        fs.mkdirSync(dir, { recursive: true });
+        for (const f of files) fs.copyFileSync(f, path.join(dir, path.basename(f)));
+        changed++;
+      }
+      out[id] = { kind: d.kind, loop: false, purpose: d.purpose, takes: ['designed'], version, files: files.map(f => path.basename(f)), source: `sounds-designed/${id}/`, license: m.licence, notes: d.notes ?? '' };
+      designed++;
+      waiting = waiting.filter(w => !w.startsWith(id + ' '));
+    }
+  }
+  if (designed) log(`sounds: ${designed} designed cues stand in for missing recordings`);
   for (const id of Object.keys(old.sounds)) if (!out[id]) fs.rmSync(path.join(SOUNDS, id), { recursive: true, force: true });
   const version = crypto.createHash('sha1').update(JSON.stringify(Object.entries(out).map(([k, v]) => [k, v.version]))).digest('hex').slice(0, 10);
   fs.writeFileSync(libFile, JSON.stringify({ generated: 'tools/sync-assets.mjs', version, sounds: out }, null, 1) + '\n');

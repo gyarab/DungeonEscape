@@ -22,7 +22,7 @@ Status: **shipped** = approved and in `sounds/`; otherwise the review status fro
 | `capture` | Explorer caught | Lunge and impact | 2 | Full volume, centre | shipped |
 | `cave_collapse` | Passage collapses | Rockfall | 1 | Loud | shipped |
 | `cistern_drain` | Basin drained | Water gurgle away | 1 |  | shipped |
-| `claw_scratch` | Habit trap tell: watching the way back | Claws raking stone | 3 | Positional | missing |
+| `claw_scratch` | Habit trap tell: watching the way back | Claws raking stone | 3 | Positional | designed |
 | `climb_ladder` | Ladder climbed; cage descending | Hands and boots on rungs | 3 |  | shipped |
 | `climb_tower` | Stairs climbed | Steps on stone stairs | 3 |  | shipped |
 | `danger_loop` | Creature close | Pulsing tension loop | 1 loop | Volume rises with proximity | shipped |
@@ -32,17 +32,17 @@ Status: **shipped** = approved and in `sounds/`; otherwise the review status fro
 | `door_wood` | A door opens | Wooden door creak | 3 | Positional | shipped |
 | `draft_snuff` | A draft blows the torch out | Cold gust | 1 |  | shipped |
 | `escape_success` | Explorer escapes | Door bursts open to fresh air | 1 |  | shipped |
-| `false_latch` | Creature imitates a door latch | Latch click followed by a second scrape | 2 |  | missing |
+| `false_latch` | Creature imitates a door latch | Latch click followed by a second scrape | 2 |  | designed |
 | `gate_drop` | Gate trap drops on a creature | Iron gate crash | 1 | Loud | shipped |
 | `hide_enter` | Into a wardrobe or locker | Door creak and close | 2 |  | shipped |
 | `hide_exit` | Out of a hiding place | Door opening | 2 |  | shipped |
-| `hunter_alert` | Hunter hears a noise | Short bark | 2 |  | missing |
-| `hunter_intercept` | Hunter moves off to cut you off | Fast receding claw steps with a snort | 2 | Positional | missing |
+| `hunter_alert` | Hunter hears a noise | Short bark | 2 |  | designed |
+| `hunter_intercept` | Hunter moves off to cut you off | Fast receding claw steps with a snort | 2 | Positional | designed |
 | `hunter_step` | Hunter moves | Heavy clawed footfall | 4 | Positional, muffled below | shipped |
-| `imitation_decoy` | Creature imitates a decoy | Decoy ticking with one uneven extra tick | 2 | Must stay distinguishable from decoy_tick | missing |
-| `keeper_alert` | The Keeper hears you | Respirator hiss through a gas mask, a valve click | 2 | Positional, carries | missing |
-| `keeper_intercept` | The Keeper moves to cut you off | A pipe dragged fast across concrete and steel | 2 | Positional | missing |
-| `keeper_step` | The Keeper walking | Heavy rubber boot plus the dragged pipe grinding on the floor | 4 | Positional, footsteps bus | missing |
+| `imitation_decoy` | Creature imitates a decoy | Decoy ticking with one uneven extra tick | 2 | Must stay distinguishable from decoy_tick | designed |
+| `keeper_alert` | The Keeper hears you | Respirator hiss through a gas mask, a valve click | 2 | Positional, carries | designed |
+| `keeper_intercept` | The Keeper moves to cut you off | A pipe dragged fast across concrete and steel | 2 | Positional | designed |
+| `keeper_step` | The Keeper walking | Heavy rubber boot plus the dragged pipe grinding on the floor | 4 | Positional, footsteps bus | designed |
 | `lantern_burn` | Held torch flame loop | Soft crackle loop | 1 loop | Quiet bed under everything | shipped |
 | `lantern_down` | Torch set down | Wood on stone | 1 |  | shipped |
 | `lantern_off` | Torch switched off | Gust snuffing flame | 2 |  | shipped |
@@ -50,20 +50,20 @@ Status: **shipped** = approved and in `sounds/`; otherwise the review status fro
 | `lantern_refill` | Spare oil poured in | Liquid glug | 1 |  | shipped |
 | `lantern_sputter` | Torch runs out of oil | Sputter and die | 1 |  | shipped |
 | `lantern_up` | Torch picked up | Lift and flare | 1 |  | shipped |
-| `lift_crank` | Foundry lift crank ratchet | Ratchet clicks | 3 | Positional | missing |
-| `lift_drop` | Lift dropped | Platform crashing down | 1 | Very loud | missing |
+| `lift_crank` | Foundry lift crank ratchet | Ratchet clicks | 3 | Positional | designed |
+| `lift_drop` | Lift dropped | Platform crashing down | 1 | Very loud | designed |
 | `locker_check` | Creature rattles a hiding place | Door yanked and rattled | 3 | Loud near the player | shipped |
-| `lurker_alert` | Lurker hears a noise | Wet hiss | 2 |  | missing |
-| `lurker_intercept` | Lurker moves off to cut you off | Sliding retreat | 2 | Positional | missing |
+| `lurker_alert` | Lurker hears a noise | Wet hiss | 2 |  | designed |
+| `lurker_intercept` | Lurker moves off to cut you off | Sliding retreat | 2 | Positional | designed |
 | `lurker_step` | Lurker moves | Slow wet drag-step | 4 | Positional | shipped |
 | `menu_loop` | Title screen | Dark ambient loop | 1 loop | Bed | shipped |
 | `monster_ambush_breath` | Creature waiting in ambush or stakeout; Bell Tower ladder warning | Slow heavy breathing | 3 | Quiet, positional, must carry up a ladder shaft | shipped |
-| `monster_breath` | Idle creature breathing | Rasping breath | 3 | Quiet | missing |
+| `monster_breath` | Idle creature breathing | Rasping breath | 3 | Quiet | designed |
 | `monster_growl` | Creature investigating | Low growl | 3 |  | shipped |
 | `monster_spotted` | Creature sees the explorer | Sharp shriek | 3 | Loud, triggers camera shake | shipped |
 | `monster_step_above` | Creature on the floor above | Muffled thud through the ceiling | 3 | Low-passed | shipped |
 | `monster_step_below` | Creature on the floor below | Deep muffled footfall | 3 | Low-passed | shipped |
-| `monster_step_water` | Creature wading | Large body pushing water | 3 | Positional | missing |
+| `monster_step_water` | Creature wading | Large body pushing water | 3 | Positional | designed |
 | `monster_wake` | Creature wakes when the key is taken | Rising roar | 2 | Loud, positional | shipped |
 | `pickup_escape_key` | Gold key taken | Bright jingle | 1 |  | shipped |
 | `pickup_fuse` | Fuse | Small metal click | 1 |  | shipped |
@@ -78,7 +78,7 @@ Status: **shipped** = approved and in `sounds/`; otherwise the review status fro
 | `pump_draining` | Pump running loop | Rhythmic thump | 1 loop |  | shipped |
 | `pump_start` | Cistern pump started | Engine cough and start | 1 |  | shipped |
 | `pump_stop` | Pump stops | Wind down | 1 |  | shipped |
-| `relay_surge` | Archive relay tripped | Electrical crack and discharge | 1 | Very loud | missing |
+| `relay_surge` | Archive relay tripped | Electrical crack and discharge | 1 | Very loud | designed |
 | `secret_lever` | Lever pulled | Grinding lever | 1 |  | shipped |
 | `secret_passage` | Secret wall slides | Stone grinding | 1 | Positional | shipped |
 | `shutter_raise` | Shutter or transfer gate moves | Rattling steel shutter | 1 | Loud, positional | shipped |
@@ -103,6 +103,8 @@ Status: **shipped** = approved and in `sounds/`; otherwise the review status fro
 | `tower_rope` | Bell rope pulled | Rope creak | 1 |  | shipped |
 | `ui_error` | Not possible | Dull buzz | 1 | UI | shipped |
 | `ui_select` | Menu or tutorial step | Soft click | 1 | UI | shipped |
-| `vault_break` | Vault latch broken | Metal latch shattering | 1 | Loud | missing |
+| `vault_break` | Vault latch broken | Metal latch shattering | 1 | Loud | designed |
 | `wedge_break` | Wedge gives way; barricade falls | Splintering wood | 2 | Loud | shipped |
 | `wedge_place` | Wedge jammed under a door; mirror set down | Wood scrape and knock | 2 |  | shipped |
+
+**designed**: no recording yet; built from the approved recordings by `tools/design-sounds.py` (sox) and replaced automatically when an approved recording of the same ID arrives in ClaudeSounds.

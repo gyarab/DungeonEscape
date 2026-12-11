@@ -1399,7 +1399,7 @@
   },
   "keeper": {
    "source": "ClaudeTextures/keeper/",
-   "use": "scenery",
+   "use": "the Keeper (power plant)",
    "state": "new plant monster (user asked 2026-12-11); six rounds, one reviewer pass with fixes applied, fixes not re-reviewed",
    "script": "monsters",
    "license": "Owner's original work (ClaudeTextures), public",

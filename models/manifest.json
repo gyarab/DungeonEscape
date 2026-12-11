@@ -1,11 +1,11 @@
 {
  "generated": "tools/sync-assets.mjs",
- "version": "862db8feee",
+ "version": "b6f3b80740",
  "models": {
   "archive-relay": {
    "source": "ClaudeTextures/archive-relay/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_l",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "ebd7df824b",
@@ -34,7 +34,7 @@
   "archive-vault": {
    "source": "ClaudeTextures/archive-vault/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_l",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "02382a4608",
@@ -63,7 +63,7 @@
   "barricade": {
    "source": "ClaudeTextures/barricade/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_l",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "470a1bfd10",
@@ -88,14 +88,14 @@
   "barricade-collapsed": {
    "source": "ClaudeTextures/barricade-collapsed/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_l",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "58cfc92e2a",
+   "version": "52d152ce38",
    "placement": [
     1.1,
-    0.2,
-    0.8
+    0.505,
+    0.889
    ],
    "glowing": false,
    "fixedAt": null,
@@ -107,16 +107,16 @@
     "normal": "barricade-collapsed-normal.webp",
     "roughness": "barricade-collapsed-roughness.webp"
    },
-   "triangles": 308,
+   "triangles": 352,
    "parts": []
   },
   "belfry-arch": {
    "source": "ClaudeTextures/belfry-arch/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_k",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "928ccf1b51",
+   "version": "86294c8b88",
    "placement": [
     0.95,
     2.07,
@@ -138,10 +138,10 @@
   "bell-rope": {
    "source": "ClaudeTextures/bell-rope/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_k",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "7d1a33bf81",
+   "version": "b0b05a6979",
    "placement": [
     1,
     1.618,
@@ -157,7 +157,7 @@
     "normal": "bell-rope-normal.webp",
     "roughness": "bell-rope-roughness.webp"
    },
-   "triangles": 184,
+   "triangles": 216,
    "parts": [
     "beam",
     "rope"
@@ -166,14 +166,14 @@
   "bootprints": {
    "source": "ClaudeTextures/bootprints/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_m",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "a4f8a2bca9",
+   "version": "33d96213ad",
    "placement": [
-    0.301,
+    0.294,
     0.001,
-    0.455
+    0.554
    ],
    "glowing": false,
    "fixedAt": null,
@@ -185,7 +185,7 @@
     "normal": "bootprints-normal.webp",
     "roughness": "bootprints-roughness.webp"
    },
-   "triangles": 112,
+   "triangles": 256,
    "parts": []
   },
   "boulder": {
@@ -266,7 +266,7 @@
   "castle-ceiling": {
    "source": "ClaudeTextures/castle-ceiling/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "walls_c",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "0fe92fe7d8",
@@ -341,10 +341,10 @@
   "cave-ceiling": {
    "source": "ClaudeTextures/cave-ceiling/",
    "use": "scenery",
-   "state": "built, two rounds, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "walls_c",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "b9fbe6ad6c",
+   "version": "864a2ece55",
    "placement": [
     0.997,
     0.053,
@@ -366,10 +366,10 @@
   "cave-floor": {
    "source": "ClaudeTextures/cave-floor/",
    "use": "scenery",
-   "state": "built, two rounds, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "walls_c",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "cb67f846a7",
+   "version": "f0ac088f98",
    "placement": [
     0.997,
     0.05,
@@ -391,14 +391,14 @@
   "cave-outcrop": {
    "source": "ClaudeTextures/cave-outcrop/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_i",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "f366ac6922",
+   "version": "b8ffc177f0",
    "placement": [
-    0.576,
-    0.95,
-    0.403
+    0.619,
+    0.92,
+    0.388
    ],
    "glowing": false,
    "fixedAt": null,
@@ -410,13 +410,13 @@
     "normal": "cave-outcrop-normal.webp",
     "roughness": "cave-outcrop-roughness.webp"
    },
-   "triangles": 1080,
+   "triangles": 1400,
    "parts": []
   },
   "cave-rubble": {
    "source": "ClaudeTextures/cave-rubble/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_i",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "43d8ac802f",
@@ -441,10 +441,10 @@
   "cave-wall": {
    "source": "ClaudeTextures/cave-wall/",
    "use": "scenery",
-   "state": "built, two rounds, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "walls_c",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "1749243def",
+   "version": "cdd72c56e0",
    "placement": [
     0.997,
     2.12,
@@ -467,10 +467,10 @@
   "cistern-arch": {
    "source": "ClaudeTextures/cistern-arch/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_j",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "b3f8bb8167",
+   "version": "b78703cd55",
    "placement": [
     0.95,
     2.07,
@@ -492,7 +492,7 @@
   "cistern-floor": {
    "source": "ClaudeTextures/cistern-floor/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "walls_c",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "7080c3b6f4",
@@ -517,7 +517,7 @@
   "cistern-pump": {
    "source": "ClaudeTextures/cistern-pump/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_j",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "7c2bf68e49",
@@ -545,7 +545,7 @@
   "cistern-wall": {
    "source": "ClaudeTextures/cistern-wall/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "walls_c",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "2839df886b",
@@ -564,6 +564,32 @@
     "color": "cistern-wall-color.webp",
     "normal": "cistern-wall-normal.webp",
     "roughness": "cistern-wall-roughness.webp"
+   },
+   "triangles": 1762,
+   "parts": []
+  },
+  "cistern-wall-b": {
+   "source": "ClaudeTextures/cistern-wall-b/",
+   "use": "scenery",
+   "state": "built, browser-checked mixed with their originals; review pending",
+   "script": "walls_c",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "a39303881d",
+   "placement": [
+    0.997,
+    2.12,
+    0.075,
+    1.5707963267948966
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "cistern-wall-b.bin",
+    "color": "cistern-wall-b-color.webp",
+    "normal": "cistern-wall-b-normal.webp",
+    "roughness": "cistern-wall-b-roughness.webp"
    },
    "triangles": 1762,
    "parts": []
@@ -647,7 +673,7 @@
   "crypt-ceiling": {
    "source": "ClaudeTextures/crypt-ceiling/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "walls_c",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "f7300cd2ba",
@@ -881,14 +907,14 @@
   "door-wedge": {
    "source": "ClaudeTextures/door-wedge/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_g",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "5da267fb36",
+   "version": "09a8aca166",
    "placement": [
-    0.17,
-    0.045,
-    0.055
+    0.15,
+    0.055,
+    0.06
    ],
    "glowing": false,
    "fixedAt": null,
@@ -906,14 +932,14 @@
   "door-wedge-snapped": {
    "source": "ClaudeTextures/door-wedge-snapped/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_g",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "6ea1ef5ef9",
+   "version": "cf6a9634ad",
    "placement": [
-    0.209,
-    0.045,
-    0.16
+    0.195,
+    0.055,
+    0.176
    ],
    "glowing": false,
    "fixedAt": null,
@@ -931,7 +957,7 @@
   "door-wood": {
    "source": "ClaudeTextures/door-wood/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_h",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "5606e7ecf6",
@@ -959,10 +985,10 @@
   "drain-outlet": {
    "source": "ClaudeTextures/drain-outlet/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_j",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "a58436c377",
+   "version": "5b60a2a5cd",
    "placement": [
     0.44,
     0.44,
@@ -978,19 +1004,19 @@
     "normal": "drain-outlet-normal.webp",
     "roughness": "drain-outlet-roughness.webp"
    },
-   "triangles": 116,
+   "triangles": 204,
    "parts": []
   },
   "escape-hatch": {
    "source": "ClaudeTextures/escape-hatch/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_l",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "678f045f91",
+   "version": "5df9fbf630",
    "placement": [
     0.8,
-    0.07,
+    0.078,
     0.8
    ],
    "glowing": false,
@@ -1003,7 +1029,7 @@
     "normal": "escape-hatch-normal.webp",
     "roughness": "escape-hatch-roughness.webp"
    },
-   "triangles": 300,
+   "triangles": 388,
    "parts": [
     "curb",
     "lid"
@@ -1012,7 +1038,7 @@
   "field-log": {
    "source": "ClaudeTextures/field-log/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_l",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "98fa6bc67c",
@@ -1062,10 +1088,10 @@
   "foundry-furnace": {
    "source": "ClaudeTextures/foundry-furnace/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_m",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "3ca1ea5de1",
+   "version": "e70880ca4f",
    "placement": [
     0.968,
     2.07,
@@ -1082,7 +1108,7 @@
     "roughness": "foundry-furnace-roughness.webp",
     "emissive": "foundry-furnace-emissive.webp"
    },
-   "triangles": 268,
+   "triangles": 280,
    "parts": [
     "body",
     "door"
@@ -1091,7 +1117,7 @@
   "foundry-grating": {
    "source": "ClaudeTextures/foundry-grating/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "walls_c",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "f71601641a",
@@ -1116,10 +1142,10 @@
   "foundry-lift": {
    "source": "ClaudeTextures/foundry-lift/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_m",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "566ab38c92",
+   "version": "959033f11f",
    "placement": [
     1.05,
     2.07,
@@ -1135,7 +1161,7 @@
     "normal": "foundry-lift-normal.webp",
     "roughness": "foundry-lift-roughness.webp"
    },
-   "triangles": 420,
+   "triangles": 520,
    "parts": [
     "frame",
     "platform",
@@ -1145,14 +1171,14 @@
   "gate-chain": {
    "source": "ClaudeTextures/gate-chain/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_h",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "1f8da37b3d",
+   "version": "81cc793ba0",
    "placement": [
-    0.05,
-    0.533,
-    0.05
+    0.058,
+    0.547,
+    0.058
    ],
    "glowing": false,
    "fixedAt": null,
@@ -1164,13 +1190,13 @@
     "normal": "gate-chain-normal.webp",
     "roughness": "gate-chain-roughness.webp"
    },
-   "triangles": 396,
+   "triangles": 360,
    "parts": []
   },
   "gate-lever": {
    "source": "ClaudeTextures/gate-lever/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_h",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "69f0efe29b",
@@ -1198,7 +1224,7 @@
   "gate-pulley": {
    "source": "ClaudeTextures/gate-pulley/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_h",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "b54a2f3bc6",
@@ -1226,10 +1252,10 @@
   "hanging-metal": {
    "source": "ClaudeTextures/hanging-metal/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_k",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "adeda9c29d",
+   "version": "407866c7fa",
    "placement": [
     0.262,
     0.66,
@@ -1257,7 +1283,7 @@
    "state": "detail and colour passes done at the user's request; verdict pending",
    "script": "monsters",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "9f7531b01f",
+   "version": "fe1b89b9bc",
    "placement": [
     0.97,
     1.9,
@@ -1286,10 +1312,10 @@
   "inspection-mirror": {
    "source": "ClaudeTextures/inspection-mirror/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_m",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "0f0f042408",
+   "version": "79533e5995",
    "placement": [
     0.102,
     0.242,
@@ -1305,16 +1331,16 @@
     "normal": "inspection-mirror-normal.webp",
     "roughness": "inspection-mirror-roughness.webp"
    },
-   "triangles": 228,
+   "triangles": 396,
    "parts": []
   },
   "intake-grate": {
    "source": "ClaudeTextures/intake-grate/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_j",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "ad02097bf8",
+   "version": "2456609836",
    "placement": [
     0.5,
     0.5,
@@ -1361,10 +1387,10 @@
   "key-bronze": {
    "source": "ClaudeTextures/key-bronze/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_g",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "83ed5cc15f",
+   "version": "f445b5b26a",
    "placement": [
     0.274,
     0.093,
@@ -1386,10 +1412,10 @@
   "ladder-caged": {
    "source": "ClaudeTextures/ladder-caged/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_k",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "06cdd6dd79",
+   "version": "110bbff0aa",
    "placement": [
     0.46,
     1,
@@ -1405,16 +1431,16 @@
     "normal": "ladder-caged-normal.webp",
     "roughness": "ladder-caged-roughness.webp"
    },
-   "triangles": 312,
+   "triangles": 552,
    "parts": []
   },
   "ladder-iron": {
    "source": "ClaudeTextures/ladder-iron/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_g",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "be3e6db799",
+   "version": "7e87537c78",
    "placement": [
     0.44,
     1,
@@ -1430,13 +1456,13 @@
     "normal": "ladder-iron-normal.webp",
     "roughness": "ladder-iron-roughness.webp"
    },
-   "triangles": 152,
+   "triangles": 280,
    "parts": []
   },
   "ladder-wood": {
    "source": "ClaudeTextures/ladder-wood/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_g",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "a602519f8e",
@@ -1461,7 +1487,7 @@
   "lantern": {
    "source": "ClaudeTextures/lantern/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_g",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "f3ac6bb83a",
@@ -1493,7 +1519,7 @@
    "state": "same, with a stained sack over the head instead of a skull (pending)",
    "script": "monsters",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "3ccf0ed967",
+   "version": "4b859d4320",
    "placement": [
     0.98,
     1.97,
@@ -1522,7 +1548,7 @@
   "maintenance-cage": {
    "source": "ClaudeTextures/maintenance-cage/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_l",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "4404695d4f",
@@ -1550,7 +1576,7 @@
   "map-fragment": {
    "source": "ClaudeTextures/map-fragment/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_g",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "210f7a549b",
@@ -1575,7 +1601,7 @@
   "noise-decoy": {
    "source": "ClaudeTextures/noise-decoy/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_g",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "bfd2b1b57c",
@@ -1603,10 +1629,10 @@
   "observation-grille": {
    "source": "ClaudeTextures/observation-grille/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_l",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "4ec5dc7151",
+   "version": "173bb3e02b",
    "placement": [
     0.44,
     0.22,
@@ -1631,7 +1657,7 @@
   "oil-flask": {
    "source": "ClaudeTextures/oil-flask/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_g",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "38688eba7a",
@@ -1656,7 +1682,7 @@
   "paper-roster": {
    "source": "ClaudeTextures/paper-roster/",
    "use": "scenery",
-   "state": "built, two rounds, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_l",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "351155a840",
@@ -1681,10 +1707,10 @@
   "paper-sketch": {
    "source": "ClaudeTextures/paper-sketch/",
    "use": "scenery",
-   "state": "built, two rounds, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_l",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "2756b9e131",
+   "version": "d384b5ed6b",
    "placement": [
     0.21,
     0.29,
@@ -1706,10 +1732,10 @@
   "paper-survey": {
    "source": "ClaudeTextures/paper-survey/",
    "use": "scenery",
-   "state": "built, two rounds, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_l",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "9f9cd95122",
+   "version": "65f1d826da",
    "placement": [
     0.21,
     0.29,
@@ -1731,10 +1757,10 @@
   "portcullis": {
    "source": "ClaudeTextures/portcullis/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_h",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "7c856bc034",
+   "version": "83ec17861f",
    "placement": [
     0.93,
     2.07,
@@ -1811,14 +1837,14 @@
   "puddle": {
    "source": "ClaudeTextures/puddle/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_m",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "02040846d0",
+   "version": "d102b59001",
    "placement": [
-    0.962,
+    0.701,
     0.004,
-    0.651
+    0.503
    ],
    "glowing": false,
    "fixedAt": null,
@@ -1830,7 +1856,7 @@
     "normal": "puddle-normal.webp",
     "roughness": "puddle-roughness.webp"
    },
-   "triangles": 80,
+   "triangles": 112,
    "parts": []
   },
   "real-barrel": {
@@ -1861,7 +1887,7 @@
   "route-plaque": {
    "source": "ClaudeTextures/route-plaque/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_i",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "4a311a0440",
@@ -1886,14 +1912,14 @@
   "secret-door": {
    "source": "ClaudeTextures/secret-door/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_i",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "64753caa26",
+   "version": "2e7cbfcfae",
    "placement": [
-    0.93,
-    2.07,
-    0.18
+    0.916,
+    2.056,
+    0.15
    ],
    "glowing": false,
    "fixedAt": null,
@@ -1905,7 +1931,7 @@
     "normal": "secret-door-normal.webp",
     "roughness": "secret-door-roughness.webp"
    },
-   "triangles": 792,
+   "triangles": 180,
    "parts": [
     "frame",
     "door"
@@ -1942,10 +1968,10 @@
   "service-camera": {
    "source": "ClaudeTextures/service-camera/",
    "use": "security camera",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_f",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "9743ec61de",
+   "version": "7cf8d84031",
    "placement": [
     0.262,
     0.231,
@@ -1970,10 +1996,10 @@
   "service-concrete": {
    "source": "ClaudeTextures/service-concrete/",
    "use": "Service Wing walls",
-   "state": "built, two rounds, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "walls_b",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "011be5ae58",
+   "version": "f87a91cb01",
    "placement": [
     0.997,
     2.12,
@@ -2024,7 +2050,7 @@
   "service-fuse": {
    "source": "ClaudeTextures/service-fuse/",
    "use": "fuse pickup",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_f",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "e89e7013c1",
@@ -2074,7 +2100,7 @@
   "service-lamp": {
    "source": "ClaudeTextures/service-lamp/",
    "use": "ceiling lamp",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_f",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "9371c0b656",
@@ -2129,10 +2155,10 @@
   "service-pipe": {
    "source": "ClaudeTextures/service-pipe/",
    "use": "wall pipe run",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_f",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "d57767fa46",
+   "version": "f6f92b1caf",
    "placement": [
     0.997,
     0.13,
@@ -2148,13 +2174,13 @@
     "normal": "service-pipe-normal.webp",
     "roughness": "service-pipe-roughness.webp"
    },
-   "triangles": 200,
+   "triangles": 248,
    "parts": []
   },
   "service-pipe-bracket": {
    "source": "ClaudeTextures/service-pipe-bracket/",
    "use": "pipe bracket",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_f",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "042a2d0e30",
@@ -2179,10 +2205,10 @@
   "service-pipe-elbow": {
    "source": "ClaudeTextures/service-pipe-elbow/",
    "use": "pipe elbow",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_f",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "387b262af6",
+   "version": "3e7d69869e",
    "placement": [
     0.22,
     0.22,
@@ -2198,13 +2224,13 @@
     "normal": "service-pipe-elbow-normal.webp",
     "roughness": "service-pipe-elbow-roughness.webp"
    },
-   "triangles": 260,
+   "triangles": 356,
    "parts": []
   },
   "service-shutter": {
    "source": "ClaudeTextures/service-shutter/",
    "use": "noisy shutter shortcut",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_f",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "ba2fc9afb3",
@@ -2232,7 +2258,7 @@
   "service-shutter-box": {
    "source": "ClaudeTextures/service-shutter-box/",
    "use": "shutter control box",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_f",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "4fa3217da0",
@@ -2263,7 +2289,7 @@
   "service-sign": {
    "source": "ClaudeTextures/service-sign/",
    "use": "wall sign",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_f",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "186d9af160",
@@ -2288,10 +2314,10 @@
   "service-terminal": {
    "source": "ClaudeTextures/service-terminal/",
    "use": "camera terminal",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_f",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "fb749ff197",
+   "version": "002e068976",
    "placement": [
     0.44,
     0.581,
@@ -2317,7 +2343,7 @@
   "service-tile": {
    "source": "ClaudeTextures/service-tile/",
    "use": "Service Wing floor",
-   "state": "built, two rounds, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "walls_b",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "d93a5b66c3",
@@ -2342,10 +2368,10 @@
   "service-vent": {
    "source": "ClaudeTextures/service-vent/",
    "use": "wall vent",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_f",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "8ce6bf842c",
+   "version": "8b811bb615",
    "placement": [
     0.5,
     0.3,
@@ -2367,13 +2393,13 @@
   "shortcut-lever": {
    "source": "ClaudeTextures/shortcut-lever/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_i",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "14097bb5fd",
+   "version": "1177271114",
    "placement": [
     0.2,
-    0.419,
+    0.474,
     0.13
    ],
    "glowing": false,
@@ -2386,7 +2412,7 @@
     "normal": "shortcut-lever-normal.webp",
     "roughness": "shortcut-lever-roughness.webp"
    },
-   "triangles": 348,
+   "triangles": 344,
    "parts": [
     "boss",
     "pull"
@@ -2420,10 +2446,10 @@
   "sliding-slab": {
    "source": "ClaudeTextures/sliding-slab/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_i",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "1228c24400",
+   "version": "bf155fd88c",
    "placement": [
     0.93,
     2.07,
@@ -2439,7 +2465,7 @@
     "normal": "sliding-slab-normal.webp",
     "roughness": "sliding-slab-roughness.webp"
    },
-   "triangles": 420,
+   "triangles": 364,
    "parts": [
     "frame",
     "slab"
@@ -2448,7 +2474,7 @@
   "sluice-gate": {
    "source": "ClaudeTextures/sluice-gate/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_j",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "81dc8208c0",
@@ -2476,10 +2502,10 @@
   "spiral-handrail": {
    "source": "ClaudeTextures/spiral-handrail/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_k",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "a9920852e5",
+   "version": "154c9dc898",
    "placement": [
     0.105,
     0.212,
@@ -2495,13 +2521,13 @@
     "normal": "spiral-handrail-normal.webp",
     "roughness": "spiral-handrail-roughness.webp"
    },
-   "triangles": 104,
+   "triangles": 128,
    "parts": []
   },
   "spiral-step": {
    "source": "ClaudeTextures/spiral-step/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_k",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "867a2a7ec5",
@@ -2526,10 +2552,10 @@
   "stone-arch": {
    "source": "ClaudeTextures/stone-arch/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_h",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "a2e08f8a85",
+   "version": "b231450624",
    "placement": [
     0.95,
     2.07,
@@ -2551,10 +2577,10 @@
   "stone-steps": {
    "source": "ClaudeTextures/stone-steps/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_j",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "b7d17045e3",
+   "version": "ae3182e951",
    "placement": [
     0.8,
     0.4,
@@ -2570,13 +2596,13 @@
     "normal": "stone-steps-normal.webp",
     "roughness": "stone-steps-roughness.webp"
    },
-   "triangles": 88,
+   "triangles": 24,
    "parts": []
   },
   "stone-throw": {
    "source": "ClaudeTextures/stone-throw/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_g",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "d815fbc9bc",
@@ -2626,10 +2652,10 @@
   "tower-bell": {
    "source": "ClaudeTextures/tower-bell/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_k",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "0a400f44ed",
+   "version": "67f9141e06",
    "placement": [
     0.87,
     0.685,
@@ -2645,7 +2671,7 @@
     "normal": "tower-bell-normal.webp",
     "roughness": "tower-bell-roughness.webp"
    },
-   "triangles": 414,
+   "triangles": 542,
    "parts": [
     "bell",
     "clapper"
@@ -2654,7 +2680,7 @@
   "tower-wall": {
    "source": "ClaudeTextures/tower-wall/",
    "use": "scenery",
-   "state": "built, two rounds, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "walls_c",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "6fceb94681",
@@ -2677,10 +2703,36 @@
    "triangles": 1762,
    "parts": []
   },
+  "tower-wall-b": {
+   "source": "ClaudeTextures/tower-wall-b/",
+   "use": "scenery",
+   "state": "built, browser-checked mixed with their originals; review pending",
+   "script": "walls_c",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "c3857c774b",
+   "placement": [
+    0.997,
+    2.12,
+    0.075,
+    1.5707963267948966
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "tower-wall-b.bin",
+    "color": "tower-wall-b-color.webp",
+    "normal": "tower-wall-b-normal.webp",
+    "roughness": "tower-wall-b-roughness.webp"
+   },
+   "triangles": 1762,
+   "parts": []
+  },
   "transfer-gate": {
    "source": "ClaudeTextures/transfer-gate/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_m",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "7c81a6c523",
@@ -2708,7 +2760,7 @@
   "trap-plate": {
    "source": "ClaudeTextures/trap-plate/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_g",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "185b07d2c3",
@@ -2758,10 +2810,10 @@
   "under-arch": {
    "source": "ClaudeTextures/under-arch/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_h",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "bbd73db2bc",
+   "version": "c22da62b60",
    "placement": [
     0.95,
     2.07,
@@ -2858,7 +2910,7 @@
   "walkway-corner": {
    "source": "ClaudeTextures/walkway-corner/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_j",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "e55123d110",
@@ -2883,7 +2935,7 @@
   "walkway-end": {
    "source": "ClaudeTextures/walkway-end/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_j",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "cafd510619",
@@ -2908,7 +2960,7 @@
   "walkway-railing": {
    "source": "ClaudeTextures/walkway-railing/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_j",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "f8cd367698",
@@ -2933,7 +2985,7 @@
   "walkway-straight": {
    "source": "ClaudeTextures/walkway-straight/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_j",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "1bc3f4c699",
@@ -3014,7 +3066,7 @@
   "water-gauge": {
    "source": "ClaudeTextures/water-gauge/",
    "use": "scenery",
-   "state": "built, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_j",
    "license": "Owner's original work (ClaudeTextures), public",
    "version": "d2bbd5fcde",
@@ -3042,10 +3094,10 @@
   "worker": {
    "source": "ClaudeTextures/worker/",
    "use": "scenery",
-   "state": "built, two rounds, browser-checked; review pending",
+   "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "monsters",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "66fb356d58",
+   "version": "01ffabd419",
    "placement": [
     0.62,
     1.72,
@@ -3062,7 +3114,7 @@
     "roughness": "worker-roughness.webp",
     "emissive": "worker-emissive.webp"
    },
-   "triangles": 16056,
+   "triangles": 16040,
    "parts": [
     "body",
     "arm-l",

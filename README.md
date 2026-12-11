@@ -1,4 +1,77 @@
 # Dungeon Escape
 
-A first-person 3D escape game whose monster learns your habits across runs.
-Built from `PROMPT.md` (the living rebuild brief). Documentation follows as the game grows.
+A first-person 3D escape game in the browser. Find the gold key, get back to the exit, and survive creatures that **learn how you run**: the turns you take, where you hide, when you sprint and which gear you use. Every escape and every capture teaches them, and the next attempt they wait where you usually go.
+
+Plain HTML, CSS and JavaScript modules with a vendored copy of three.js. No build step, no install, no network needed while playing. `PROMPT.md` is the living specification the game is built from.
+
+## Play
+
+The quickest way:
+
+- **Windows:** double-click `play.cmd`. **Linux/macOS:** `bash playLinux.sh`. Both clone or update the game, start the local server and open the browser.
+
+By hand (needs Node.js 18 or newer and Git):
+
+```
+git clone https://github.com/gyarab/DungeonEscape.git
+cd DungeonEscape
+node tools/serve.mjs            # then open http://127.0.0.1:8080/
+```
+
+The preview server binds to loopback only and serves only the game's runtime files (`index.html`, `css/`, `js/`, `vendor/`, `models/`, `sounds/`); the `ClaudeTextures` and `ClaudeSounds` source libraries are never served.
+
+### Same Wi-Fi (another computer)
+
+Find this computer's address on the network (`ipconfig` on Windows, `ip addr` on Linux) and bind to it explicitly:
+
+```
+node tools/serve.mjs --host=192.168.1.20 --port=8080
+```
+
+Then open `http://192.168.1.20:8080/` on the other device. Binding to every interface needs `--host=0.0.0.0 --yes`. Allow Node through the firewall on private networks only.
+
+### Static hosting
+
+Any static web host works: upload `index.html`, `css/`, `js/`, `vendor/`, `models/` and `sounds/` with their folder structure. Do not upload `ClaudeTextures/`, `ClaudeSounds/`, `tools/`, `tests/`, `bots/` or `shots/`. Note that anything a browser downloads can be saved by its user.
+
+## Controls
+
+| Action | Keys |
+|---|---|
+| Move / look | WASD or arrows, mouse (click the view to capture the mouse) |
+| Run (loud) / sneak (quiet) | Shift / C |
+| Use, hide, read, climb | E |
+| Torch on/off | F |
+| Set down / pick up the torch | L |
+| Throw a stone | Q |
+| Wind-up decoy / door wedge | G / R |
+| Refill oil (spare oil) | K |
+| Speed / invisibility potion | 1 / 2 |
+| Inspection mirror (Iron Foundry) | V |
+| Map | M |
+| All controls | I |
+| Pause | Esc |
+
+Touch controls exist but phone support is paused for now and is not being tested.
+
+## What is in the game
+
+- **Escape the dungeon:** a generated two-floor dungeon per difficulty (Cellar Echoes, Hunt in the Dark, The Dungeon Remembers) with rooms, a locked shortcut, a secret wall, gate traps, drafts and collapses. **Daily Challenge** with a fixed seed per local date.
+- **Side maps:** Service Wing (fuse, breaker, cameras or shutters), Flooded Cistern (pump, sluice, the Lurker), Bell Tower (three floors, bell, ladder stakeout, cage bluff), Iron Foundry (30-second lift crank, wet footprints, inspection mirror). Each has maintenance notes, an observation grille, a vault and an archive relay.
+- **The Keeper's Route:** a four-chapter campaign ending in the three-site Blackout; site changes persist, general habits carry between chapters.
+- **Bell Tower demo:** two escapes; the second shows the tower using what it learned from the first.
+- **Contracts, expedition, Service Wing rescue, two-player operator mission, Challenge Workshop.**
+- **It Knows My Route:** share a friend challenge code with your trained creature and route.
+- **Reports:** floor maps with traffic and predictions, a scrubbable map replay, a 3D hunt clip with the Monster's Mind and video export, an escape card PNG, and the evidence wall.
+
+## Development
+
+- `node tests/run.mjs [filter]`: the test suite, dependency-free.
+- `node bots/harness.mjs [--difficulty=all] [--bots=route,hide,switch] [--captures=both|on|off] [--attempts=9] [--rate=1] [--retention=0.82] [--json] [--out=file.json]`: headless bots on the committed seeds in `bots/seeds.json`.
+- `node tools/browser-check.mjs --steps=steps.json --out=dir`: drives headless Chrome, captures screenshots and console errors.
+- `tools/refresh-sources.sh`: pulls the owner's asset repository and mirrors `ClaudeTextures` and `ClaudeSounds` here as a backup.
+- `node tools/sync-assets.mjs`: converts finished models to `models/` and approved sounds to `sounds/`, and writes `ASSETS.md`.
+
+More: [architecture](docs/ARCHITECTURE.md), [the learning model](docs/LEARNING.md), [model checklist](docs/MODEL_CHECKLIST.md), [sound checklist](docs/SOUND_CHECKLIST.md), [asset manifest](ASSETS.md).
+
+Future additions (not built): gamepad support, a playable-monster mode.

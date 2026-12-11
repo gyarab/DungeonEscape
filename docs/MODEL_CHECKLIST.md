@@ -120,7 +120,7 @@ Every model slot the game uses, grouped by theme. **shipped** = finished in `Cla
 | `barricade` | barricade | shipped |
 | `barricade-collapsed` | dropped barricade | shipped |
 | `transfer-gate` | operator transfer gate | shipped |
-| `service-ceiling` | ceiling tile (wanted) | missing |
+| `service-ceiling` | ceiling tile | shipped (procedural) |
 
 ## Flooded Cistern
 
@@ -165,7 +165,8 @@ Every model slot the game uses, grouped by theme. **shipped** = finished in `Cla
 | `foundry-lift` | exit lift | shipped |
 | `bootprints` | wet bootprints | shipped |
 | `foundry-crank` | lift crank (wanted) | missing |
-| `foundry-wall` | wall panel (wanted) | missing |
+| `foundry-wall`, `foundry-wall-b` | wall panels | shipped (procedural) |
+| `foundry-ceiling` | ceiling tile | shipped (procedural) |
 
 ## Archive (every side map)
 

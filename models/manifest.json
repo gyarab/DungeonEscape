@@ -1,6 +1,6 @@
 {
  "generated": "tools/sync-assets.mjs",
- "version": "579e7e7341",
+ "version": "e6c4d1d7de",
  "models": {
   "archive-relay": {
    "source": "ClaudeTextures/archive-relay/",
@@ -1111,6 +1111,31 @@
    "triangles": 1154,
    "parts": []
   },
+  "foundry-ceiling": {
+   "source": "ClaudeTextures/foundry-ceiling/",
+   "use": "scenery",
+   "state": "built without Blender (numpy maps, grid mesh), checked in the game; not reviewed",
+   "script": "procedural",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "f34eb5f770",
+   "placement": [
+    0.997,
+    0.045,
+    0.997
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "foundry-ceiling.bin",
+    "color": "foundry-ceiling-color.webp",
+    "normal": "foundry-ceiling-normal.webp",
+    "roughness": "foundry-ceiling-roughness.webp"
+   },
+   "triangles": 1162,
+   "parts": []
+  },
   "foundry-furnace": {
    "source": "ClaudeTextures/foundry-furnace/",
    "use": "scenery",
@@ -1193,6 +1218,58 @@
     "platform",
     "crank"
    ]
+  },
+  "foundry-wall": {
+   "source": "ClaudeTextures/foundry-wall/",
+   "use": "scenery",
+   "state": "built without Blender (numpy maps, grid mesh), checked in the game; not reviewed",
+   "script": "procedural",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "e3d82cc104",
+   "placement": [
+    0.997,
+    2.12,
+    0.075,
+    1.5707963267948966
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "foundry-wall.bin",
+    "color": "foundry-wall-color.webp",
+    "normal": "foundry-wall-normal.webp",
+    "roughness": "foundry-wall-roughness.webp"
+   },
+   "triangles": 2058,
+   "parts": []
+  },
+  "foundry-wall-b": {
+   "source": "ClaudeTextures/foundry-wall-b/",
+   "use": "scenery",
+   "state": "built without Blender (numpy maps, grid mesh), checked in the game; not reviewed",
+   "script": "procedural",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "c374c91eab",
+   "placement": [
+    0.997,
+    2.12,
+    0.075,
+    1.5707963267948966
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "foundry-wall-b.bin",
+    "color": "foundry-wall-b-color.webp",
+    "normal": "foundry-wall-b-normal.webp",
+    "roughness": "foundry-wall-b-roughness.webp"
+   },
+   "triangles": 2058,
+   "parts": []
   },
   "gate-chain": {
    "source": "ClaudeTextures/gate-chain/",
@@ -3004,6 +3081,31 @@
     "bracket",
     "head"
    ]
+  },
+  "service-ceiling": {
+   "source": "ClaudeTextures/service-ceiling/",
+   "use": "scenery",
+   "state": "built without Blender (numpy maps, grid mesh), checked in the game; not reviewed",
+   "script": "procedural",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "7fca642f48",
+   "placement": [
+    0.997,
+    0.045,
+    0.997
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "service-ceiling.bin",
+    "color": "service-ceiling-color.webp",
+    "normal": "service-ceiling-normal.webp",
+    "roughness": "service-ceiling-roughness.webp"
+   },
+   "triangles": 1162,
+   "parts": []
   },
   "service-concrete": {
    "source": "ClaudeTextures/service-concrete/",

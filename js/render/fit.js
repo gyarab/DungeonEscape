@@ -38,7 +38,7 @@ export const USES = {
   'under-altar': 'room centrepiece (shrine, hall)', 'under-box': 'shrine prop', boulder: 'cave prop and collapse rubble', tomb: 'room centrepiece (catacombs, crypt)',
   skeleton: 'floor decoration', 'crypt-bonfire': 'fire pit prop', key: 'gold escape key', 'service-key': 'Service Wing key',
   'service-breaker': 'Service Wing breaker', 'service-locker': 'hiding locker (Service Wing, Foundry)', 'service-door': 'industrial door',
-  'service-concrete': 'Service Wing walls', 'service-tile': 'Service Wing floor', hunter: 'the Hunter', lurker: 'the Lurker', keeper: 'the Keeper (power plant)',
+  'service-concrete': 'Service Wing walls', 'service-tile': 'Service Wing floor', 'service-ceiling': 'Service Wing ceiling', 'foundry-ceiling': 'Iron Foundry ceiling', 'foundry-wall': 'Iron Foundry walls', 'foundry-wall-b': 'Iron Foundry walls (variant)', hunter: 'the Hunter', lurker: 'the Lurker', keeper: 'the Keeper (power plant)',
   'service-pipe': 'wall pipe run', 'service-pipe-elbow': 'pipe elbow', 'service-pipe-bracket': 'pipe bracket', 'service-lamp': 'ceiling lamp',
   'service-fuse': 'fuse pickup', 'service-sign': 'wall sign', 'service-camera': 'security camera', 'service-terminal': 'camera terminal',
   'service-shutter': 'noisy shutter shortcut', 'service-shutter-box': 'shutter control box', 'service-vent': 'wall vent',

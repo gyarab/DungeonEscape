@@ -1,6 +1,6 @@
 {
  "generated": "tools/sync-assets.mjs",
- "version": "b6f3b80740",
+ "version": "9fe11ddeca",
  "models": {
   "archive-relay": {
    "source": "ClaudeTextures/archive-relay/",
@@ -116,7 +116,7 @@
    "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_k",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "86294c8b88",
+   "version": "89ea3ac1f3",
    "placement": [
     0.95,
     2.07,
@@ -132,7 +132,7 @@
     "normal": "belfry-arch-normal.webp",
     "roughness": "belfry-arch-roughness.webp"
    },
-   "triangles": 748,
+   "triangles": 204,
    "parts": []
   },
   "bell-rope": {
@@ -444,7 +444,7 @@
    "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "walls_c",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "cdd72c56e0",
+   "version": "e1a285a567",
    "placement": [
     0.997,
     2.12,
@@ -464,13 +464,39 @@
    "triangles": 1762,
    "parts": []
   },
+  "cave-wall-b": {
+   "source": "ClaudeTextures/cave-wall-b/",
+   "use": "scenery",
+   "state": "built, browser-checked mixed with cave-wall; review pending",
+   "script": "walls_c",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "8ae54a349d",
+   "placement": [
+    0.997,
+    2.12,
+    0.11,
+    1.5707963267948966
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "cave-wall-b.bin",
+    "color": "cave-wall-b-color.webp",
+    "normal": "cave-wall-b-normal.webp",
+    "roughness": "cave-wall-b-roughness.webp"
+   },
+   "triangles": 1762,
+   "parts": []
+  },
   "cistern-arch": {
    "source": "ClaudeTextures/cistern-arch/",
    "use": "scenery",
    "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_j",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "b78703cd55",
+   "version": "f9e8abe656",
    "placement": [
     0.95,
     2.07,
@@ -486,7 +512,7 @@
     "normal": "cistern-arch-normal.webp",
     "roughness": "cistern-arch-roughness.webp"
    },
-   "triangles": 748,
+   "triangles": 204,
    "parts": []
   },
   "cistern-floor": {
@@ -548,7 +574,7 @@
    "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "walls_c",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "2839df886b",
+   "version": "0e1c73195e",
    "placement": [
     0.997,
     2.12,
@@ -574,7 +600,7 @@
    "state": "built, browser-checked mixed with their originals; review pending",
    "script": "walls_c",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "a39303881d",
+   "version": "9b848668dd",
    "placement": [
     0.997,
     2.12,
@@ -828,7 +854,7 @@
    "state": "built, browser-checked mixed with crypt-wall; review pending",
    "script": "walls",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "8d38c98733",
+   "version": "94e3f5c860",
    "placement": [
     0.997,
     2.12,
@@ -854,7 +880,7 @@
    "state": "built, browser-checked mixed with crypt-wall; review pending",
    "script": "walls",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "95e75e88cc",
+   "version": "d97a393018",
    "placement": [
     0.997,
     2.12,
@@ -1280,10 +1306,10 @@
   "hunter": {
    "source": "ClaudeTextures/hunter/",
    "use": "the Hunter",
-   "state": "detail and colour passes done at the user's request; verdict pending",
+   "state": "user: \"much better\"; four reviews, fixes applied; jointed limbs (elbow, wrist, knee, ankle)",
    "script": "monsters",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "fe1b89b9bc",
+   "version": "05cb01f90e",
    "placement": [
     0.97,
     1.9,
@@ -1300,13 +1326,25 @@
     "roughness": "hunter-roughness.webp",
     "emissive": "hunter-emissive.webp"
    },
-   "triangles": 18086,
+   "triangles": 18866,
    "parts": [
     "body",
     "arm-l",
+    "arm-l-upper",
+    "arm-l-fore",
+    "arm-l-hand",
     "arm-r",
+    "arm-r-upper",
+    "arm-r-fore",
+    "arm-r-hand",
     "leg-l",
-    "leg-r"
+    "leg-l-thigh",
+    "leg-l-shin",
+    "leg-l-foot",
+    "leg-r",
+    "leg-r-thigh",
+    "leg-r-shin",
+    "leg-r-foot"
    ]
   },
   "inspection-mirror": {
@@ -1516,10 +1554,10 @@
   "lurker": {
    "source": "ClaudeTextures/lurker/",
    "use": "the Lurker",
-   "state": "same, with a stained sack over the head instead of a skull (pending)",
+   "state": "same; sack over the head, heavy slack body; jointed limbs",
    "script": "monsters",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "4b859d4320",
+   "version": "41ae620b25",
    "placement": [
     0.98,
     1.97,
@@ -1536,13 +1574,25 @@
     "roughness": "lurker-roughness.webp",
     "emissive": "lurker-emissive.webp"
    },
-   "triangles": 19110,
+   "triangles": 19892,
    "parts": [
     "body",
     "arm-l",
+    "arm-l-upper",
+    "arm-l-fore",
+    "arm-l-hand",
     "arm-r",
+    "arm-r-upper",
+    "arm-r-fore",
+    "arm-r-hand",
     "leg-l",
-    "leg-r"
+    "leg-l-thigh",
+    "leg-l-shin",
+    "leg-l-foot",
+    "leg-r",
+    "leg-r-thigh",
+    "leg-r-shin",
+    "leg-r-foot"
    ]
   },
   "maintenance-cage": {
@@ -1999,7 +2049,7 @@
    "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "walls_b",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "f87a91cb01",
+   "version": "a1fb1855e0",
    "placement": [
     0.997,
     2.12,
@@ -2015,6 +2065,58 @@
     "color": "service-concrete-color.webp",
     "normal": "service-concrete-normal.webp",
     "roughness": "service-concrete-roughness.webp"
+   },
+   "triangles": 1762,
+   "parts": []
+  },
+  "service-concrete-b": {
+   "source": "ClaudeTextures/service-concrete-b/",
+   "use": "scenery",
+   "state": "built, browser-checked mixed with their originals; review pending",
+   "script": "walls, walls_b",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "da5b9ee701",
+   "placement": [
+    0.997,
+    2.12,
+    0.075,
+    1.5707963267948966
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "service-concrete-b.bin",
+    "color": "service-concrete-b-color.webp",
+    "normal": "service-concrete-b-normal.webp",
+    "roughness": "service-concrete-b-roughness.webp"
+   },
+   "triangles": 1762,
+   "parts": []
+  },
+  "service-concrete-c": {
+   "source": "ClaudeTextures/service-concrete-c/",
+   "use": "scenery",
+   "state": "built, browser-checked mixed with their originals; review pending",
+   "script": "walls, walls_b",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "48e9f14abd",
+   "placement": [
+    0.997,
+    2.12,
+    0.075,
+    1.5707963267948966
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "service-concrete-c.bin",
+    "color": "service-concrete-c-color.webp",
+    "normal": "service-concrete-c-normal.webp",
+    "roughness": "service-concrete-c-roughness.webp"
    },
    "triangles": 1762,
    "parts": []
@@ -2555,7 +2657,7 @@
    "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_h",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "b231450624",
+   "version": "4f425a4ebc",
    "placement": [
     0.95,
     2.07,
@@ -2571,7 +2673,7 @@
     "normal": "stone-arch-normal.webp",
     "roughness": "stone-arch-roughness.webp"
    },
-   "triangles": 748,
+   "triangles": 204,
    "parts": []
   },
   "stone-steps": {
@@ -2683,7 +2785,7 @@
    "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "walls_c",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "6fceb94681",
+   "version": "4bbf7e4c53",
    "placement": [
     0.997,
     2.12,
@@ -2709,7 +2811,7 @@
    "state": "built, browser-checked mixed with their originals; review pending",
    "script": "walls_c",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "c3857c774b",
+   "version": "07fd0ed629",
    "placement": [
     0.997,
     2.12,
@@ -2813,7 +2915,7 @@
    "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_h",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "c22da62b60",
+   "version": "a4bd225e73",
    "placement": [
     0.95,
     2.07,
@@ -2829,7 +2931,7 @@
     "normal": "under-arch-normal.webp",
     "roughness": "under-arch-roughness.webp"
    },
-   "triangles": 748,
+   "triangles": 204,
    "parts": []
   },
   "under-box": {
@@ -2938,7 +3040,7 @@
    "state": "built, reviewed 2026-12-11, fixes applied",
    "script": "props_j",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "cafd510619",
+   "version": "022d139c53",
    "placement": [
     1.01,
     0.4,
@@ -2954,7 +3056,7 @@
     "normal": "walkway-end-normal.webp",
     "roughness": "walkway-end-roughness.webp"
    },
-   "triangles": 500,
+   "triangles": 436,
    "parts": []
   },
   "walkway-railing": {
@@ -3033,6 +3135,58 @@
    "triangles": 1762,
    "parts": []
   },
+  "wall-b": {
+   "source": "ClaudeTextures/wall-b/",
+   "use": "scenery",
+   "state": "built, browser-checked mixed with their originals; review pending",
+   "script": "walls, walls_b",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "0936c0568c",
+   "placement": [
+    0.997,
+    2.12,
+    0.075,
+    1.5707963267948966
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "wall-b.bin",
+    "color": "wall-b-color.webp",
+    "normal": "wall-b-normal.webp",
+    "roughness": "wall-b-roughness.webp"
+   },
+   "triangles": 1762,
+   "parts": []
+  },
+  "wall-c": {
+   "source": "ClaudeTextures/wall-c/",
+   "use": "scenery",
+   "state": "built, browser-checked mixed with their originals; review pending",
+   "script": "walls, walls_b",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "961954ef74",
+   "placement": [
+    0.997,
+    2.12,
+    0.075,
+    1.5707963267948966
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "wall-c.bin",
+    "color": "wall-c-color.webp",
+    "normal": "wall-c-normal.webp",
+    "roughness": "wall-c-roughness.webp"
+   },
+   "triangles": 1762,
+   "parts": []
+  },
   "wardrobe": {
    "source": "ClaudeTextures/wardrobe/",
    "use": "hiding place (castle floors)",
@@ -3094,10 +3248,10 @@
   "worker": {
    "source": "ClaudeTextures/worker/",
    "use": "scenery",
-   "state": "built, reviewed 2026-12-11, fixes applied",
+   "state": "reviewed, fixes applied; jointed limbs",
    "script": "monsters",
    "license": "Owner's original work (ClaudeTextures), public",
-   "version": "01ffabd419",
+   "version": "65f104fe68",
    "placement": [
     0.62,
     1.72,
@@ -3114,13 +3268,25 @@
     "roughness": "worker-roughness.webp",
     "emissive": "worker-emissive.webp"
    },
-   "triangles": 16040,
+   "triangles": 16820,
    "parts": [
     "body",
     "arm-l",
+    "arm-l-upper",
+    "arm-l-fore",
+    "arm-l-hand",
     "arm-r",
+    "arm-r-upper",
+    "arm-r-fore",
+    "arm-r-hand",
     "leg-l",
-    "leg-r"
+    "leg-l-thigh",
+    "leg-l-shin",
+    "leg-l-foot",
+    "leg-r",
+    "leg-r-thigh",
+    "leg-r-shin",
+    "leg-r-foot"
    ]
   }
  }

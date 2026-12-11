@@ -29,9 +29,10 @@ test('MAP-005: creature feet stay on the floor through walking and chasing strid
 
 function lowest(v) {
   let low = Infinity; const p = new THREE.Vector3();
-  for (const k of ['leg-l', 'leg-r']) {
-    const mesh = v.limbs[k].children[0], pos = mesh.geometry.attributes.position;
+  for (const k of ['leg-l', 'leg-r']) v.limbs[k].traverse(mesh => {   // the whole leg, every bone
+    if (!mesh.isMesh) return;
+    const pos = mesh.geometry.attributes.position;
     for (let j = 0; j < pos.count; j++) { p.fromBufferAttribute(pos, j).applyMatrix4(mesh.matrixWorld); low = Math.min(low, p.y); }
-  }
+  });
   return low;
 }

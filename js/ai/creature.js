@@ -21,7 +21,7 @@ export const HURRY = 1.45;
 
 export class Creature {
   constructor(kind, cell, level, opts = {}) {
-    this.id = nextId++;
+    this.id = opts.id ?? nextId++;
     this.kind = kind;
     this.k = KINDS[kind];
     this.pace = opts.pace ?? 1;

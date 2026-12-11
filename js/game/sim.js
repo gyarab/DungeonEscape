@@ -98,7 +98,7 @@ export class Sim {
         cell = placeRng.pick(pool.length ? pool : this.patrolCells);
       }
       used.push(cell);
-      const cr = new Creature(kind, cell, this.level, { pace: this.options.pace });
+      const cr = new Creature(kind, cell, this.level, { pace: this.options.pace, id: i + 1 });   // ids per run: a run plays the same whatever ran before it
       cr.index = i;
       this.creatures.push(cr);
     });

@@ -1,0 +1,18 @@
+{
+ "cage": {
+  "file": "maintenance-cage-cage.obj",
+  "pivot": [
+   0,
+   0,
+   0
+  ]
+ },
+ "handle": {
+  "file": "maintenance-cage-handle.obj",
+  "pivot": [
+   0.38,
+   1.15,
+   0.404
+  ]
+ }
+}

@@ -101,7 +101,7 @@ class Metal:
     def __init__(self, name, seed=1, paint=PLANT_GREEN, chips=0.5, rust=0.5, grime=0.35, size=1.0, foot=0.0):
         self.name, self.seed, self.paint = name, seed, paint
         self.kw = dict(chips=chips, rust=rust, grime=grime, size=size, foot=foot)
-        self.hi = {k: [] for k in ('paint', 'steel', 'brass', 'dark', 'black', 'glow', 'white')}
+        self.hi = {k: [] for k in ('paint', 'steel', 'brass', 'dark', 'black', 'glow', 'white', 'mirror')}
         self.glow = (0.73, 0.95, 0.89)            # colour of anything on the 'glow' layer (lamp glass, pilot lights)
         self.lo = []
 
@@ -176,6 +176,8 @@ class Metal:
                 m = brass_mat(self.name + '-brass', self.seed, 0.7)
             elif layer == 'dark':
                 m = flat_mat(self.name + '-dark', (0.0008, 0.0008, 0.0008), 1.0)
+            elif layer == 'mirror':          # silvered glass, as near a mirror as the game's material goes
+                m = flat_mat(self.name + '-mirror', (0.03, 0.036, 0.04), 0.06)
             elif layer == 'glow':            # frosted glass with a lamp behind it: fly-specked, dirtier toward the edges
                 nb = C.NB(self.name + '-glow')
                 n = nb.noise(nb.co(1), 40, 5, 0.65)

@@ -1,7 +1,7 @@
 // Game-condition preview for ClaudeTextures models.
 // Uses the game's own three.js build, and copies its fitting rules (js/local-art.js) and
 // lighting (js/render.js) so a model looks here the way it will in a corridor.
-//   ?m=<model>&v=a|b|c|d|h   optional: wall=<name> floorm=<name> theme=0..5 floor=0|1 clean (no caption)
+//   ?m=<model>&v=a|b|c|d|h   optional: wall=<name> mix=<wall>,<wall> floorm=<name> theme=0..5 floor=0|1 clean (no caption)
 //   In the page: drag to orbit, wheel to zoom, keys 1-4 switch view, H = torch held in hand,
 //   L = light the torch / put it out (lit=1 starts lit), K = the player's own light on/off.
 //                          cam=x,y,z look=x,y,z bright=1
@@ -14,7 +14,7 @@ const placement={
   wall:[.997,2.12,.075,Math.PI/2],floor:[.997,.045,.997],
   'crypt-wall':[.997,2.12,.075,Math.PI/2],'crypt-floor':[.997,.045,.997],
   'service-concrete':[.997,2.12,.075,Math.PI/2],'service-tile':[.997,.045,.997],
-  'cave-wall':[.997,2.12,.11,Math.PI/2],'cistern-wall':[.997,2.12,.075,Math.PI/2],'crypt-ceiling':[.997,.045,.997],'castle-ceiling':[.997,.045,.997],
+  'crypt-wall-b':[.997,2.12,.075,Math.PI/2],'crypt-wall-c':[.997,2.12,.075,Math.PI/2],'cave-wall':[.997,2.12,.11,Math.PI/2],'cistern-wall':[.997,2.12,.075,Math.PI/2],'crypt-ceiling':[.997,.045,.997],'castle-ceiling':[.997,.045,.997],
   'cave-floor':[.997,.05,.997],'cave-ceiling':[.997,.053,.997],'cistern-floor':[.997,.045,.997],   // not in the game's table yet: same fit as the other panels
   'castle-table':[.68,.74,.57],'castle-chair':[.49,.94,.49],'castle-candle':[.075,.25,.075],
   'castle-bottle':[.085,.24,.085],'crypt-barrel':[.58,.82,.58],'crypt-basket':[.44,.38,.46],
@@ -42,10 +42,16 @@ const placement={
   'cistern-pump':[.64,.925,.46],'water-gauge':[.16,.9,.059],'intake-grate':[.5,.5,.03],'drain-outlet':[.44,.44,.25],'sluice-gate':[.93,2.052,.284],
   'cistern-arch':[.95,2.07,.2],
   'spiral-step':[.6,.19,.372],'spiral-handrail':[.105,.212,.248],'tower-bell':[.87,.685,.54],'bell-rope':[1.0,1.618,.13],
+  'field-log':[.502,1.031,.382],'archive-vault':[.701,.43,.48],'maintenance-cage':[.81,2.124,.888],'escape-hatch':[.8,.07,.8],
+  'observation-grille':[.44,.22,.047],barricade:[.929,2.022,.1],'barricade-collapsed':[1.1,.2,.8],'archive-relay':[.26,.41,.1],
+  'paper-sketch':[.21,.29,.07],'paper-roster':[.21,.29,.07],'paper-survey':[.21,.29,.07],
+  'foundry-furnace':[.968,2.07,1.079],'foundry-lift':[1.05,2.07,.79],puddle:[.962,.004,.651],'inspection-mirror':[.102,.242,.061],
+  'transfer-gate':[.93,2.07,.14],bootprints:[.301,.001,.455],'foundry-grating':[.997,.045,.997],
+  worker:[.62,1.72,.46],
   'ladder-caged':[.46,1.0,.526],'hanging-metal':[.262,.66,.247],'belfry-arch':[.95,2.07,.2],'tower-wall':[.997,2.12,.075,Math.PI/2]
 };
 const fixedAt={'service-pipe':1.82,'service-pipe-elbow':1.7,'service-pipe-bracket':1.8,'service-sign':1.62,'service-camera':1.78,
-  'service-terminal':.82,'service-shutter-box':1.1,'service-vent':1.55,'service-breaker':1.14,'gate-lever':.95,'shortcut-lever':.95,'route-plaque':1.35,'water-gauge':.6,'intake-grate':.3,'drain-outlet':.5,'hanging-metal':1.0};   // wall fixtures and the height of their underside
+  'service-terminal':.82,'service-shutter-box':1.1,'service-vent':1.55,'service-breaker':1.14,'gate-lever':.95,'shortcut-lever':.95,'route-plaque':1.35,'water-gauge':.6,'intake-grate':.3,'drain-outlet':.5,'hanging-metal':1.0,'observation-grille':1.4,'archive-relay':1.1};   // wall fixtures and the height of their underside
 // [fog, sky, ground, torch warmth, fog density] per play option and floor (js/render.js)
 const lighting=[
   [[0x151718,0xa6adb7,0x4d3e35,0xffbd89,.145],[0x142222,0x8dbbb3,0x293b3a,0xffac70,.18]],
@@ -57,9 +63,9 @@ const lighting=[
 ];
 const wallMounts=new Set(['under-ornament','crypt-torch']);
 const burning=new Set(['crypt-torch']);   // models with an emissive map and a flame
-const glowing=new Set(['potion-speed','potion-invisible','crypt-bonfire','hunter','lurker','service-lamp','service-terminal','service-shutter-box','lantern']);   // models with a plain emissive map
-const isWallName=n=>['wall','crypt-wall','service-concrete','cave-wall','cistern-wall','tower-wall'].includes(n);
-const isFloorName=n=>['floor','crypt-floor','service-tile','crypt-ceiling','castle-ceiling','cave-floor','cave-ceiling','cistern-floor'].includes(n);
+const glowing=new Set(['potion-speed','potion-invisible','crypt-bonfire','hunter','lurker','service-lamp','service-terminal','service-shutter-box','lantern','archive-relay','foundry-furnace']);   // models with a plain emissive map
+const isWallName=n=>['wall','crypt-wall','crypt-wall-b','crypt-wall-c','service-concrete','cave-wall','cistern-wall','tower-wall'].includes(n);
+const isFloorName=n=>['floor','crypt-floor','service-tile','crypt-ceiling','castle-ceiling','cave-floor','cave-ceiling','cistern-floor','foundry-grating'].includes(n);
 const loader=new OBJLoader(), textures=new T.TextureLoader();
 const bust='?t='+(q.get('t')??Date.now());  // always fetch freshly baked files
 
@@ -136,12 +142,13 @@ const filled=new Set(), focus=new T.Vector3(), stage={};
 async function build(){
   // dark shell so the hairline gaps between panels show rock-dark, not the fog colour
   scene.add(new T.Mesh(new T.BoxGeometry(40,40,40),new T.MeshBasicMaterial({color:0x0b0a09,side:T.BackSide,fog:false})));
-  const floats=new Set(['key','service-key','key-bronze','stone-throw','map-fragment','door-wedge','noise-decoy','oil-flask']);   // pickups: the game hangs them at y=1 in mid-cell and turns them
+  const floats=new Set(['key','service-key','key-bronze','stone-throw','map-fragment','door-wedge','noise-decoy','oil-flask','paper-sketch','paper-roster','paper-survey','inspection-mirror']);   // pickups: the game hangs them at y=1 in mid-cell and turns them
   const kind=isWallName(name)?'wall':isFloorName(name)?'floor':wallMounts.has(name)||name in fixedAt?'mount':floats.has(name)||name==='service-fuse'||name==='gate-chain'?'float':name==='service-lamp'||name==='gate-pulley'||name==='tower-bell'?'ceil':'prop';
   const attempt=async n=>{ try{ return await load(n); }catch(error){ console.warn('missing',n,error.message); return null; } };
   const subject=await load(name);
   const wall=kind==='wall'?subject:await attempt(q.get('wall')||'crypt-wall');
   const floor=kind==='floor'?subject:await attempt(q.get('floorm')||'crypt-floor');
+  const walls=[wall]; for(const n of (q.get('mix')||'').split(',').filter(Boolean)) walls.push(await attempt(n));
   for(const cell of cells){
     const [x,z]=cell.split(',').map(Number);
     if(floor) scene.add(instance(floor,x+.5,0,z+.5));
@@ -155,7 +162,8 @@ async function build(){
         const block=new T.Mesh(new T.BoxGeometry(.84,2.12,.84),plain(0x2a2622));
         block.position.set(x+dx+.5,1.06,z+dz+.5); scene.add(block);
       }
-      if(wall) scene.add(instance(wall,x+.5+dx*.54,1.06,z+.5+dz*.54,yaw));
+      const pick=walls[((x*7+z*13+dx*3+dz*5)%walls.length+walls.length)%walls.length];   // &mix= : a different variant on each panel
+      if(pick) scene.add(instance(pick,x+.5+dx*.54,1.06,z+.5+dz*.54,yaw));
     }
   }
   let target=new T.Vector3(.5,1.2,0), position=new T.Vector3(.5,1.48,7.3);

@@ -1,0 +1,18 @@
+{
+ "curb": {
+  "file": "escape-hatch-curb.obj",
+  "pivot": [
+   0,
+   0,
+   0
+  ]
+ },
+ "lid": {
+  "file": "escape-hatch-lid.obj",
+  "pivot": [
+   0,
+   0.058,
+   -0.35
+  ]
+ }
+}

@@ -977,7 +977,140 @@ def lurker(name='lurker'):
     assemble(name, (0.98, 0.78, 1.97), skin, limbs, teeth, eyes, mats, 16300, spine, gear)
 
 
-BUILD = {'hunter': hunter, 'lurker': lurker}
+# ------------------------------------------------------------------ worker
+def worker_mat(name, flesh=(), boots=(), cap=(), seed=0.0):
+    """Boiler suit of oily canvas; the spheres say where the body is bare skin, boot leather or
+    the wool of the cap instead."""
+    nb = C.NB(name)
+    co = nb.co(1, loc=(seed, seed * 2, seed))
+    n1, n2 = nb.noise(co, 9, 5, 0.6), nb.noise(co, 90, 4, 0.65)
+    weave = nb.math('MULTIPLY', nb.wave(co, 420, 1.0, 'X'), nb.wave(co, 420, 1.0, 'Z'))
+    col = nb.ramp(n1, [(0.3, (0.0035, 0.0045, 0.0065)), (0.55, (0.007, 0.009, 0.013)), (0.8, (0.013, 0.016, 0.022))])
+    oil = nb.mr(nb.noise(nb.co(1, loc=(4, seed, 2)), 5, 4, 0.6), 0.5, 0.66, 0, 0.9)
+    col = nb.mix(oil, col, (0.0015, 0.0014, 0.0013))                                          # oil and soot
+    fold = nb.noise(nb.vadd(nb.co((9, 9, 34), loc=(seed, 0, 0)), nb.scale(nb.noise(co, 5, 3, 0.5, col=True), 2.0)), 1.0, 4, 0.6)
+    z = nb.xyz()[2]
+    col = nb.mix(nb.math('MULTIPLY', nb.mr(z, 0.5, 0.0, 0, 1), 0.7), col, (0.004, 0.0035, 0.003))    # mud to the knees
+    h = nb.math('ADD', nb.math('MULTIPLY', weave, 0.0005), nb.math('MULTIPLY', nb.math('SUBTRACT', fold, 0.5), 0.006))
+    r = nb.mixf(oil, nb.mr(n2, 0.3, 0.7, 0.85, 0.97), 0.5)
+    if flesh:
+        f = spheres(nb, flesh)
+        skin = nb.ramp(n2, [(0.3, (0.018, 0.011, 0.008)), (0.55, (0.032, 0.02, 0.014)), (0.8, (0.05, 0.033, 0.023))])
+        skin = nb.mix(nb.mr(nb.noise(co, 14, 4, 0.6), 0.5, 0.68, 0, 0.8), skin, (0.006, 0.004, 0.003))          # grime
+        col = nb.mix(f, col, skin)
+        r = nb.mixf(f, r, 0.55)
+        h = nb.mixf(f, h, nb.math('MULTIPLY', n2, 0.0005))
+    for pts, c_, rr in ((boots, (0.0028, 0.0022, 0.0018), 0.5), (cap, (0.0045, 0.004, 0.0035), 0.95)):
+        if pts:
+            m_ = spheres(nb, pts)
+            col = nb.mix(m_, col, c_)
+            r = nb.mixf(m_, r, rr)
+    return nb.finish(col, r, h, bump=1.2)
+
+
+def worker(name='worker'):
+    """The wounded maintenance man: boiler suit, flat cap, heavy boots; one leg bandaged and
+    carried, his weight on a stick, the free hand pressed to his ribs, head down. Limbs are
+    separate parts like the monsters'."""
+    rng = np.random.default_rng(41)
+    chest = Frame((0.02, 0.01, 1.22), pitch=12, yaw=-6, roll=-7)             # leaning on the stick
+    head = Frame((0.045, -0.075, 1.6), pitch=20, yaw=8, roll=-5)
+    SL, SR = chest((0.19, 0, 0.2)), chest((-0.19, 0, 0.2))
+    # right hand on the stick, left hand on the ribs; left leg is the hurt one
+    arms = {'arm-l': (1, SL, (0.25, 0.05, 1.16), (0.1, -0.13, 1.13), (-0.9, -0.3, -0.1), (0.0, 0.95, 0.0), 0.9),
+            'arm-r': (-1, SR, (-0.27, 0.03, 1.14), (-0.27, -0.16, 0.93), (0.0, -0.95, -0.25), (0.0, -0.25, -0.97), 1.3)}     # palm down on the knob of the stick
+    legs = {'leg-l': (1, (0.1, 0.03, 0.93), (0.13, -0.14, 0.52), (0.12, 0.04, 0.15), (0.13, -0.07, 0.06), (0.2, -1, 0)),
+            'leg-r': (-1, (-0.1, 0.03, 0.93), (-0.12, 0.0, 0.5), (-0.13, 0.07, 0.09), (-0.14, -0.05, 0.035), (-0.25, -1, 0))}
+    limbs = {}
+    for k, (s, Sh, E, W, hd, pn, curl) in arms.items():
+        d = arm(s, Sh, E, W, V(hd), V(pn), (0.06, 0.052, 0.045, 0.046, 0.034), seed=31 + s, hand_scale=0.9, curl=curl, claw=0.006, reach=0.78, thick=1.4)
+        d['cords'] = []                                                      # sleeves, not sinew
+        limbs[k] = (d, V(Sh) + V((s * 0.02, 0, 0)), unit(V((s, 0, 0)) + 0.35 * unit(V(E) - V(Sh))), V(E), None)
+    boots = []
+    for k, (s, H, K, A, F, fd) in legs.items():
+        d = leg(s, H, K, A, F, fd, (0.095, 0.085, 0.066, 0.064, 0.052, 0.05), seed=35 + s, foot_scale=1.0, toes=0)
+        d['cords'] = []
+        fw = unit((fd[0], fd[1], 0))
+        d['fine'].append(tube([V(A) + Z * 0.02, V(F) + Z * 0.02, V(F) + fw * 0.1 + Z * 0.005], [0.055, 0.05, 0.04], flat=0.8))      # boot
+        d['fine'].append(tube([V(A) - fw * 0.03 - Z * 0.07, V(F) + fw * 0.11 - Z * 0.022], [0.046, 0.042], flat=0.45))               # sole
+        boots += [(V(F) + fw * 0.03, 0.13), (V(A), 0.09)]
+        limbs[k] = (d, V(H) + unit(V(K) - V(H)) * 0.03, unit(V(K) - V(H)), V(K), (lambda c, s=s: c.x * s > 0.004))
+    neck = [chest((0, 0.0, 0.3)), chest((0.01, -0.03, 0.36)), head((0, 0.04, -0.07))]
+    core = [ball((0, 0.03, 0.96), 1, (0.16, 0.12, 0.12)),                                       # hips
+            tube([(0, 0.03, 0.98), (0.01, 0.03, 1.1), chest((0, 0, -0.04))], [0.14, 0.13, 0.15], flat=0.8),       # belly
+            ball(chest((0, 0, 0.06)), 1, (0.175, 0.12, 0.19), chest.rot),                       # chest
+            tube(neck, [0.055, 0.05, 0.048]),
+            ball(head((0, 0.012, 0.012)), 1, (0.078, 0.095, 0.09), head.rot), ball(head((0, -0.02, -0.055)), 1, (0.06, 0.07, 0.055), head.rot)]
+    for s in (-1, 1):
+        core.append(tube([chest((0, 0.02, 0.27)), chest((s * 0.1, 0.02, 0.25)), chest((s * 0.185, 0.0, 0.215))], [0.05, 0.05, 0.05]))
+    base = fuse([core] + [limbs[k][0]['core'] for k in limbs], 'base', 0.005, smooth=6)
+    mid = [limbs[k][0]['mid'] for k in limbs]
+    mid += [ball(head((0, -0.06, -0.095)), 0.028, segs=16),                                     # chin
+            tube([head((-0.045, -0.08, 0.018)), head((0, -0.088, 0.022)), head((0.045, -0.08, 0.018))], 0.012, sides=12),       # brow
+            ball(head((0, 0.0, 0.078)), 1, (0.097, 0.108, 0.04), head.rot), ball(head((0, -0.105, 0.06)), 1, (0.07, 0.05, 0.012), head.rot)]   # cap and its peak
+    for s in (-1, 1):
+        mid.append(ball(head((s * 0.05, -0.06, -0.02)), 0.022, segs=16))                        # cheek bones
+        mid.append(ball(head((s * 0.077, 0.012, -0.012)), 1, (0.008, 0.014, 0.022), head.rot))  # ears
+    base = fuse([base, mid], 'mid', 0.0035, smooth=4)
+    fine = [limbs[k][0]['fine'] for k in limbs]
+    fine.append(tube([head((0, -0.085, 0.0)), head((0, -0.112, -0.03))], [0.011, 0.016], sides=12))                              # nose
+    fine.append(tube([chest((0.06, -0.115, 0.26)), chest((0.0, -0.125, 0.2)), chest((0.0, -0.135, -0.05))], 0.012, sides=10, ends=False))   # button flap
+    for s in (-1, 1):
+        fine.append(tube([chest((s * 0.04, -0.1, 0.3)), chest((s * 0.09, -0.09, 0.275)), chest((s * 0.12, -0.03, 0.27))], [0.014, 0.016, 0.012], sides=10))    # collar
+    skin = fuse([base, fine], 'hi-skin', 0.0024, smooth=2)
+    for s in (-1, 1):
+        dent(skin, head((s * 0.032, -0.088, 0.0)), 0.014, 0.006)                                # eye sockets
+        dent(skin, head((s * 0.018, -0.086, -0.064)), 0.014, 0.004)                             # mouth corners
+    dent(skin, head((0, -0.09, -0.062)), 0.016, 0.004)
+
+    def creases(p, n):                                                                          # cloth bunched at the joints and waist
+        x, y, z = p.T
+        ph = 2 * np.pi * z / 0.045 + 3.0 * np.sin(9 * x + 1) + 2.5 * np.sin(8 * y)
+        return 0.004 * np.sin(ph) * (np.exp(-((z - 0.52) / 0.09) ** 2) + np.exp(-((z - 1.0) / 0.07) ** 2) + 0.6 * np.exp(-((z - 0.2) / 0.08) ** 2))
+    push(skin, creases)
+    C.displace(skin, 0.003, 14, 7)
+    C.displace(skin, 0.0006, 90, 8)
+    at = skin.data.attributes.new('bone', 'FLOAT', 'POINT')                                      # unused here, but the shared kit expects it
+    eyes = [ball(head((s * 0.032, -0.079, 0.0)), 0.0048, segs=12) for s in (-1, 1)]
+    # what he carries and wears: the stick, a belt, the bandage
+    from props_g import wood_mat
+    gear = []
+
+    def wear(pair, mat, part='body'):
+        pair[0].data.materials.append(mat)
+        gear.append((pair[0], pair[1], part))
+    Wr = V(arms['arm-r'][3])
+    grip = Wr + unit(V(arms['arm-r'][4])) * 0.06
+    top, foot_ = grip - Z * 0.035, V((grip[0] - 0.02, grip[1] - 0.06, 0.0))
+    stick = [C.sweep('stick', [tuple(top), tuple(top * 0.5 + foot_ * 0.5 + V((0.006, 0, 0))), tuple(foot_)], lambda u: 0.016 - 0.004 * u, sd) for sd in (14, 6)]
+    knob = [C.uvsphere('knob', 0.024, tuple(top), (1, 1, 0.8), segs=sg, rings=rg) for sg, rg in ((16, 10), (6, 4))]
+    for o in knob:
+        C.apply_tf(o)
+    sh = C.join([stick[0], knob[0]], 'hi-stick')
+    C.displace(sh, 0.001, 50, 3)
+    wear([sh, C.join([stick[1], knob[1]], 'lo-stick')], wood_mat(name + '-stick', 3.0, grain=(1, 1, 0.05)), 'arm-r')
+    wear(ring((0, 0.03, 1.03), Z, 0.152, 0.012, band=2.0, oval=0.82), cloth_mat(name + '-belt'))
+    nb = C.NB(name + '-bandage')
+    co = nb.co(1)
+    b1 = nb.noise(co, 30, 4, 0.6)
+    bcol = nb.ramp(b1, [(0.3, (0.02, 0.018, 0.014)), (0.55, (0.04, 0.036, 0.028)), (0.8, (0.065, 0.06, 0.048))])
+    bcol = nb.mix(nb.mr(nb.noise(nb.co(1, loc=(2, 5, 1)), 9, 3, 0.5), 0.42, 0.56, 0, 1), bcol, (0.012, 0.0015, 0.001))        # soaked through
+    band = nb.finish(bcol, 0.95, nb.math('MULTIPLY', nb.wave(co, 300, 1.0, 'Z'), 0.0006), bump=2.0)
+    K_, A_ = V(legs['leg-l'][2]), V(legs['leg-l'][3])
+    for t in (0.25, 0.37, 0.49, 0.6):
+        c_ = K_ + (A_ - K_) * t
+        wear(ring(c_, unit(A_ - K_) + V((0.15 * math.sin(40 * t), 0, 0)), 0.071 - 0.012 * t, 0.012, band=2.4, res=(32, 8), lres=(8, 3)), band, 'leg-l')
+
+    def mats(fit):
+        flesh = [(fit(head((0, -0.03, -0.03))), 0.105), (fit(V(arms['arm-l'][3]) + unit(V(arms['arm-l'][4])) * 0.07), 0.1), (fit(grip), 0.1)]
+        cap_ = [(fit(head((0, -0.02, 0.095))), 0.11)]
+        return (worker_mat(name + '-suit', flesh, [(fit(p), r) for p, r in boots], cap_, seed=3.0),
+                horn_mat(name + '-nail', root=(0.012, 0.008, 0.006), mid=(0.02, 0.014, 0.01), tip=(0.03, 0.022, 0.016)), eye_mat(name + '-eye', (0.012, 0.012, 0.012)))
+    spine = [((0, 0.03, 0.96), 0.13), ((0.01, 0.03, 1.1), 0.13), (chest.o, 0.17), (neck[1], 0.05), (head.o, 0.1)]
+    assemble(name, (0.62, 0.46, 1.72), skin, limbs, [], eyes, mats, 14500, spine, gear)
+
+
+BUILD = {'hunter': hunter, 'lurker': lurker, 'worker': worker}
 
 if __name__ == '__main__':
     for nm in C.arg():

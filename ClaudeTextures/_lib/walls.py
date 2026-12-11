@@ -124,9 +124,11 @@ def _faces(rng, e, U, V, X, Y, sid, ns, size, seed, mortar, relief, bevel, slope
                 strata=strata, rng=rng, ns=ns)
 
 
-def stone_wall(size, seed, pal, mortar_col, moss, soot, damp, dust=0.05, grime=1.0, dark_share=0.3, **kw):
+def stone_wall(size, seed, pal, mortar_col, moss, soot, damp, dust=0.05, grime=1.0, dark_share=0.3, wseed=None, **kw):
     lx, ly = size
     f = masonry(size, seed, **kw)
+    if wseed is not None:        # same blocks, different colours and weathering (panel variants); None leaves the approved wall untouched
+        seed = wseed
     H, sid, Y, hi, prof = f['H'], f['sid'], f['Y'], f['hi'], f['prof']
     sh = H.shape
     rng = np.random.default_rng(seed + 10)
@@ -356,6 +358,22 @@ def crypt_wall():
     build_wall('crypt-wall', H, col, rough, size)
 
 
+def crypt_wall_variant(name, wseed):
+    """The dungeon wall again with the same stones in the same places (so every joint still meets
+    its neighbour) but different stone tints, stains, damp and moss. Within 4 cm of the panel
+    edge it is the original wall exactly, so variants and the original can be mixed freely."""
+    size = (1.0, 2.12)
+    pal = [(0.022, 0.024, 0.022), (0.036, 0.035, 0.03), (0.026, 0.03, 0.028), (0.042, 0.037, 0.029),
+           (0.019, 0.021, 0.022), (0.032, 0.028, 0.023)]
+    kw = dict(moss=0.95, soot=0.7, damp=0.85, course=(0.13, 0.24), length=(0.2, 0.4), mortar=0.0035, relief=0.013,
+              bevel=(0.003, 0.008), wobble=0.003)
+    H0, c0, r0 = stone_wall(size, 7, pal, (0.011, 0.0105, 0.0095), **kw)
+    H1, c1, r1 = stone_wall(size, 7, pal, (0.011, 0.0105, 0.0095), wseed=wseed, **kw)
+    X, Y = coords(size)
+    w = C.sstep(0.04, 0.16, np.minimum(X, size[0] - X))
+    build_wall(name, H0 * (1 - w) + H1 * w, c0 * (1 - w[..., None]) + c1 * w[..., None], r0 * (1 - w) + r1 * w, size)
+
+
 def crypt_floor():
     """Dungeon floor: big rough four-sided flags laid in loose rows, out of square and uneven, with
     narrow earth-packed joints. Grey and dark so it separates from the warmer walls."""
@@ -431,7 +449,8 @@ def castle_wall():
     build_wall('wall', H, col, rough, size)
 
 
-BUILD = {'crypt-wall': crypt_wall, 'crypt-floor': crypt_floor, 'floor': castle_floor, 'wall': castle_wall}
+BUILD = {'crypt-wall-b': lambda: crypt_wall_variant('crypt-wall-b', 107), 'crypt-wall-c': lambda: crypt_wall_variant('crypt-wall-c', 207),
+         'crypt-wall': crypt_wall, 'crypt-floor': crypt_floor, 'floor': castle_floor, 'wall': castle_wall}
 
 
 if __name__ == '__main__':

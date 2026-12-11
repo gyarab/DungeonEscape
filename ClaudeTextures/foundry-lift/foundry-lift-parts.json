@@ -1,0 +1,26 @@
+{
+ "frame": {
+  "file": "foundry-lift-frame.obj",
+  "pivot": [
+   0,
+   0,
+   0
+  ]
+ },
+ "platform": {
+  "file": "foundry-lift-platform.obj",
+  "pivot": [
+   0,
+   0.24,
+   0.04
+  ]
+ },
+ "crank": {
+  "file": "foundry-lift-crank.obj",
+  "pivot": [
+   0.47,
+   1.05,
+   -0.3
+  ]
+ }
+}

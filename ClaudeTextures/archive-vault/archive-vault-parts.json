@@ -1,0 +1,26 @@
+{
+ "body": {
+  "file": "archive-vault-body.obj",
+  "pivot": [
+   0,
+   0,
+   0
+  ]
+ },
+ "lid": {
+  "file": "archive-vault-lid.obj",
+  "pivot": [
+   0,
+   0.36,
+   -0.22
+  ]
+ },
+ "latch": {
+  "file": "archive-vault-latch.obj",
+  "pivot": [
+   0.045,
+   0.28,
+   0.24
+  ]
+ }
+}

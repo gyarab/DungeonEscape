@@ -140,6 +140,15 @@ agent against the references and fixed, but not yet seen by the user.
 | tower-wall | walls_c | built, two rounds, browser-checked; review pending | 1762 |
 | spiral-step, spiral-handrail, belfry-arch | props_k | built, browser-checked; review pending | 56 / 104 / 748 |
 | tower-bell, bell-rope, ladder-caged, hanging-metal | props_k | built, browser-checked; review pending | 414 / 184 / 312 / 406 |
+| field-log, archive-vault, archive-relay | props_l | built, browser-checked; review pending | 364 / 244 / 328 |
+| maintenance-cage, escape-hatch, observation-grille | props_l | built, browser-checked; review pending | 984 / 300 / 40 |
+| barricade, barricade-collapsed | props_l | built, browser-checked; review pending | 308 / 308 |
+| paper-sketch, paper-roster, paper-survey | props_l | built, two rounds, browser-checked; review pending | 96 each |
+| foundry-grating | walls_c | built, browser-checked; review pending | 1154 |
+| foundry-furnace, foundry-lift, transfer-gate | props_m | built, browser-checked; review pending | 268 / 420 / 504 |
+| puddle, bootprints, inspection-mirror | props_m | built, browser-checked; review pending | 80 / 112 / 228 |
+| worker | monsters | built, two rounds, browser-checked; review pending | 16048 |
+| crypt-wall-b, crypt-wall-c | walls | built, browser-checked mixed with crypt-wall; review pending | 1762 each |
 | hunter | monsters | detail and colour passes done at the user's request; verdict pending | 18086 |
 | lurker | monsters | same, with a stained sack over the head instead of a skull (pending) | 19110 |
 
@@ -168,6 +177,13 @@ Wall and floor generators (`_lib/walls.py`):
 - Floors are 45 mm thick (flat back face) so the game's exact fit does not stretch the relief.
 - Tile edges were measured: the difference across the seam equals the difference between
   neighbouring pixels inside the tile (colour and normal, both axes for floors, x for walls).
+
+Panel variants: `crypt_wall_variant()` in walls.py builds crypt-wall-b and crypt-wall-c with the
+same stones in the same places as the approved crypt-wall (so every joint meets its neighbour)
+but other tints, stains, damp and moss (`wseed` of `stone_wall`), blended back to the original
+within 4 cm of the panel edge. The three can be mixed panel by panel; the game has to pick one
+per panel. Preview: `?m=crypt-wall&mix=crypt-wall-b,crypt-wall-c`. The same trick will work for
+any `stone_wall` surface (cistern-wall, tower-wall); the brick `wall` and the cave need their own.
 
 Known limits, told to the user:
 - One 1 m panel repeated along a corridor can always be spotted when you look for it. A real cure
@@ -309,7 +325,26 @@ belfry-arch (pointed), spiral-step (tread and its slice of the centre post; twel
 bell with headstock swinging on the gudgeons, clapper), bell-rope (parts beam, rope), ladder-caged
 (1 m section with a safety hoop), hanging-metal (parts hook, load).
 
-Checklist entries not started: the campaign props and the Iron Foundry section.
+Campaign props (`_lib/props_l.py`): field-log (ledger open on a reading desk), archive-vault
+(parts body, lid, latch), archive-relay (knife switch; parts box, blade; pilot light emissive),
+maintenance-cage (parts cage, handle), escape-hatch (parts curb, lid), observation-grille (parts
+plate, cover), barricade and barricade-collapsed, and three evidence sheets that stand upright
+like the map: paper-sketch (charcoal strokes), paper-roster (ruled ledger), paper-survey
+(blueprint). `paper_mat()` draws marks but never writing.
+
+Iron Foundry set (`_lib/props_m.py`, floor in walls_c): foundry-grating (tiling floor),
+foundry-furnace (parts body, door; the fire is emissive), foundry-lift (parts frame, platform,
+crank), transfer-gate (parts frame, gate), puddle and bootprints (thin flat sheets),
+inspection-mirror (a pickup; the 'mirror' layer of `Metal` is as near a mirror as the game's
+material goes).
+
+The wounded worker (`worker()` in monsters.py) is built like the monsters: one fused skin, limbs
+marked as parts (body, arm-l, arm-r, leg-l, leg-r), 0.62 x 0.46 x 1.72 m. Boiler suit, flat cap
+and boots are one material with sphere masks for skin, leather and wool (`worker_mat`); the
+stick, belt and leg bandage are gear. The face is crude; it is meant to be read at 2 m.
+
+Every entry of MODEL_CHECKLIST.md now has a model. What is left is quality: the fresh-agent
+review of everything marked "review pending", then fixes.
 
 To do, in order:
 1. Get the user's verdict on the redesigned monsters and act on it.

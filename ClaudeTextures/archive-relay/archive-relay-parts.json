@@ -1,0 +1,18 @@
+{
+ "box": {
+  "file": "archive-relay-box.obj",
+  "pivot": [
+   0,
+   0,
+   0
+  ]
+ },
+ "blade": {
+  "file": "archive-relay-blade.obj",
+  "pivot": [
+   0,
+   0.1,
+   -0.04
+  ]
+ }
+}

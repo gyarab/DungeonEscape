@@ -1,0 +1,18 @@
+{
+ "plate": {
+  "file": "observation-grille-plate.obj",
+  "pivot": [
+   0,
+   0,
+   0
+  ]
+ },
+ "cover": {
+  "file": "observation-grille-cover.obj",
+  "pivot": [
+   0.12,
+   0.11,
+   0.013
+  ]
+ }
+}

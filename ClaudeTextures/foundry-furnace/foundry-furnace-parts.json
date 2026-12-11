@@ -1,0 +1,18 @@
+{
+ "body": {
+  "file": "foundry-furnace-body.obj",
+  "pivot": [
+   0,
+   0,
+   0
+  ]
+ },
+ "door": {
+  "file": "foundry-furnace-door.obj",
+  "pivot": [
+   -0.22,
+   0.66,
+   0.36
+  ]
+ }
+}

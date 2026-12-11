@@ -1,0 +1,18 @@
+{
+ "frame": {
+  "file": "transfer-gate-frame.obj",
+  "pivot": [
+   0,
+   0,
+   0
+  ]
+ },
+ "gate": {
+  "file": "transfer-gate-gate.obj",
+  "pivot": [
+   0,
+   0.012,
+   0
+  ]
+ }
+}

@@ -201,7 +201,28 @@ def tower_wall():
     W.build_wall('tower-wall', H - H.min(), col, rough, size)
 
 
-BUILD = {'tower-wall': tower_wall, 'crypt-ceiling': crypt_ceiling, 'castle-ceiling': castle_ceiling, 'cave-wall': cave_wall,
+def foundry_grating():
+    """Foundry floor: heavy iron grating over a black drain channel, wet, scaled with rust."""
+    size = (1.0, 1.0)
+    X, Y = W.coords(size)
+    fb = _fb(X.shape, size)
+    bar = C.sstep(0.0085, 0.006, wrapd(X, 0.04))                      # bearing bars, 25 to the metre
+    cross = C.sstep(0.007, 0.0045, wrapd(Y, 0.125))                   # cross rods, 8 to the metre
+    frame = np.maximum(C.sstep(0.03, 0.026, wrapd(X, 1.0)), C.sstep(0.03, 0.026, wrapd(Y, 1.0)))     # each panel in its own frame
+    top = np.maximum(np.maximum(bar, cross * 0.75), frame)
+    H = 0.024 * top + 0.0006 * fb(1.4, 30, 300, 1) * top
+    rust = C.sstep(-0.2, 1.2, fb(2.2, 3, 60, 2))[..., None]
+    iron = np.array((0.0045, 0.0045, 0.005)) * (1 - rust) + np.array((0.017, 0.0075, 0.0032)) * rust
+    iron = iron * (0.8 + 0.3 * C.sstep(-1, 1, fb(1.0, 60, 400, 3)))[..., None]
+    wear = (C.sstep(-0.3, 1.2, fb(2.6, 1, 6, 4)) * (top > 0.5))[..., None]                 # bright where boots polish it
+    iron = iron * (1 - 0.6 * wear) + np.array((0.02, 0.02, 0.022)) * 0.6 * wear
+    col = iron * top[..., None] + np.array((0.0006, 0.0006, 0.0007)) * (1 - top[..., None])
+    wet = C.sstep(0.6, 1.8, fb(2.6, 1.5, 12, 5))
+    rough = np.clip((0.75 - 0.35 * wear[..., 0] - 0.4 * wet) * top + 0.2 * (1 - top), 0.1, 1)
+    W.build_floor('foundry-grating', H, col, rough, size)
+
+
+BUILD = {'foundry-grating': foundry_grating, 'tower-wall': tower_wall, 'crypt-ceiling': crypt_ceiling, 'castle-ceiling': castle_ceiling, 'cave-wall': cave_wall,
          'cave-floor': lambda: _cave_flat('cave-floor', 75, False), 'cave-ceiling': lambda: _cave_flat('cave-ceiling', 79, True),
          'cistern-wall': cistern_wall, 'cistern-floor': cistern_floor}
 

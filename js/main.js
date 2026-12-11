@@ -81,9 +81,17 @@ class App {
     const model = progress.loadModel(`dungeon:${diff.id}:${seed}:L${s.layout ?? LATEST_LAYOUT}`);
     const unlocks = progress.unlocks();
     const m = modes;
+    // first visit: offer the tutorial until it is played or declined
+    const tut = progress.tutorial();
+    const offer = !tut.practice && !tut.declined ? el('div', { class: 'card tut-offer' },
+      el('p', {}, el('b', {}, 'New here? '), 'The tutorial walks you through every move in a safe little cellar, about three minutes.'),
+      el('div', { class: 'row' },
+        el('button', { class: 'primary', onclick: () => m.practice?.(this) }, 'Play the tutorial'),
+        el('button', { onclick: () => { const t = progress.tutorial(); t.declined = true; progress.setTutorial(t); this.title(); } }, 'No thanks'))) : null;
     this.screen(
       el('h1', {}, 'Dungeon Escape'),
       el('p', { class: 'sub' }, 'Find the gold key. Get back to the exit. The dungeon remembers how you run.'),
+      offer,
       el('div', { class: 'menu' },
         el('button', { class: 'primary', onclick: () => this.startStandard() }, 'Escape the dungeon', el('small', {}, `${diff.name} · attempt ${model.runs + 1} on this layout`)),
         el('button', { onclick: () => this.playSetup() }, 'Difficulty and loadout', el('small', {}, `${s.loadout.map(toolName).join(' + ')}`)),
@@ -95,7 +103,7 @@ class App {
         el('button', { onclick: () => m.extrasMenu?.(this) }, 'Contracts, expedition and more', el('small', {}, unlocks.rescue ? 'Rescue unlocked' : 'Contracts · Expedition · Co-op · Workshop')),
         el('button', { onclick: () => m.challengeImport?.(this) }, 'It Knows My Route', el('small', {}, 'Play a friend challenge code')),
         el('button', { onclick: () => m.evidence?.(this, 'menu') }, 'Evidence wall', el('small', {}, 'Notes, relics, habits, trap encounters')),
-        el('button', { onclick: () => this.howToPlay() }, 'How to play', el('small', {}, 'Controls and a practice tutorial')),
+        el('button', { onclick: () => this.howToPlay() }, 'How to play', el('small', {}, progress.tutorial().practice ? 'Controls and the tutorial' : 'Controls and a three-minute tutorial')),
         el('button', { onclick: () => this.settingsScreen('menu') }, 'Settings'),
         el('button', { onclick: () => this.recordsScreen() }, 'Records and achievements'),
       ),
@@ -140,7 +148,7 @@ class App {
       el('p', {}, 'Explore the maze, find the gold key, and return to the marked exit. The key wakes the creatures. Every escape and every capture teaches them your habits: the turns you take, where you hide, when you run.'),
       guideKeys(),
       el('div', { class: 'row' },
-        el('button', { class: 'primary', onclick: () => modes.practice?.(this) }, 'Practice tutorial', el('small', {}, t.practice ? 'Completed: replay it any time' : 'A safe walkthrough of every action')),
+        el('button', { class: 'primary', onclick: () => modes.practice?.(this) }, 'Tutorial', el('small', {}, t.practice ? 'Completed: replay it any time' : 'A guided, safe walkthrough of every move')),
         el('button', { onclick: () => this.title() }, 'Back')),
     );
   }
@@ -277,6 +285,7 @@ class App {
       el('h2', {}, 'Paused'),
       el('div', { class: 'menu' },
         el('button', { class: 'primary', onclick: () => this.resume() }, 'Resume'),
+        ...(this.run?.pauseExtra?.(this) ?? []),
         el('button', { onclick: () => this.settingsScreen('pause') }, 'Settings'),
         el('button', { onclick: () => { $('#guide').hidden = false; $('#guide').innerHTML = ''; $('#guide').append(el('h2', {}, 'Controls'), guideKeys(), el('button', { onclick: () => { $('#guide').hidden = true; } }, 'Close')); } }, 'Controls guide'),
         el('button', { onclick: () => modes.evidence?.(this, 'pause') }, 'Evidence wall'),
@@ -517,6 +526,7 @@ class App {
   }
   endRunCleanup(stopAudio = true) {
     this.input.setActive(false);
+    this.run?.cleanup?.(this);
     if (this.world.split) { this.world.endSplit(); this.input.operatorKeys = false; this.input.onOperator = null; }
     this.showHud(false);
     if (stopAudio) this.audio.stopAll(); else { this.audio.stopLoop('danger'); this.audio.stopLoop('flame'); this.audio.stopLoop('pump'); }

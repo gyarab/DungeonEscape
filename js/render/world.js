@@ -727,7 +727,30 @@ export class World {
     if (ev.type === 'power') this.currentTheme = null;   // re-apply lighting with the power on
   }
 
+  // tutorial beacon (UX-003): a soft light column marking where to go next; null removes it
+  setBeacon(level, cell) {
+    if (this.beacon) { this.beacon.parent?.remove(this.beacon); this.beacon.traverse(o => { o.geometry?.dispose?.(); o.material?.dispose?.(); }); this.beacon = null; }
+    if (cell == null || cell < 0 || !level) return;
+    const c = level.center(cell), g = new THREE.Group();
+    const glow = new THREE.MeshBasicMaterial({ color: 0xffd27a, transparent: true, opacity: 0.16, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+    const column = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 2.0, 24, 1, true), glow);
+    column.position.y = 1.0; g.add(column);
+    const ring = new THREE.Mesh(new THREE.RingGeometry(0.26, 0.42, 36).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xffd27a, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false }));
+    ring.position.y = 0.03; g.add(ring);
+    g.userData = { column, ring };   // no light: adding one recompiles every shader
+    const parent = this.floors[c.f];
+    g.position.set(c.x, parent ? 0 : c.f * FLOOR_H, c.z);   // floor groups already sit at their height
+    (parent ?? this.root).add(g);
+    this.beacon = g;
+  }
+  pulseBeacon(t) {
+    const b = this.beacon?.userData; if (!b) return;
+    const k = 0.5 + 0.5 * Math.sin(t * 3);
+    b.column.material.opacity = 0.1 + 0.12 * k; b.ring.material.opacity = 0.35 + 0.35 * k;
+    b.ring.scale.setScalar(1 + 0.15 * k);
+  }
   clear() {
+    this.setBeacon(null, null);
     if (this.root) {
       this.scene.remove(this.root);
       this.root.traverse(o => { if (o.isInstancedMesh) o.dispose(); if (o.geometry && !o.userData.shared) o.geometry.dispose?.(); });

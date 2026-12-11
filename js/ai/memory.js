@@ -4,6 +4,8 @@
 // the key, plus per-cell visit counts, hiding preferences and time per region.
 // Pure data and arithmetic: no machine-learning dependency, runs in Node and the browser.
 
+import { trainTraps } from "./traps.js";
+
 export const DEFAULT_LEARNING = { rate: 1.0, retention: 0.82, perRunCap: 3, alpha: 0.35 };
 
 export function emptyModel(mapKey) {
@@ -58,6 +60,7 @@ export function odds(model, level, prev, cell, phase = 'explore', alpha = DEFAUL
 export function train(model, level, run, opts = {}) {
   const o = { ...DEFAULT_LEARNING, ...opts };
   trainSite(model, run.site);
+  trainTraps(model, run.traps, run.outcome);
   const rate = Math.max(0, o.rate), keep = Math.min(0.999, Math.max(0, o.retention));
   const keepUnreached = 1 - (1 - keep) / 4;
   const seen = decisionsFromTrail(level, run.trail, run.keyTime ?? Infinity);

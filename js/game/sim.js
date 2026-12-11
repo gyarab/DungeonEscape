@@ -9,6 +9,7 @@ import { odds, hotspots, emptyModel, scoreTrail, isDecision } from '../ai/memory
 import { Recorder } from './recorder.js';
 import { features } from './features.js';
 import './sidefeatures.js';
+import { considerTraps, trapTells, imitations } from '../ai/traps.js';
 
 export const PLAYER = {
   radius: 0.24, walk: 2.15, sprint: 3.75, sneak: 1.15, eye: 1.48,
@@ -165,6 +166,8 @@ export class Sim {
     this.feature.update?.(dt);
 
     for (const cr of this.creatures) cr.update(dt, this);
+    trapTells(this, dt);
+    imitations(this, dt);
     this.checkCaptures();
     this.updatePrints(dt);
     this.recordFrame(dt);
@@ -729,7 +732,13 @@ export class Sim {
   onCreatureState(cr, prev, state, reason) {
     this.rec.event(this.t, { kind: 'state', creature: cr.kind, id: cr.id, state, reason, x: cr.x, z: cr.z, f: cr.f });
     if (state === 'ambush' || state === 'stakeout') {
-      this.emitSound(cr.kind === 'hunter' ? 'hunter_intercept' : 'lurker_intercept', cr, { caption: `${cr.name} moves off to cut you off` });
+      const near = cr.f === this.player.f && Math.hypot(cr.x - this.player.x, cr.z - this.player.z) < 14;
+      // CAM-001: a trained creature taking an intercept imitates retreating steps; the tell is a dragging hitch
+      if (state === 'ambush' && near && (this.startModel.runs ?? 0) >= 3 && (this.startModel.traps?.retreat ?? 1) > 0.4) {
+        this.emitSound('stalker_retreat', cr, { caption: 'Footsteps hurry away from you… but one step drags, then stops' });
+        (this.flags.traps ??= []).push({ kind: 'retreat', creature: cr.kind, t: this.t, spot: cr.plan?.spot ?? -1, caught: false });
+        cr.trap = 'retreat';
+      } else this.emitSound(cr.kind === 'hunter' ? 'hunter_intercept' : 'lurker_intercept', cr, { caption: `${cr.name} moves off to cut you off` });
     }
   }
   onCreatureCell(cr) {
@@ -809,7 +818,7 @@ export class Sim {
   // ---------------- planning ----------------
   considerPlan(cr, force = false) {
     if (!this.keyTaken && !force && !this.level.meta.planBeforeKey) return false;
-    const trap = this.feature.considerTrap?.(cr);
+    const trap = this.feature.considerTrap?.(cr) || considerTraps(this, cr);
     if (trap) return true;
     const model = this.startModel;
     if ((model.runs ?? 0) < 1) return false;
@@ -898,6 +907,7 @@ export class Sim {
   }
   capture(cr, why) {
     this.rec.event(this.t, { kind: 'capture', creature: cr.kind, x: cr.x, z: cr.z, f: cr.f, weight: 3 });
+    if (cr.trap) for (const t of this.flags.traps ?? []) if (t.creature === cr.kind && t.kind === cr.trap) t.caught = true;
     if (!this.options.captures) {
       // captures disabled (bot harness): the contact is recorded and the hunt goes on
       this.stats.contacts++;
@@ -939,6 +949,7 @@ export class Sim {
       trail: this.rec.trail, keyTime: this.keyTaken ? this.keyTime : Infinity,
       hides: this.rec.hides, regions: this.rec.regions, outcome: this.outcome,
       habits: this.habits(),
+      traps: this.flags.traps ?? [],
       site: { map: this.level.meta.map, escaped: this.outcome === 'escape', ladderEscape: Boolean(this.flags.ladderEscape), bluffUsed: Boolean(this.flags.bluffUsed) },
     };
   }
@@ -951,6 +962,8 @@ export class Sim {
       gear: Math.min(1, ((this.stats.items.decoy ?? 0) + (this.stats.items.wedge ?? 0)) / 2),
       saving: (this.stats.items.decoy ?? 0) + (this.stats.items.wedge ?? 0) === 0 ? 1 : 0,
       sprintShare: Math.min(1, this.stats.sprintTime / total),
+      decoyUse: Math.min(1, (this.stats.items.decoy ?? 0) / 1),
+      wedgeUse: Math.min(1, (this.stats.items.wedge ?? 0) / 1),
     };
   }
   doubleBacks() {

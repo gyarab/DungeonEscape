@@ -3,7 +3,7 @@
 // no approved recording yet, so a newly approved sound plays without code changes.
 // Positional cues keep distance falloff and stereo pan; sounds from another floor are muffled.
 
-const ALIASES = { tower_bell: ['tower_bell_deeper', 'tower_bell'], pickup_bronze_key: ['pickup_key'], monster_step_water: ['monster_step_water', 'step_water'] };
+const ALIASES = { claw_scratch: ['claw_scratch', 'locker_check'], tower_bell: ['tower_bell_deeper', 'tower_bell'], pickup_bronze_key: ['pickup_key'], monster_step_water: ['monster_step_water', 'step_water'] };
 const MAP_BEDS = { dungeon: null, service: 'ambience_service_off', cistern: 'ambience_cistern', tower: 'ambience_tower', foundry: 'ambience_service_on' };
 const THEME_BEDS = { 'castle-cellar': 'ambience_cellar', 'underground-shrine': 'ambience_cave', dungeon: 'ambience_dungeon', catacombs: 'ambience_dungeon', 'sacrificial-hall': 'ambience_dungeon', 'ritual-cave': 'ambience_cave', 'castle-crypt': 'ambience_cellar', 'ashen-catacombs': 'ambience_cave' };
 

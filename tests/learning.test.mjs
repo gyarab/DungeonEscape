@@ -84,3 +84,37 @@ test('QA-008: the hiding bot builds a hiding preference that leads to checks', (
   ok(s.hidePref > 1, `hide preference learned (${s.hidePref})`);
   ok(s.checkedOccupied.slice(1).some(n => n > 0), `occupied spot checked on a later attempt (${s.checkedOccupied})`);
 });
+
+test('CAM-001 CAM-002: habit traps with tells, finite holds, weight loss when behaviour changes, and imitations without lure events', async () => {
+  const { trainTraps, TRAP } = await import('../js/ai/traps.js');
+  const L = generateDungeon({ seed: seeds[0], difficulty: 'dark' });
+  const m = emptyModel(L.meta.mapKey);
+  m.runs = 4;
+  const fav = L.hides[0];
+  m.hides[fav.index] = 5;
+  m.habits.decoyUse = 0.9;
+  const sim = new Sim({ level: L, model: m, options: { creatures: ['hunter'], captures: false } });
+  const c = L.center(fav.entrance);
+  Object.assign(sim.player, { x: c.x, z: c.z, f: c.f, cell: fav.entrance });
+  const cr = sim.creatures[0]; cr.wake(sim);
+  ok(sim.considerPlan(cr, true), 'a trap starts');
+  eq(cr.state, 'stakeout'); eq(cr.trap, 'locker');
+  ok(cr.hold <= TRAP.hold, 'finite hold');
+  // move the player out of reach so the creature settles, then listen for tells
+  const far = L.walkableCells().find(id => L.xyf(id)[2] === c.f && Math.abs(L.xyf(id)[0] - L.xyf(fav.entrance)[0]) + Math.abs(L.xyf(id)[1] - L.xyf(fav.entrance)[1]) > 7 && Math.abs(L.xyf(id)[0] - L.xyf(fav.entrance)[0]) + Math.abs(L.xyf(id)[1] - L.xyf(fav.entrance)[1]) < 11);
+  const fc = L.center(far); Object.assign(sim.player, { x: fc.x, z: fc.z, cell: far, frozen: true });
+  let tell = false, imit = false, lured = false;
+  for (let i = 0; i < 1600; i++) {
+    sim.update(0.05, { pressed: new Set() });
+    for (const e of sim.out) { if (e.type === 'sound' && /usual hiding place/.test(e.caption ?? '')) tell = true; if (e.type === 'sound' && e.id === 'imitation_decoy') imit = true; }
+    if (sim.freshNoises.some(n => n.kind === 'decoy')) lured = true;
+    sim.out.length = 0;
+  }
+  ok(tell, 'audible tell near the locker');
+  ok(imit, 'imitation decoy played');
+  ok(!lured, 'imitations make no lure event');
+  ok(cr.state !== 'stakeout', 'commitment ended');
+  const m2 = { traps: {} };
+  trainTraps(m2, [{ kind: 'locker', caught: false }], 'escape');
+  ok(m2.traps.locker < 1, 'escaping past a trap lowers its weight');
+});

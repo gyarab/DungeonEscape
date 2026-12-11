@@ -276,7 +276,14 @@ export class Creature {
   }
 
   doAmbush(dt, sim) {
-    if (this.path.length) { this.move(dt, sim); this.hold -= dt; if (this.hold < -PLAN.holdMax) this.endAmbush(sim, 'took too long'); return; }
+    if (this.path.length) {
+      this.move(dt, sim);
+      // an intercept's hold runs from the start (it is timed against the explorer); a stakeout's from arrival
+      if (this.state === 'ambush') this.hold -= dt; else this.travel = (this.travel ?? 0) + dt;
+      if (this.hold < -PLAN.holdMax || this.travel > 45) { this.travel = 0; this.endAmbush(sim, 'took too long'); }
+      return;
+    }
+    this.travel = 0;
     if (!this.settled) { this.settled = true; sim.onAmbushSettled(this); }
     this.hold -= dt;
     // face back toward the turn the explorer will come round

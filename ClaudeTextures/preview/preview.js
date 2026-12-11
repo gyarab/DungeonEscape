@@ -52,7 +52,7 @@ const placement={
   worker:[.62,1.72,.46],
   'plant-column':[.3,2.07,.3],'plant-truss':[1.041,.38,.074],'plant-rail':[1.0,1.016,.031],'plant-pipe':[.997,.34,.313],'plant-riser':[.27,2.07,.531],
   'plant-vessel':[.406,.964,.479],'plant-tank':[.999,.888,.56],'plant-console':[.8,1.09,.47],'plant-generator':[.94,1.045,.69],'plant-reactor':[.94,2.07,.86],
-  'plant-warhead':[.997,.55,.47],'plant-drum':[.594,.876,.594],'plant-hazard-sign':[.3,.3,.005],'plant-striplight':[1.0,.07,.13],'plant-pipe-bundle':[.46,2.07,.172],'plant-catwalk':[1.0,1.416,.801],'plant-cable-tray':[1.0,.17,.289],'plant-duct':[1.0,.25,.356],'plant-ceiling':[.997,.045,.997],'service-ceiling':[.997,.045,.997],'foundry-ceiling':[.997,.045,.997],'foundry-wall':[.997,2.12,.075,Math.PI/2],'foundry-wall-b':[.997,2.12,.075,Math.PI/2],
+  'plant-warhead':[.997,.55,.47],'plant-drum':[.594,.876,.594],'plant-hazard-sign':[.3,.3,.005],'plant-striplight':[1.0,.07,.13],'plant-pipe-bundle':[.46,2.07,.172],'plant-catwalk':[1.0,1.416,.801],'plant-cable-tray':[1.0,.17,.289],'plant-duct':[1.0,.25,.356],'plant-ceiling':[.997,.045,.997],'service-ceiling':[.997,.045,.997],'foundry-crank':[.57,1.04,.48],'foundry-ceiling':[.997,.045,.997],'foundry-wall':[.997,2.12,.075,Math.PI/2],'foundry-wall-b':[.997,2.12,.075,Math.PI/2],
   'plant-door':[.93,2.07,.181],'plant-wardrobe':[.882,1.96,.525],'plant-portal':[.95,2.07,.24],'plant-table':[.68,.805,.57],'plant-chair':[.434,.906,.456],
   'plant-box':[.529,.36,.432],'plant-key':[.105,.169,.034],'plant-lamp':[.15,.3,.149],'plant-wall-strip':[.62,.2,.1],'plant-helmet':[.268,.146,.33],'plant-flask':[.119,.274,.082],
   'plant-toolbox':[.42,.253,.2],'plant-extinguisher':[.178,.606,.202],'plant-geiger':[.2,.171,.13],

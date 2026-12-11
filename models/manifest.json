@@ -1,6 +1,6 @@
 {
  "generated": "tools/sync-assets.mjs",
- "version": "e6c4d1d7de",
+ "version": "4425e82de3",
  "models": {
   "archive-relay": {
    "source": "ClaudeTextures/archive-relay/",
@@ -1113,7 +1113,7 @@
   },
   "foundry-ceiling": {
    "source": "ClaudeTextures/foundry-ceiling/",
-   "use": "scenery",
+   "use": "Iron Foundry ceiling",
    "state": "built without Blender (numpy maps, grid mesh), checked in the game; not reviewed",
    "script": "procedural",
    "license": "Owner's original work (ClaudeTextures), public",
@@ -1134,6 +1134,31 @@
     "roughness": "foundry-ceiling-roughness.webp"
    },
    "triangles": 1162,
+   "parts": []
+  },
+  "foundry-crank": {
+   "source": "ClaudeTextures/foundry-crank/",
+   "use": "scenery",
+   "state": "built without Blender (primitives: base plate, column, gear drum, spoked handwheel), checked in the game; not reviewed",
+   "script": "procedural",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "96c5b435bc",
+   "placement": [
+    0.57,
+    1.04,
+    0.48
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "foundry-crank.bin",
+    "color": "foundry-crank-color.webp",
+    "normal": "foundry-crank-normal.webp",
+    "roughness": "foundry-crank-roughness.webp"
+   },
+   "triangles": 932,
    "parts": []
   },
   "foundry-furnace": {
@@ -1221,7 +1246,7 @@
   },
   "foundry-wall": {
    "source": "ClaudeTextures/foundry-wall/",
-   "use": "scenery",
+   "use": "Iron Foundry walls",
    "state": "built without Blender (numpy maps, grid mesh), checked in the game; not reviewed",
    "script": "procedural",
    "license": "Owner's original work (ClaudeTextures), public",
@@ -1247,7 +1272,7 @@
   },
   "foundry-wall-b": {
    "source": "ClaudeTextures/foundry-wall-b/",
-   "use": "scenery",
+   "use": "Iron Foundry walls (variant)",
    "state": "built without Blender (numpy maps, grid mesh), checked in the game; not reviewed",
    "script": "procedural",
    "license": "Owner's original work (ClaudeTextures), public",
@@ -3084,7 +3109,7 @@
   },
   "service-ceiling": {
    "source": "ClaudeTextures/service-ceiling/",
-   "use": "scenery",
+   "use": "Service Wing ceiling",
    "state": "built without Blender (numpy maps, grid mesh), checked in the game; not reviewed",
    "script": "procedural",
    "license": "Owner's original work (ClaudeTextures), public",

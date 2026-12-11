@@ -164,7 +164,7 @@ Every model slot the game uses, grouped by theme. **shipped** = finished in `Cla
 | `foundry-furnace` | furnace | shipped |
 | `foundry-lift` | exit lift | shipped |
 | `bootprints` | wet bootprints | shipped |
-| `foundry-crank` | lift crank (wanted) | missing |
+| `foundry-crank` | lift crank | shipped (procedural) |
 | `foundry-wall`, `foundry-wall-b` | wall panels | shipped (procedural) |
 | `foundry-ceiling` | ceiling tile | shipped (procedural) |
 

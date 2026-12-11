@@ -84,6 +84,7 @@ def write_obj(name, verts, uvs, norms, faces):
     lines += [f"vt {u:.6f} {v:.6f}" for u, v in uvs]
     lines += [f"vn {x:.4f} {y:.4f} {z:.4f}" for x, y, z in norms]
     lines += ["s 1"] + ["f " + " ".join(f"{a}/{b}/{c}" for a, b, c in f) for f in faces]
+    (ROOT / name).mkdir(exist_ok=True)
     (ROOT / name / f"{name}.obj").write_text("\n".join(lines) + "\n")
 
 
@@ -261,8 +262,125 @@ def foundry_wall(variant=""):
     return panel_mesh(name, h, 0.012, "wall", grid=32)
 
 
+# ---------- props from primitives ----------
+class Mesh:
+    def __init__(self):
+        self.V, self.U, self.N, self.F = [], [], [], []
+
+    def _uv(self, p, n):
+        # box-style projection in metres (the maps are noise, so any steady projection reads)
+        a = np.abs(n)
+        if a[1] >= a[0] and a[1] >= a[2]:
+            return (p[0] * 1.6 % 1.0, p[2] * 1.6 % 1.0)
+        if a[0] >= a[2]:
+            return (p[2] * 1.6 % 1.0, p[1] * 1.6 % 1.0)
+        return (p[0] * 1.6 % 1.0, p[1] * 1.6 % 1.0)
+
+    def tri_strip(self, rings, normals):
+        """rings: list of point lists (same length, closed loops); quads between consecutive rings."""
+        base = []
+        for ring, nr in zip(rings, normals):
+            idx = []
+            for p, n in zip(ring, nr):
+                n = np.asarray(n, float); n = n / (np.linalg.norm(n) + 1e-9)
+                self.V.append(tuple(p)); self.N.append(tuple(n)); self.U.append(self._uv(np.asarray(p), n))
+                idx.append(len(self.V))
+            base.append(idx)
+        for r in range(len(base) - 1):
+            a, b = base[r], base[r + 1]
+            k = len(a)
+            for i in range(k):
+                j = (i + 1) % k
+                self.F.append([(a[i],) * 3, (a[j],) * 3, (b[j],) * 3, (b[i],) * 3])
+
+    def box(self, c, size):
+        c, h = np.asarray(c, float), np.asarray(size, float) / 2
+        faces = [((1, 0, 0), (0, 1, 0), (0, 0, 1)), ((-1, 0, 0), (0, 0, 1), (0, 1, 0)),
+                 ((0, 1, 0), (0, 0, 1), (1, 0, 0)), ((0, -1, 0), (1, 0, 0), (0, 0, 1)),
+                 ((0, 0, 1), (1, 0, 0), (0, 1, 0)), ((0, 0, -1), (0, 1, 0), (1, 0, 0))]
+        for n, a, b in faces:
+            n, a, b = map(np.array, (n, a, b))
+            ctr = c + n * h
+            quad = [ctr + (-a - b) * h, ctr + (a - b) * h, ctr + (a + b) * h, ctr + (-a + b) * h]
+            idx = []
+            for p in quad:
+                self.V.append(tuple(p)); self.N.append(tuple(n)); self.U.append(self._uv(p, n)); idx.append(len(self.V))
+            self.F.append([(i,) * 3 for i in idx])
+
+    def cylinder(self, c, axis, r, length, seg=16, caps=True):
+        c, axis = np.asarray(c, float), np.asarray(axis, float) / np.linalg.norm(axis)
+        u = np.cross(axis, [0, 1, 0] if abs(axis[1]) < 0.9 else [1, 0, 0]); u /= np.linalg.norm(u)
+        v = np.cross(axis, u)
+        ang = np.linspace(0, 2 * np.pi, seg, endpoint=False)
+        dirs = [np.cos(t) * u + np.sin(t) * v for t in ang]
+        a, b = c - axis * length / 2, c + axis * length / 2
+        self.tri_strip([[a + d * r for d in dirs], [b + d * r for d in dirs]], [dirs, dirs])
+        if caps:
+            for end, n in ((a, -axis), (b, axis)):
+                ring = [end + d * r for d in dirs]
+                if n is axis:
+                    ring = ring[::-1]
+                idx = []
+                for p in ring:
+                    self.V.append(tuple(p)); self.N.append(tuple(n)); self.U.append(self._uv(p, n)); idx.append(len(self.V))
+                self.F.append([(i,) * 3 for i in idx[::-1]])
+
+    def torus(self, c, axis, R, r, seg=32, tube=8):
+        c, axis = np.asarray(c, float), np.asarray(axis, float) / np.linalg.norm(axis)
+        u = np.cross(axis, [0, 1, 0] if abs(axis[1]) < 0.9 else [1, 0, 0]); u /= np.linalg.norm(u)
+        v = np.cross(axis, u)
+        rings, norms = [], []
+        for t in np.linspace(0, 2 * np.pi, seg + 1):
+            d = np.cos(t) * u + np.sin(t) * v
+            ctr = c + d * R
+            ring, nr = [], []
+            for q in np.linspace(0, 2 * np.pi, tube, endpoint=False):
+                n = np.cos(q) * d + np.sin(q) * axis
+                ring.append(ctr + n * r); nr.append(n)
+            rings.append(ring); norms.append(nr)
+        self.tri_strip(rings, norms)
+
+    def write(self, name):
+        write_obj(name, self.V, self.U, self.N, self.F)
+        return sum(len(f) - 2 for f in self.F)
+
+
+def foundry_crank():
+    """A cast-iron lift winch: base plate, column, gear drum, and a spoked handwheel with a grip."""
+    rng = np.random.default_rng(101)
+    m = Mesh()
+    m.box((0, 0.02, 0), (0.42, 0.04, 0.34))                      # base plate
+    for x in (-0.16, 0.16):
+        for z in (-0.12, 0.12):
+            m.cylinder((x, 0.05, z), (0, 1, 0), 0.018, 0.02, seg=8)   # bolt heads
+    m.cylinder((0, 0.42, 0), (0, 1, 0), 0.06, 0.74, seg=14)       # column
+    m.cylinder((0, 0.8, 0), (1, 0, 0), 0.12, 0.2, seg=20)         # gear drum, axle along x
+    m.cylinder((0, 0.8, 0), (1, 0, 0), 0.03, 0.46, seg=10)        # axle
+    wx = 0.22                                                      # handwheel on the +x end
+    m.torus((wx, 0.8, 0), (1, 0, 0), 0.22, 0.018, seg=32, tube=8)
+    m.cylinder((wx, 0.8, 0), (1, 0, 0), 0.045, 0.05, seg=12)      # hub
+    for k in range(5):
+        t = k * 2 * np.pi / 5
+        d = np.array([0, np.cos(t), np.sin(t)])
+        m.cylinder(np.array([wx, 0.8, 0]) + d * 0.11, d, 0.012, 0.2, seg=6, caps=False)
+    grip = np.array([wx, 0.8, 0]) + np.array([0, np.cos(1.0), np.sin(1.0)]) * 0.22
+    m.cylinder(grip + np.array([0.06, 0, 0]), (1, 0, 0), 0.016, 0.12, seg=8)   # grip handle
+    tris = m.write("foundry-crank")
+    # maps: cast iron, rubbed bright where hands go, rust and soot in the hollows
+    face = fbm(rng, base=6, octaves=5)
+    pits = smooth(fbm(rng, base=40, octaves=2), 0.7, 0.85)
+    rust = smooth(fbm(rng, base=5, octaves=5), 0.6, 0.75)
+    h = 0.5 + 0.2 * (face - 0.5) - 0.3 * pits
+    iron = np.array([0.17, 0.16, 0.15]) * (0.8 + 0.5 * face[..., None])
+    col = iron * (1 - rust[..., None]) + np.array([0.33, 0.17, 0.08]) * rust[..., None]
+    col *= (1 - 0.4 * pits[..., None])
+    rough = 0.55 + 0.3 * rust + 0.1 * pits
+    save("foundry-crank", col, h, rough, 6)
+    return tris
+
+
 BUILD = {"service-ceiling": service_ceiling, "foundry-ceiling": foundry_ceiling,
-         "foundry-wall": lambda: foundry_wall(), "foundry-wall-b": lambda: foundry_wall("-b")}
+         "foundry-wall": lambda: foundry_wall(), "foundry-wall-b": lambda: foundry_wall("-b"), "foundry-crank": foundry_crank}
 
 if __name__ == "__main__":
     for name in sys.argv[1:] or BUILD:

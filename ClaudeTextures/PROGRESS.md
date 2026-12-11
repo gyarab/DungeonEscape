@@ -154,6 +154,7 @@ agent against the references and fixed, but not yet seen by the user.
 | cave-wall-b | walls_c | built, browser-checked mixed with cave-wall; review pending | 1762 |
 | plant-wall, plant-wall-b, plant-floor, plant-ceiling | walls_b | reviewed 2026-12-11, fixes applied | 1762 / 1762 / 1154 / 1154 |
 | service-ceiling, foundry-ceiling, foundry-wall, foundry-wall-b | procedural | built without Blender (numpy maps, grid mesh), checked in the game; not reviewed | 1162 / 1162 / 2058 / 2058 |
+| foundry-crank | procedural | built without Blender (primitives: base plate, column, gear drum, spoked handwheel), checked in the game; not reviewed | 932 |
 | plant-column, plant-truss, plant-rail, plant-striplight, plant-hazard-sign | props_n | reviewed 2026-12-11, fixes applied | 60 / 120 / 92 / 68 / 12 |
 | plant-pipe, plant-riser, plant-vessel, plant-tank | props_n | reviewed 2026-12-11, fixes applied | 408 / 684 / 508 / 460 |
 | plant-console, plant-generator, plant-reactor, plant-warhead, plant-drum | props_n | reviewed 2026-12-11, fixes applied | 344 / 536 / 760 / 544 / 396 |
@@ -571,6 +572,7 @@ Procedural panels (2026-12-11, after the Blender agent stopped): `_lib/procedura
 service-ceiling (board-formed concrete: six shuttering boards, tie holes, damp patches, a hairline
 crack), foundry-ceiling (four riveted iron deck plates, soot, rust), foundry-wall and foundry-wall-b
 (firebrick in running bond on a bolted cast-iron skirting, soot rising to the top; B adds an iron tie
-strap and a scorch bloom). No Blender: the maps are painted in numpy (tileable value noise, height
+strap and a scorch bloom), and foundry-crank (cast-iron lift winch: bolted base plate, column, gear
+drum on an axle, a five-spoked handwheel with a grip, built from cylinders, boxes and a torus). No Blender: the maps are painted in numpy (tileable value noise, height
 field to a tangent-space normal map) and the mesh is a grid displaced by the height field, with the
 same bounds, facing and UV layout as the Blender panels. Run `python3 _lib/procedural.py [name]`.

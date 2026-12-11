@@ -21,7 +21,7 @@ const FIXTURES = {
   pump: { model: 'cistern-pump', size: [0.8, 1.2, 0.8], color: 0x4a3a2a },
   bell: { model: 'tower-bell', hang: true, shape: 'cyl', open: true, size: [0.9, 0.8, 0.9], color: 0x8a6a2a, metal: 0.9, rough: 0.35 },
   cage: { model: 'maintenance-cage', size: [0.7, 1.2, 0.7], color: 0x3a3530, bars: true, metal: 0.6 },
-  crank: { model: 'foundry-lift', size: [0.4, 1.0, 0.4], color: 0x50463a },
+  crank: { model: 'foundry-crank', size: [0.57, 1.04, 0.48], color: 0x50463a },
   vault: { model: 'archive-vault', wall: true, size: [0.8, 1.4, 0.3], color: 0x403a34, bars: true },
   relay: { model: 'archive-relay', wall: true, y: 0.6, size: [0.5, 0.8, 0.3], color: 0x34383c, light: 0x5080ff, glow: 0x203060 },
   grille: { model: 'observation-grille', wall: true, y: 1.2, size: [0.5, 0.35, 0.06], color: 0x2c2c2c, bars: true, metal: 0.7 },

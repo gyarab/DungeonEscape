@@ -10,6 +10,17 @@ import { astar } from '../core/pathfind.js';
 const DIRS = [[1, 0], [0, 1], [-1, 0], [0, -1]];
 const yawTo = (ax, az, bx, bz) => Math.atan2(-(bx - ax), -(bz - az));
 
+// a wall camera hangs at the back of its cell and looks down the longest open corridor
+export function aimCamera(L, [x, y, f]) {
+  let best = null;
+  for (const [dx, dy] of DIRS) {
+    let n = 0;
+    while (n < 20 && L.walkable(L.id(x + dx * (n + 1), y + dy * (n + 1), f))) n++;
+    if (!best || n > best.n) best = { n, dx, dy };
+  }
+  return [x - best.dx * 0.4, y - best.dy * 0.4, f, Math.atan2(-best.dx, -best.dy)];
+}
+
 function common(sim, extra = {}) {
   const def = sim.level.meta.def ?? {};
   const site = sim.level.meta.site ?? {};
@@ -92,8 +103,9 @@ registerFeatures('service', sim => {
   sim.flags.power = false; sim.flags.circuit = null; sim.flags.feed = 0;
   const shutters = [];
   for (let id = 0; id < L.size; id++) if (L.type[id] === T.SHUTTER) shutters.push(id);
+  const aimed = def.cameras.map(c => aimCamera(L, c));
   const feedView = i => {
-    const [x, y, f, yaw] = def.cameras[i % def.cameras.length];
+    const [x, y, f, yaw] = aimed[i % aimed.length];
     return { x: x + 0.5, z: y + 0.5, y: 1.95, yaw, pitch: -0.35, f, label: `Camera ${i % def.cameras.length + 1} of ${def.cameras.length} — E: next feed / step back`, camera: true };
   };
   return common(sim, {
@@ -431,5 +443,53 @@ registerFeatures('rescue', sim => {
         }
       }
     },
+  });
+});
+
+// ---------------- two-player operator mission (FND-004) ----------------
+// The operator cycles live camera views, works the transfer gate and can send an intercom
+// warning that the creature also hears. The explorer must cross the gate and escape with the key.
+registerFeatures('coop', sim => {
+  const base = featureFactory('service')(sim);
+  const L = sim.level, def = L.meta.def;
+  const gate = L.meta.coopGate;
+  const gx = L.xyf(gate);
+  const cams = [...def.cameras, [gx[0] + 1, gx[1], 0]].map(c => aimCamera(L, c));
+  const op = sim.operator = { cam: 0, intercomT: 0, cams, gateOpen: false };
+  return Object.assign({}, base, {
+    interaction(here, front) {
+      if (front === gate && L.open[gate] !== 1) return { label: 'The transfer gate is shut: the operator controls it', run: () => {} };
+      const r = base.interaction(here, front);
+      if (r && /shutter/i.test(r.label) && (here === gate || front === gate)) return null;
+      return r;
+    },
+    operatorView() {
+      const [x, y, f, yaw] = cams[op.cam % cams.length];
+      return { x: x + 0.5, z: y + 0.5, y: f * 3.4 + 1.95, yaw, pitch: -0.35, f, label: `Camera ${op.cam % cams.length + 1} of ${cams.length}` };
+    },
+    operator(code) {
+      if (code === 'ArrowRight') op.cam = (op.cam + 1) % cams.length;
+      if (code === 'ArrowLeft') op.cam = (op.cam + cams.length - 1) % cams.length;
+      if (code === 'ArrowUp') {
+        op.gateOpen = !op.gateOpen; L.open[gate] = op.gateOpen ? 1 : 0;
+        sim.emitSound('shutter_raise', L.center(gate), { caption: op.gateOpen ? 'Operator: transfer gate up' : 'Operator: transfer gate down' });
+        sim.noise(gate, 9, 'gate', { strength: 6, label: 'the transfer gate' });
+        sim.emit({ type: 'open', cell: gate });
+      }
+      if (code === 'ArrowDown' && op.intercomT <= 0) {
+        op.intercomT = 8;
+        const [x, y, f] = cams[op.cam % cams.length];
+        const cell = L.id(x, y, f);
+        const at = L.walkable(cell) ? cell : L.openSides(cell)[0] ?? sim.player.cell;
+        sim.emitSound('camera_switch', L.center(at), { caption: 'Intercom: "Careful — it\'s close!" (the creature hears it too)' });
+        sim.noise(at, 12, 'intercom', { strength: 8, label: 'the intercom' });
+      }
+    },
+    exitBlocked() {
+      if (!sim.flags.crossedGate) { sim.message('Cross the operator\'s transfer gate first'); return true; }
+      return base.exitBlocked?.() ?? false;
+    },
+    enterCell(cell) { if (cell === gate) sim.flags.crossedGate = true; base.enterCell?.(cell); },
+    update(dt) { base.update(dt); op.intercomT = Math.max(0, op.intercomT - dt); },
   });
 });

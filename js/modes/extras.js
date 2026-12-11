@@ -19,3 +19,33 @@ function rescueConfig() {
   };
 }
 registerMode('rescue', app => app.startRun(rescueConfig()));
+
+// ---------------- two-player operator mission (FND-004): one device, one simulation ----------------
+function coopConfig() {
+  const level = buildSideMap('service');
+  level.meta.map = 'coop'; level.meta.mapKey = 'map:coop';
+  level.meta.coopGate = [...Array(level.size).keys()].find(c => level.type[c] === T.SHUTTER);
+  level.meta.lightsOn = true; level.meta.dark = false;
+  return {
+    kind: 'coop', scope: 'main', level, creatures: ['hunter'], difficulty: 'dark',
+    objective: sim => `${!sim.flags.crossedGate ? 'Cross the transfer gate' : sim.player.hasKey ? 'Escape with the key' : 'Find the gold key'} · Operator (arrows): ←/→ cameras · ↑ gate ${sim.operator?.gateOpen ? 'up' : 'down'} · ↓ intercom${sim.operator?.intercomT > 0 ? ` (${Math.ceil(sim.operator.intercomT)} s)` : ''}`,
+    onStart: (sim, app) => {
+      app.input.operatorKeys = true;
+      app.input.onOperator = code => sim.feature.operator(code);
+      app.world.split = () => sim.feature.operatorView();
+      app.toast('Explorer: WASD and mouse. Operator: arrow keys on the same keyboard.');
+    },
+    onEnd: (res, sim, app) => { app.input.operatorKeys = false; app.input.onOperator = null; app.world.endSplit(); },
+    extraSummary: res => { const { el } = window.app.ui; return el('p', {}, res.outcome === 'escape' ? 'The explorer is out. Good work, operator.' : 'The explorer was caught.'); },
+    retry: app => app.startRun(coopConfig()),
+  };
+}
+registerMode('coop', app => {
+  const { el } = app.ui;
+  app.screen(
+    el('h2', {}, 'Two-player operator mission'),
+    el('p', {}, 'Two players, one keyboard, one Service Wing. The explorer plays normally with WASD and the mouse on the left half of the screen. The operator watches the right half and uses the arrow keys: left and right switch between live cameras, up raises or lowers the transfer gate, down sends an intercom warning — which the creature hears too.'),
+    el('p', {}, 'The explorer has to cross the transfer gate and escape with the key. Times are not recorded.'),
+    el('div', { class: 'row' }, el('button', { class: 'primary', onclick: () => app.startRun(coopConfig()) }, 'Start'), el('button', { onclick: () => modes.extrasMenu(app) }, 'Back')),
+  );
+});

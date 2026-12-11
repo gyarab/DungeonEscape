@@ -483,6 +483,7 @@ class App {
   }
   endRunCleanup(stopAudio = true) {
     this.input.setActive(false);
+    if (this.world.split) { this.world.endSplit(); this.input.operatorKeys = false; this.input.onOperator = null; }
     this.showHud(false);
     if (stopAudio) this.audio.stopAll(); else { this.audio.stopLoop('danger'); this.audio.stopLoop('flame'); this.audio.stopLoop('pump'); }
     if (this.run?.kind === 'daily' && this.sim?.outcome === 'capture') progress.addDaily(this.run.dailyKey, { time: this.sim.t, escaped: false });

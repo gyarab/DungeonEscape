@@ -60,6 +60,7 @@ export class World {
     this.resize();
     addEventListener('resize', () => this.resize());
   }
+  endSplit() { this.split = null; if (this.opCamera) { this.scene.remove(this.opCamera); this.opCamera = null; } this.resize(); }
   resize() {
     const w = this.canvas.clientWidth || innerWidth, h = this.canvas.clientHeight || innerHeight;
     this.renderer.setSize(w, h, false);
@@ -618,7 +619,35 @@ export class World {
     this.torch?.update(dt, sim, this);
     this.decals?.update(dt, sim, near);
     if (this.waterMeshes) for (const w of this.waterMeshes) w.material.opacity = sim.flags.drained ? 0 : 0.86;
-    this.renderer.render(this.scene, this.camera);
+    if (this.split) this.renderSplit(this.split(), sim);
+    else this.renderer.render(this.scene, this.camera);
+  }
+
+  // local split screen (FND-004): explorer on the left, the operator's camera on the right
+  renderSplit(v, sim) {
+    const r = this.renderer, size = r.getSize(new THREE.Vector2());
+    const w = Math.floor(size.x / 2), h = size.y;
+    if (!this.opCamera) {
+      this.opCamera = new THREE.PerspectiveCamera(70, 1, 0.05, 40);
+      this.opLight = new THREE.PointLight(0xc8e0ff, 14, 14, 1.4);   // the camera's own floodlight
+      this.opCamera.add(this.opLight);
+      this.scene.add(this.opCamera);
+    }
+    this.opLight.visible = true;
+    r.setScissorTest(true);
+    this.camera.aspect = w / h; this.camera.updateProjectionMatrix();
+    r.setViewport(0, 0, w, h); r.setScissor(0, 0, w, h); r.render(this.scene, this.camera);
+    const was = this.floors.map(g => g.visible);
+    this.floors.forEach((g, f) => { g.visible = f === v.f; });
+    this.creatureViews.forEach(cv => { if (cv) cv.group.visible = true; });
+    this.opCamera.aspect = w / h; this.opCamera.updateProjectionMatrix();
+    this.opCamera.position.set(v.x, v.y, v.z); this.opCamera.rotation.set(v.pitch, v.yaw, 0, 'YXZ');
+    const torch = this.torch?.hand; const tv = torch?.visible; if (torch) torch.visible = false;
+    r.setViewport(w, 0, size.x - w, h); r.setScissor(w, 0, size.x - w, h); r.render(this.scene, this.opCamera);
+    if (torch) torch.visible = tv;
+    this.opLight.visible = false;
+    this.floors.forEach((g, f) => { g.visible = was[f]; });
+    r.setScissorTest(false); r.setViewport(0, 0, size.x, size.y);
   }
 
   addRubble(id, v) {

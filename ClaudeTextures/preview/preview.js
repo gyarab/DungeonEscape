@@ -40,10 +40,12 @@ const placement={
   'sliding-slab':[.93,2.07,.23],'route-plaque':[.42,.3,.045],
   'walkway-straight':[1.0,.4,.8],'walkway-corner':[.8,.4,.8],'walkway-end':[1.01,.4,.8],'walkway-railing':[1.0,.965,.029],'stone-steps':[.8,.4,.6],
   'cistern-pump':[.64,.925,.46],'water-gauge':[.16,.9,.059],'intake-grate':[.5,.5,.03],'drain-outlet':[.44,.44,.25],'sluice-gate':[.93,2.052,.284],
-  'cistern-arch':[.95,2.07,.2]
+  'cistern-arch':[.95,2.07,.2],
+  'spiral-step':[.6,.19,.372],'spiral-handrail':[.105,.212,.248],'tower-bell':[.87,.685,.54],'bell-rope':[1.0,1.618,.13],
+  'ladder-caged':[.46,1.0,.526],'hanging-metal':[.262,.66,.247],'belfry-arch':[.95,2.07,.2],'tower-wall':[.997,2.12,.075,Math.PI/2]
 };
 const fixedAt={'service-pipe':1.82,'service-pipe-elbow':1.7,'service-pipe-bracket':1.8,'service-sign':1.62,'service-camera':1.78,
-  'service-terminal':.82,'service-shutter-box':1.1,'service-vent':1.55,'service-breaker':1.14,'gate-lever':.95,'shortcut-lever':.95,'route-plaque':1.35,'water-gauge':.6,'intake-grate':.3,'drain-outlet':.5};   // wall fixtures and the height of their underside
+  'service-terminal':.82,'service-shutter-box':1.1,'service-vent':1.55,'service-breaker':1.14,'gate-lever':.95,'shortcut-lever':.95,'route-plaque':1.35,'water-gauge':.6,'intake-grate':.3,'drain-outlet':.5,'hanging-metal':1.0};   // wall fixtures and the height of their underside
 // [fog, sky, ground, torch warmth, fog density] per play option and floor (js/render.js)
 const lighting=[
   [[0x151718,0xa6adb7,0x4d3e35,0xffbd89,.145],[0x142222,0x8dbbb3,0x293b3a,0xffac70,.18]],
@@ -56,7 +58,7 @@ const lighting=[
 const wallMounts=new Set(['under-ornament','crypt-torch']);
 const burning=new Set(['crypt-torch']);   // models with an emissive map and a flame
 const glowing=new Set(['potion-speed','potion-invisible','crypt-bonfire','hunter','lurker','service-lamp','service-terminal','service-shutter-box','lantern']);   // models with a plain emissive map
-const isWallName=n=>['wall','crypt-wall','service-concrete','cave-wall','cistern-wall'].includes(n);
+const isWallName=n=>['wall','crypt-wall','service-concrete','cave-wall','cistern-wall','tower-wall'].includes(n);
 const isFloorName=n=>['floor','crypt-floor','service-tile','crypt-ceiling','castle-ceiling','cave-floor','cave-ceiling','cistern-floor'].includes(n);
 const loader=new OBJLoader(), textures=new T.TextureLoader();
 const bust='?t='+(q.get('t')??Date.now());  // always fetch freshly baked files
@@ -135,7 +137,7 @@ async function build(){
   // dark shell so the hairline gaps between panels show rock-dark, not the fog colour
   scene.add(new T.Mesh(new T.BoxGeometry(40,40,40),new T.MeshBasicMaterial({color:0x0b0a09,side:T.BackSide,fog:false})));
   const floats=new Set(['key','service-key','key-bronze','stone-throw','map-fragment','door-wedge','noise-decoy','oil-flask']);   // pickups: the game hangs them at y=1 in mid-cell and turns them
-  const kind=isWallName(name)?'wall':isFloorName(name)?'floor':wallMounts.has(name)||name in fixedAt?'mount':floats.has(name)||name==='service-fuse'||name==='gate-chain'?'float':name==='service-lamp'||name==='gate-pulley'?'ceil':'prop';
+  const kind=isWallName(name)?'wall':isFloorName(name)?'floor':wallMounts.has(name)||name in fixedAt?'mount':floats.has(name)||name==='service-fuse'||name==='gate-chain'?'float':name==='service-lamp'||name==='gate-pulley'||name==='tower-bell'?'ceil':'prop';
   const attempt=async n=>{ try{ return await load(n); }catch(error){ console.warn('missing',n,error.message); return null; } };
   const subject=await load(name);
   const wall=kind==='wall'?subject:await attempt(q.get('wall')||'crypt-wall');

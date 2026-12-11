@@ -182,7 +182,26 @@ def cistern_floor():
     W.build_floor('cistern-floor', H - H.min(), col, rough, size)
 
 
-BUILD = {'crypt-ceiling': crypt_ceiling, 'castle-ceiling': castle_ceiling, 'cave-wall': cave_wall,
+def tower_wall():
+    """Bell tower wall: big pale ashlar, weathered and lichened, with a square putlog hole
+    left by the builders' scaffold."""
+    size = (1.0, 2.12)
+    pal = [(0.03, 0.029, 0.026), (0.042, 0.039, 0.033), (0.035, 0.035, 0.033), (0.047, 0.042, 0.034), (0.026, 0.027, 0.026)]
+    H, col, rough = W.stone_wall(size, 101, pal, (0.014, 0.013, 0.011), moss=0.55, soot=0.25, damp=0.45,
+                                 course=(0.2, 0.32), length=(0.3, 0.62), mortar=0.004, relief=0.012, bevel=(0.003, 0.009), wobble=0.003)
+    X, Y = W.coords(size)
+    fb = _fb(H.shape, size)
+    hole = np.zeros(H.shape)
+    for hx in (0.27,):                                       # one to a panel: more reads as a row of pegs
+        hole = np.maximum(hole, C.sstep(0.036, 0.03, np.maximum(wrapd(X - hx, size[0]), np.abs(Y - 1.38))))
+    H = H - 0.012 * hole
+    col = col * (1 - 0.93 * hole[..., None])
+    lich = (C.sstep(1.1, 1.7, fb(2.2, 4, 60, 2)) * C.sstep(0.6, 1.2, Y))[..., None]            # grey-yellow lichen higher up
+    col = col * (1 - 0.6 * lich) + np.array((0.04, 0.041, 0.027)) * 0.6 * lich
+    W.build_wall('tower-wall', H - H.min(), col, rough, size)
+
+
+BUILD = {'tower-wall': tower_wall, 'crypt-ceiling': crypt_ceiling, 'castle-ceiling': castle_ceiling, 'cave-wall': cave_wall,
          'cave-floor': lambda: _cave_flat('cave-floor', 75, False), 'cave-ceiling': lambda: _cave_flat('cave-ceiling', 79, True),
          'cistern-wall': cistern_wall, 'cistern-floor': cistern_floor}
 

@@ -137,6 +137,9 @@ agent against the references and fixed, but not yet seen by the user.
 | walkway-straight, walkway-corner, walkway-end, walkway-railing | props_j | built, browser-checked; review pending | 388 / 388 / 500 / 92 |
 | stone-steps, cistern-arch | props_j | built, browser-checked; review pending | 88 / 748 |
 | cistern-pump, water-gauge, intake-grate, drain-outlet, sluice-gate | props_j | built, browser-checked; review pending | 752 / 140 / 188 / 116 / 492 |
+| tower-wall | walls_c | built, two rounds, browser-checked; review pending | 1762 |
+| spiral-step, spiral-handrail, belfry-arch | props_k | built, browser-checked; review pending | 56 / 104 / 748 |
+| tower-bell, bell-rope, ladder-caged, hanging-metal | props_k | built, browser-checked; review pending | 414 / 184 / 312 / 406 |
 | hunter | monsters | detail and colour passes done at the user's request; verdict pending | 18086 |
 | lurker | monsters | same, with a stained sack over the head instead of a skull (pending) | 19110 |
 
@@ -300,7 +303,13 @@ black in the game (the material's specular floor); recess it behind bars or a ri
 dark dashes remain on the nosing of the stone steps (also seen on other chamfered stone edges);
 the cause is not found, a wider bake margin (now 32 px in ctlib) did not remove them.
 
-Checklist entries not started: the Bell Tower, campaign and Iron Foundry sections.
+Bell Tower set (`_lib/props_k.py`, wall in walls_c): tower-wall (pale ashlar, one putlog hole),
+belfry-arch (pointed), spiral-step (tread and its slice of the centre post; twelve to a turn,
+0.19 m rise, 30 degrees, radius 0.5 m) and spiral-handrail (one step's length), tower-bell (parts
+bell with headstock swinging on the gudgeons, clapper), bell-rope (parts beam, rope), ladder-caged
+(1 m section with a safety hoop), hanging-metal (parts hook, load).
+
+Checklist entries not started: the campaign props and the Iron Foundry section.
 
 To do, in order:
 1. Get the user's verdict on the redesigned monsters and act on it.

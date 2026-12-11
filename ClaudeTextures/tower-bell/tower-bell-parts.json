@@ -1,0 +1,18 @@
+{
+ "bell": {
+  "file": "tower-bell-bell.obj",
+  "pivot": [
+   0,
+   0.6,
+   0
+  ]
+ },
+ "clapper": {
+  "file": "tower-bell-clapper.obj",
+  "pivot": [
+   0,
+   0.43,
+   0
+  ]
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "hook": {
+  "file": "hanging-metal-hook.obj",
+  "pivot": [
+   0,
+   0,
+   0
+  ]
+ },
+ "load": {
+  "file": "hanging-metal-load.obj",
+  "pivot": [
+   0.0,
+   0.6,
+   -0.0
+  ]
+ }
+}

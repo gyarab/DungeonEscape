@@ -20,7 +20,7 @@ body.ready #stage { visibility: visible; }
 #map, #clips, #scrim, #caps { position: absolute; inset: 0; }
 #map { width: 1920px; height: 1080px; display: block; }
 .clip { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; visibility: hidden; opacity: 0; background: #000; }
-#v-mind { width: 640px; height: 600px; left: 1210px; top: 150px; }
+#v-mind { width: 832px; height: 780px; left: 1030px; top: 70px; }
 
 /* Keeps the one line of text readable over footage and over the zoomed map. */
 #scrim { background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 66%, rgba(0, 0, 0, .86) 94%); pointer-events: none; }

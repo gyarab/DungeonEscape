@@ -246,12 +246,12 @@ function sLearn(t) {
     g.beginPath(); g.moveTo(cx + dx * 12, cy + dy * 12); g.lineTo(cx + dx * 52, cy + dy * 52); g.stroke();
     g.fillStyle = FLAME; g.beginPath(); g.moveTo(cx + dx * 66, cy + dy * 66); g.lineTo(cx + dx * 50 - dy * (6 + p * 9), cy + dy * 50 + dx * (6 + p * 9)); g.lineTo(cx + dx * 50 + dy * (6 + p * 9), cy + dy * 50 - dx * (6 + p * 9)); g.fill();
     labels.push([pct(p), ...scr(cx + dx * 96, cy + dy * 96), p]);
-    if (o.to + '' === S.a + '') { g.globalAlpha = 1; claws(ox + 34, oy + 26, 3, 9, BONE, fade, done - 1 + (done ? eo(seg(since, 0, .45)) : 0) + (done ? 0 : 0)); }
+    if (o.to + '' === S.a + '') { g.globalAlpha = 1; claws(ox + 40, oy + 30, 3, 13, BONE, fade, done - 1 + (done ? eo(seg(since, 0, .45)) : 0) + (done ? 0 : 0)); }
   }
   g.globalAlpha = 1;
   if (live !== null) { const p = state(0, live); trail(0, 1, live - 2.2, live, FLAME, .6, 3); flameDot(p.x, p.z, p.f, 1, t, 90); }
   screen();
-  for (const [s, x, y, p] of labels) text(s, x, y, 30 + p * 34, BONE, fade * seg(t, 77.6, 78.4) * (.55 + .45 * p), 'center');
+  for (const [s, x, y, p] of labels) text(s, x, y, 38 + p * 34, BONE, fade * seg(t, 77.6, 78.4) * (.7 + .3 * p), 'center');
 }
 // 100-123: the second run on the same route. With the key taken the creatures set off to cut the way back.
 function sAmbush(t) {
@@ -391,7 +391,7 @@ function sShared(t) {
 function sMonster(t) {
   const a = seg(t, 212, 212.8), rt = lerp(R1.keyTime - 2, R1.time, seg(t, 212.4, 217.6)), p = state(1, rt), h = p.creatures[0];
   setCam(t);
-  drawMap({ base: [.05, .07], torch: { x: h.x, z: h.z, f: h.f, r: 5.2, i: .9 }, alpha: a, tint: '#8a4034' });
+  drawMap({ base: [.14, .2], torch: { x: h.x, z: h.z, f: h.f, r: 5.5, i: 1 }, alpha: a, tint: '#8a4034' });
   trail(1, 1, rt - 7, rt, FLAME, .45 * a, 3);
   p.creatures.forEach((c, i) => { trail(1, 4 + i * 4, R1.keyTime - 2, rt, BLOODL, .7 * a, 3); creatureDot(c.x, c.z, c.f, a, true, t); });
   flameDot(p.x, p.z, p.f, a, t, 70);

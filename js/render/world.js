@@ -432,10 +432,13 @@ export class World {
         const slab = new THREE.Mesh(new THREE.BoxGeometry(1, WALL_H, 0.9), styleMaterials(theme).wall);
         slab.position.y = WALL_H / 2; holder.add(slab); view.slab = slab;
       } else if (t === T.SHUTTER) {
-        const model = await loadModel('service-shutter');
-        if (model?.parts?.curtain) {
+        // the operator's transfer gate (FND-004) uses its own model when the owner made one
+        const gateName = level.meta.coopGate === id && hasModel('transfer-gate') ? 'transfer-gate' : 'service-shutter';
+        const model = await loadModel(gateName);
+        const moving = model?.parts?.curtain ?? model?.parts?.gate;
+        if (moving) {
           if (model.parts.frame) holder.add(new THREE.Mesh(model.parts.frame.geometry, model.material));
-          const c = new THREE.Group(); c.position.copy(model.parts.curtain.pivot); c.add(new THREE.Mesh(model.parts.curtain.geometry, model.material));
+          const c = new THREE.Group(); c.position.copy(moving.pivot); c.add(new THREE.Mesh(moving.geometry, model.material));
           holder.add(c); view.curtain = c;
         } else {
           const c = new THREE.Mesh(new THREE.BoxGeometry(0.95, 2.05, 0.06), proceduralMaterial('metal', 0x5a5f58)); c.position.y = 1.02; holder.add(c); view.curtain = c;

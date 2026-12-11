@@ -141,7 +141,7 @@ function syncModels() {
       const pivots = JSON.parse(fs.readFileSync(partsJson, 'utf8'));
       for (const p of partFiles) {
         const f = path.join(dir, `${name}-${p}.obj`);
-        if (fs.existsSync(f)) parts.push({ name: p, mesh: parseObj(fs.readFileSync(f, 'utf8')), pivot: pivots[p] });
+        if (fs.existsSync(f)) parts.push({ name: p, mesh: parseObj(fs.readFileSync(f, 'utf8')), pivot: pivots[p]?.pivot ?? pivots[p] });
       }
     }
     writeMesh(parts, path.join(outDir, entry.files.mesh));

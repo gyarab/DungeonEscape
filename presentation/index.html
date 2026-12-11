@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>Dungeon Escape: film</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="preload" href="fonts/vollkorn-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/vollkorn-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="film.css">
+</head>
+<body>
+<!-- A self-playing film about Dungeon Escape. Space pauses, the arrow keys jump between scenes,
+     the thin bar at the bottom scrubs, and ?t=42 opens it paused at second 42. -->
+<div id="stage" aria-label="Film o hře Dungeon Escape">
+  <canvas id="map" width="1920" height="1080"></canvas>
+  <div id="clips"></div>
+  <div id="scrim"></div>
+  <div id="caps" aria-live="off"></div>
+</div>
+<div id="bar"><i></i></div>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script>window.gsap || document.write('<script src="vendor/gsap.min.js"><\/script>');</script>
+<script type="module" src="js/film.js"></script>
+</body>
+</html>

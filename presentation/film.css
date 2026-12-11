@@ -1,0 +1,37 @@
+/* Dungeon Escape film. One art direction: darkness and a single torch. The colours are the
+   game's own (css/style.css): bone for ink, gold for the key and the way out, blood for the
+   creatures only, and the torch flame for the explorer. */
+@font-face { font-family: Vollkorn; src: url(fonts/vollkorn-latin-ext.woff2) format('woff2'); font-weight: 400 900; font-display: block;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: Vollkorn; src: url(fonts/vollkorn-latin.woff2) format('woff2'); font-weight: 400 900; font-display: block;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root { --bone: #e8dcc4; --gold: #d8a830; --blood: #a2301e; --flame: #f6a93b; }
+
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+body.idle { cursor: none; }
+
+/* The stage is always 1920 x 1080 and is scaled as one piece to fit the window. Nothing is shown
+   until every clip, the font and the data have loaded. */
+#stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; margin: -540px 0 0 -960px;
+  overflow: hidden; background: #000; visibility: hidden; transform-origin: 50% 50%; contain: strict; }
+body.ready #stage { visibility: visible; }
+
+#map, #clips, #scrim, #caps { position: absolute; inset: 0; }
+#map { width: 1920px; height: 1080px; display: block; }
+.clip { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; visibility: hidden; opacity: 0; background: #000; }
+#v-mind { width: 640px; height: 600px; left: 1210px; top: 150px; }
+
+/* Keeps the one line of text readable over footage and over the zoomed map. */
+#scrim { background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 66%, rgba(0, 0, 0, .86) 94%); pointer-events: none; }
+
+.cap { position: absolute; left: 96px; bottom: 72px; margin: 0; white-space: nowrap; opacity: 0;
+  font: 600 74px/1.1 Vollkorn, Georgia, serif; color: var(--bone); letter-spacing: 0; font-variant-numeric: lining-nums; font-kerning: normal; }
+.cap.big { font-size: 148px; font-weight: 700; bottom: 96px; letter-spacing: -0.01em; }
+.cap.gold { color: var(--gold); }
+
+/* The only control: a thin bar that can be dragged. */
+#bar { position: fixed; left: 0; right: 0; bottom: 0; height: 22px; cursor: pointer; touch-action: none; opacity: 0; }
+body.ready #bar { opacity: 1; }
+#bar i { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--bone); opacity: .55; transform: scaleX(0); transform-origin: 0 50%; }
+#bar::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--bone); opacity: .12; }

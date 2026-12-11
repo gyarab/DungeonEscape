@@ -86,3 +86,13 @@ test('MON-003: the Keeper hears further than the Hunter and sees less', async ()
   ok(heardBy, 'somewhere only the Keeper hears it');
   ok(KINDS.keeper.sight < KINDS.hunter.sight && KINDS.keeper.dark < KINDS.hunter.dark, 'shorter sight');
 });
+
+test('ART-003: every wall variant (-b, -c) is fitted as a wall like its base panel', async () => {
+  const fs = await import('node:fs');
+  const { isWall } = await import('../js/render/fit.js');
+  const models = JSON.parse(fs.readFileSync(new URL('../models/manifest.json', import.meta.url))).models;
+  for (const n of Object.keys(models)) {
+    const m = /^(.*)-[b-z]$/.exec(n);
+    if (m && isWall(m[1])) ok(isWall(n), `${n} is a wall like ${m[1]}`);
+  }
+});

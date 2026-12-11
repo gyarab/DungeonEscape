@@ -3,7 +3,7 @@
 import { T, FLOOR_H, TYPE_NAMES } from '../core/grid.js';
 import { streams } from '../core/rng.js';
 import { makeNoise } from '../core/noise.js';
-import { Creature } from '../ai/creature.js';
+import { Creature, HURRY } from '../ai/creature.js';
 import { planAmbush, likelyArea, clawMarks, relativeLabel, PLAN } from '../ai/plan.js';
 import { odds, hotspots, emptyModel, scoreTrail, isDecision } from '../ai/memory.js';
 import { Recorder } from './recorder.js';
@@ -87,7 +87,11 @@ export class Sim {
     kinds.forEach((kind, i) => {
       let cell = fixed[i] ?? -1;
       if (cell < 0) {
-        const candidates = this.patrolCells.filter(id => dSpawn[id] >= 14 && Number.isFinite(dSpawn[id]) && dKey[id] >= 5 && dKey[id] <= 16 && !used.some(u => Math.abs(dSpawn[u] - dSpawn[id]) < 3 && this.level.xyf(u)[2] === this.level.xyf(id)[2]));
+        // lairs: far from the spawn, a fair distance from the key, alternating floors and apart
+        const wantF = this.level.floors > 1 ? (i % 2 === 0 ? this.level.xyf(keyCell >= 0 ? keyCell : this.player.cell)[2] : this.player.f) : 0;
+        const apart = id => used.every(u => this.level.xyf(u)[2] !== this.level.xyf(id)[2] || Math.abs(this.level.xyf(u)[0] - this.level.xyf(id)[0]) + Math.abs(this.level.xyf(u)[1] - this.level.xyf(id)[1]) > 6);
+        let candidates = this.patrolCells.filter(id => this.level.xyf(id)[2] === wantF && dSpawn[id] >= 14 && Number.isFinite(dSpawn[id]) && dKey[id] >= 10 && dKey[id] <= 24 && apart(id));
+        if (!candidates.length) candidates = this.patrolCells.filter(id => dSpawn[id] >= 12 && dKey[id] >= 8 && apart(id));
         const pool = candidates.length ? candidates : this.patrolCells.filter(id => dSpawn[id] >= 8);
         cell = placeRng.pick(pool.length ? pool : this.patrolCells);
       }
@@ -398,11 +402,15 @@ export class Sim {
     this.keyTaken = true; this.keyTime = this.t;
     this.rec.startEscape(this.t, this.frameData());
     this.rec.event(this.t, { kind: 'key', weight: 2, cell: this.player.cell });
+    this.noise(this.player.cell, 14, 'key', { strength: 9, label: 'the key being taken' });
     if (!this.level.meta.keyKeepsAsleep) for (const cr of this.creatures) {
       cr.wake(this);
       cr.lastHeard = { cell: this.player.cell, t: this.t, strength: 8, kind: 'key' };
+      // a trained creature commits to the familiar escape route instead of rushing the key (AI-005)
+      if ((this.startModel.runs ?? 0) >= 1 && this.considerPlan(cr, true)) continue;
+      if (cr.setPath(this, this.player.cell)) cr.enter(this, 'investigate', 'heard the key being taken');
     }
-    this.noise(this.player.cell, 14, 'key', { strength: 9, label: 'the key being taken' });
+    this.freshNoises = this.freshNoises.filter(n => n.kind !== 'key');
     if (this.oldMarks.length) {
       for (const m of this.oldMarks) this.marks.push({ ...m, t: this.t });
       this.emit({ type: 'marks' });
@@ -797,7 +805,7 @@ export class Sim {
     const trail = new Set(this.rec.trail.filter(s => s.t >= (this.keyTaken ? this.keyTime : 0) - 0.01).map(s => s.cell));
     trail.delete(p.cell);
     const phase = this.keyTaken ? 'escape' : 'explore';
-    const plan = planAmbush({ model, level: this.level, creature: { cell: cr.cell, speed: cr.k.walk * cr.pace }, explorer, phase, horizon: cr.k.horizon, exit: this.level.meta.exit, trail, kind: cr.kind });
+    const plan = planAmbush({ model, level: this.level, creature: { cell: cr.cell, speed: cr.k.walk * cr.pace * HURRY }, explorer, phase, horizon: cr.k.horizon, exit: this.level.meta.exit, trail, kind: cr.kind });
     const decision = this.decisionRecord(cr, plan, explorer, phase);
     if (plan.spot != null && plan.spot >= 0) {
       if (cr.kind === 'hunter' && !force && this.rng('will:' + cr.id).next() > cr.k.ambushWill + 0.3) return false;

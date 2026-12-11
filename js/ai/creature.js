@@ -8,11 +8,12 @@ import { planAmbush, likelyArea, PLAN, relativeLabel } from './plan.js';
 import { odds } from './memory.js';
 
 export const KINDS = {
-  hunter: { walk: 1.85, chase: 3.35, sight: 15, dark: 7, hearMin: 0, horizon: 4, ambushWill: 0.55, step: 'hunter_step', stepLen: 0.72, eye: 'hunter' },
-  lurker: { walk: 1.35, chase: 2.95, sight: 13, dark: 6, hearMin: 6, horizon: 6, ambushWill: 0.9, step: 'lurker_step', stepLen: 0.62, eye: 'lurker' },
+  hunter: { walk: 1.85, chase: 3.35, sight: 15, dark: 7, hearMin: 0, horizon: 6, ambushWill: 0.55, step: 'hunter_step', stepLen: 0.72, eye: 'hunter' },
+  lurker: { walk: 1.35, chase: 2.95, sight: 13, dark: 6, hearMin: 6, horizon: 9, ambushWill: 0.9, step: 'lurker_step', stepLen: 0.62, eye: 'lurker' },
 };
 
 let nextId = 1;
+export const HURRY = 1.45;
 
 export class Creature {
   constructor(kind, cell, level, opts = {}) {
@@ -41,7 +42,8 @@ export class Creature {
   }
 
   get speed() {
-    const base = this.state === 'chase' ? this.k.chase : this.k.walk;
+    // hurrying to an intercept is faster than a patrol, slower than a chase
+    const base = this.state === 'chase' ? this.k.chase : (this.state === 'ambush' || this.state === 'stakeout') && !this.settled ? this.k.walk * HURRY : this.k.walk;
     return base * this.pace;
   }
 

@@ -104,12 +104,12 @@ export function train(model, level, run, opts = {}) {
 // Forecast the most likely route from the explorer's directed state several decisions ahead.
 // Returns {cells:[...], steps:[{cell, prev, next, p, options}], confidence}
 export function forecast(model, level, prev, cell, phase, horizon = 4, opts = {}) {
-  const { minP = 0, maxCells = 80 } = opts;
+  const { minP = 0, maxCells = 80, minCells = 0 } = opts;
   const cells = [cell];
   const steps = [];
   let p = prev, c = cell, conf = 1, guard = 0;
   const visited = new Set([dkey(prev, cell)]);
-  while (steps.length < horizon && guard++ < maxCells) {
+  while ((steps.length < horizon || cells.length < minCells) && guard++ < maxCells) {
     let next;
     if (isDecision(level, c)) {
       const o = odds(model, level, p, c, phase);
@@ -120,11 +120,11 @@ export function forecast(model, level, prev, cell, phase, horizon = 4, opts = {}
       conf *= o[0].p;
     } else {
       const forward = level.openSides(c).filter(n => n !== p);
-      if (!forward.length) break;          // dead end: the forecast stops
-      next = forward[0];
+      next = forward.length ? forward[0] : p;   // a dead end turns the explorer back
     }
     const k = dkey(c, next);
     if (visited.has(k)) break;
+    if (next === p && !isDecision(level, c) && steps.length === 0 && cells.length > 1 && cells.filter(x => x === p).length > 1) break;
     visited.add(k);
     p = c; c = next; cells.push(c);
   }

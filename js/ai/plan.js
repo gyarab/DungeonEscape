@@ -30,7 +30,7 @@ export function travelTimes(level, cells, speed) {
 //        exit, trail:Set of earlier trail cells, kind:'hunter'|'lurker'}
 export function planAmbush(opts) {
   const { model, level, creature, explorer, phase = 'escape', horizon = 4, exit = -1, trail = new Set() } = opts;
-  const fc = forecast(model, level, explorer.prev, explorer.cell, phase, Math.max(horizon, 4), { maxCells: 120 });
+  const fc = forecast(model, level, explorer.prev, explorer.cell, phase, Math.max(horizon, 4), { maxCells: 160, minCells: opts.reach ?? (horizon >= 8 ? 60 : 40) });
   const route = fc.cells;
   if (route.length < 3) return { spot: null, reason: 'no player route forecast', forecast: fc };
   const eta = travelTimes(level, route, explorer.speed);

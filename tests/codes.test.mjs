@@ -54,3 +54,20 @@ test('QA-005: challenge and tutorial models are never saved over ordinary progre
   eq(mem.size, 1, 'ordinary save works');
   storage._useBackend(null);
 });
+
+test('FND-005: workshop placements are validated and codes round-trip into the tested layout', async () => {
+  const { buildSideMap, workshopCells, validateWorkshop, workshopModel } = await import('../js/maps/sidemaps.js');
+  const L = buildSideMap('tower');
+  const cells = [...workshopCells(L)];
+  const w = { map: 'tower', key: cells[5], items: [{ kind: 'stones', cell: cells[10] }, { kind: 'oil', cell: cells[20] }], habit: 'ladder' };
+  eq(validateWorkshop(L, w), null, 'valid');
+  ok(validateWorkshop(L, { ...w, key: L.meta.exit }), 'exit tile refused');
+  ok(validateWorkshop(L, { ...w, items: [w.items[0], { kind: 'stones', cell: [...L.links.keys()][0] }] }), 'link tile refused');
+  ok(validateWorkshop(buildSideMap('service'), { ...w, map: 'service', key: [...workshopCells(buildSideMap('service'))][3] }), 'habit must fit the map');
+  const lvl = buildSideMap('tower', { workshop: w });
+  const code = encodeChallenge({ kind: 'workshop', map: 'tower', workshop: w, habit: 'ladder', time: 50, loadout: [], stalker: false, model: workshopModel(lvl, 'ladder', emptyModel) });
+  const c = decodeChallenge(code);
+  const L2 = buildSideMap(c.map, { workshop: c.workshop });
+  eq(L2.meta.keyCell, w.key, 'key moved');
+  ok(L2.meta.entities.filter(e => e.kind === 'stones' || e.kind === 'oil').length === 2, 'exactly the two tools');
+});

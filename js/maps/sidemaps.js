@@ -199,7 +199,61 @@ export function buildSideMap(id, opts = {}) {
     level.regions.set(id2, `${level.xyf(id2)[2]}:${y < H / 2 ? 'north' : 'south'}-${x < W / 2 ? 'west' : 'east'}`);
   }
   if (opts.site) applySiteState(level, opts.site);
+  if (opts.workshop) applyWorkshop(level, opts.workshop);
   return level;
+}
+
+// ---------------- Challenge Workshop (FND-005) ----------------
+export const WORKSHOP_ITEMS = ['stones', 'oil', 'potionSpeed', 'potionInvis', 'mapReveal'];
+export const WORKSHOP_HABITS = {
+  ladder: { name: 'Waits under the ladder', maps: ['tower', 'foundry'] },
+  locker: { name: 'Checks the favourite hiding place' },
+  doubleBack: { name: 'Watches the way back' },
+  decoy: { name: 'Imitates decoys' },
+};
+const LOOSE = new Set(['stones', 'oil', 'potionSpeed', 'potionInvis', 'mapReveal']);
+// cells a creator may use: open dry floor, not a mechanism, link, spawn, exit or lair
+export function workshopCells(level) {
+  const protectedCells = new Set([level.meta.spawn, level.meta.exit, ...level.meta.creatureSpawns, ...level.links.keys()]);
+  for (const e of level.meta.entities) if (!LOOSE.has(e.kind) && e.kind !== 'key') protectedCells.add(e.cell);
+  for (const h of level.hides) protectedCells.add(h.entrance);
+  const d = level.distances(level.meta.spawn);
+  const ok = new Set();
+  for (let id = 0; id < level.size; id++) if (level.type[id] === T.FLOOR && !protectedCells.has(id) && Number.isFinite(d[id])) ok.add(id);
+  return ok;
+}
+export function validateWorkshop(level, w) {
+  const ok = workshopCells(level);
+  if (!ok.has(w.key)) return 'The key must sit on an open floor tile away from mechanisms.';
+  if (!Array.isArray(w.items) || w.items.length !== 2) return 'Place exactly two tools.';
+  for (const it of w.items) {
+    if (!WORKSHOP_ITEMS.includes(it.kind)) return `Unknown tool ${it.kind}.`;
+    if (!ok.has(it.cell)) return 'Tools must sit on open floor tiles away from mechanisms.';
+    if (it.cell === w.key) return 'A tool cannot share the key tile.';
+  }
+  if (w.items[0].cell === w.items[1].cell) return 'The two tools need different tiles.';
+  if (w.habit && !WORKSHOP_HABITS[w.habit]) return 'Unknown habit.';
+  if (w.habit && WORKSHOP_HABITS[w.habit].maps && !WORKSHOP_HABITS[w.habit].maps.includes(level.meta.map)) return 'That habit does not fit this map.';
+  return null;
+}
+function applyWorkshop(level, w) {
+  const err = validateWorkshop(level, w);
+  if (err) throw new Error(err);
+  level.meta.entities = level.meta.entities.filter(e => !LOOSE.has(e.kind) && e.kind !== 'key');
+  level.meta.entities.push({ kind: 'key', cell: w.key }, ...w.items.map(it => ({ kind: it.kind, cell: it.cell })));
+  level.meta.keyCell = w.key;
+  level.meta.mapKey = `workshop:${level.meta.map}`;
+  level.meta.workshop = w;
+}
+// the creature a recipient faces: one known habit, already learned
+export function workshopModel(level, habit, emptyModel) {
+  const m = emptyModel(level.meta.mapKey);
+  m.runs = 3;
+  if (habit === 'ladder') m.tower = { ladderEscapes: [true, true], bluffs: 0 };
+  if (habit === 'locker' && level.hides.length) m.hides[level.hides[0].index] = 5;
+  if (habit === 'doubleBack') m.habits.doubleBack = 0.9;
+  if (habit === 'decoy') m.habits.decoyUse = 0.9;
+  return m;
 }
 
 // Campaign changes a player made earlier at a site persist (BFL-003): broken wedges, forced

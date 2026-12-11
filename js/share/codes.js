@@ -53,6 +53,7 @@ function validate(c) {
     if (!Number.isInteger(c.seed) || c.seed < 0 || c.seed > 2 ** 32) bad('seed');
     if (![1, 2].includes(c.layout ?? 2)) bad('layout');
   } else if (!['service', 'cistern', 'tower', 'foundry'].includes(c.map)) bad('map');
+  if (c.kind === 'workshop' && !c.workshop) bad('workshop layout');
   if (!(typeof c.time === 'number' && c.time > 0 && c.time < 36000)) bad('time to beat');
   if (!Array.isArray(c.loadout) || c.loadout.length > 2 || c.loadout.some(t => !TOOLS.includes(t))) bad('loadout');
   c.stalker = Boolean(c.stalker);
@@ -69,7 +70,7 @@ function validate(c) {
   }
   if (c.workshop != null) {
     const w = c.workshop;
-    if (typeof w !== 'object' || !Number.isInteger(w.key) || !Array.isArray(w.items) || w.items.length > 2) bad('workshop layout');
+    if (typeof w !== 'object' || !Number.isInteger(w.key) || !Array.isArray(w.items) || w.items.length > 2 || w.items.some(it => !it || !Number.isInteger(it.cell) || typeof it.kind !== 'string')) bad('workshop layout');
   }
   return c;
 }

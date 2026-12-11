@@ -16,6 +16,7 @@ import './modes/replay.js';
 import './modes/share.js';
 import './modes/campaign.js';
 import './modes/extras.js';
+import './modes/workshop.js';
 
 const $ = s => document.querySelector(s);
 const el = (tag, attrs = {}, ...kids) => {

@@ -2,7 +2,7 @@
 import { World } from './render/world.js';
 import { keyName } from './core/grid.js';
 import { Input } from './input.js';
-import { Audio } from './audio/audio.js';
+import { Audio, CHANNELS, DEFAULT_MIX, CHANNEL_SAMPLES } from './audio/audio.js';
 import { Sim, PLAYER } from './game/sim.js';
 import { generateDungeon, LATEST_LAYOUT } from './maps/dungeon.js';
 import { DIFFICULTIES, DAILY, dailySeed, THEMES } from './maps/themes.js';
@@ -44,6 +44,7 @@ class App {
     this.input.sensitivity = this.settings.sensitivity;
     this.audio = new Audio();
     this.audio.setVolume(this.settings.volume);
+    this.audio.setMix(this.settings.mix);
     this.input.onAction = (a, e) => this.action(a, e);
     this.input.onLockLost = () => { if (this.state === 'playing' && !this.input.lockDenied && !this.touchMode) this.pause(); };
     this.input.bindTouch($('#touch'));
@@ -170,7 +171,18 @@ class App {
       rows.push(el('label', {}, label), c, el('span'));
     };
     range('sensitivity', 'Look sensitivity', 0.2, 3, 0.05, v => v.toFixed(2));
-    range('volume', 'Volume', 0, 1, 0.05, v => Math.round(v * 100) + '%');
+    range('volume', 'Master volume', 0, 1, 0.05, v => Math.round(v * 100) + '%');
+    // sound mixer (UX-004): one level per channel, under the master volume; letting go plays a sample
+    s.mix = { ...DEFAULT_MIX, ...(s.mix ?? {}) };
+    rows.push(el('h3', { class: 'settings-head' }, 'Sound mixer'));
+    for (const [key, label] of CHANNELS) {
+      const out = el('span', {}, Math.round(s.mix[key] * 100) + '%');
+      const r = el('input', { type: 'range', min: 0, max: 1.5, step: 0.05, value: s.mix[key], 'aria-label': `${label} volume`,
+        oninput: e => { s.mix[key] = Number(e.target.value); out.textContent = Math.round(s.mix[key] * 100) + '%'; this.applySettings(); },
+        onchange: async () => { await this.audio.unlock(); const id = CHANNEL_SAMPLES[key]; if (id) this.audio.play(id, { source: key === 'steps' ? 'player' : key === 'ui' ? 'ui' : key === 'creatures' ? 'creature' : 'env' }); } });
+      rows.push(el('label', { class: 'mix' }, label), r, out);
+    }
+    rows.push(el('span'), el('button', { class: 'small', onclick: () => { s.mix = { ...DEFAULT_MIX }; this.applySettings(); this.settingsScreen(back); } }, 'Reset mixer'), el('span'));
     range('brightness', 'Brightness', 0.5, 2, 0.05, v => v.toFixed(2));
     range('learningRate', 'Creature learning rate', 0, 2, 0.05, v => v.toFixed(2));
     range('retention', 'Creature memory retention', 0.4, 0.98, 0.01, v => Math.round(v * 100) + '%');
@@ -190,6 +202,7 @@ class App {
     const s = this.settings;
     this.input.sensitivity = s.sensitivity;
     this.audio.setVolume(s.volume);
+    this.audio.setMix(s.mix);
     this.world.settings = s;
     if (this.sim) this.world.applyTheme(this.sim.player.f);
     progress.saveSettings(s);

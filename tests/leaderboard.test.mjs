@@ -96,3 +96,16 @@ test('ART-003: every wall variant (-b, -c) is fitted as a wall like its base pan
     if (m && isWall(m[1])) ok(isWall(n), `${n} is a wall like ${m[1]}`);
   }
 });
+
+test('UX-004: sound mixer channels route each cue to the right channel', async () => {
+  const { channelFor, CHANNELS, DEFAULT_MIX } = await import('../js/audio/audio.js');
+  eq(CHANNELS.length, 6); eq(Object.keys(DEFAULT_MIX).length, 6);
+  eq(channelFor('hunter_step', { source: 'creature' }), 'creatures');
+  eq(channelFor('keeper_alert'), 'creatures');
+  eq(channelFor('climb_ladder', { source: 'creature' }), 'creatures');
+  eq(channelFor('step_walk_stone', { source: 'player' }), 'steps');
+  eq(channelFor('step_walk_steel', { source: 'env' }), 'effects');   // the survivor's limp is not your footstep
+  eq(channelFor('door_wood', { source: 'env' }), 'effects');
+  eq(channelFor('ui_select', { source: 'ui' }), 'ui');
+  eq(channelFor('achievement'), 'ui');
+});

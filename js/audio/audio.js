@@ -7,12 +7,29 @@ const ALIASES = { claw_scratch: ['claw_scratch', 'locker_check'], tower_bell: ['
 const MAP_BEDS = { dungeon: null, service: 'ambience_service_off', cistern: 'ambience_cistern', tower: 'ambience_tower', foundry: 'ambience_service_on' };
 const THEME_BEDS = { 'castle-cellar': 'ambience_cellar', 'underground-shrine': 'ambience_cave', dungeon: 'ambience_dungeon', catacombs: 'ambience_dungeon', 'sacrificial-hall': 'ambience_dungeon', 'ritual-cave': 'ambience_cave', 'castle-crypt': 'ambience_cellar', 'ashen-catacombs': 'ambience_cave' };
 
+// Mixer channels (UX-004): every cue goes to one, each with its own level under the master volume.
+export const CHANNELS = [
+  ['creatures', 'Creatures'], ['steps', 'Your footsteps'], ['effects', 'World effects'],
+  ['ambience', 'Ambience'], ['music', 'Music'], ['ui', 'Interface'],
+];
+export const DEFAULT_MIX = Object.fromEntries(CHANNELS.map(([k]) => [k, 1]));
+// a cue for each channel, played when its slider is let go
+export const CHANNEL_SAMPLES = { creatures: 'monster_growl', steps: 'step_walk_stone', effects: 'door_wood', ambience: null, music: null, ui: 'ui_select' };
+export function channelFor(id, opts = {}) {
+  if (opts.source === 'ui' || /^(ui_|achievement)/.test(id)) return 'ui';
+  if (opts.source === 'creature' || /^(hunter|lurker|keeper|monster|stalker)_|^(capture|claw_scratch|imitation_decoy)$/.test(id)) return 'creatures';
+  if (opts.source === 'player' && /^(step_|stamina_breath)/.test(id)) return 'steps';
+  return 'effects';
+}
+const LOOP_CHANNELS = { menu_loop: 'music', danger_loop: 'music' };
+
 export class Audio {
   constructor() {
     this.ctx = null; this.library = { sounds: {} };
     this.buffers = new Map(); this.loading = new Map();
     this.lastVariant = new Map();
     this.volume = 0.8;
+    this.mix = { ...DEFAULT_MIX };
     this.loops = new Map();
     this.listener = { x: 0, z: 0, f: 0, yaw: 0 };
   }
@@ -23,13 +40,19 @@ export class Audio {
       if (!AC) return;
       this.ctx = new AC();
       this.master = this.ctx.createGain(); this.master.gain.value = this.volume; this.master.connect(this.ctx.destination);
-      this.sfx = this.ctx.createGain(); this.sfx.connect(this.master);
-      this.beds = this.ctx.createGain(); this.beds.gain.value = 0.55; this.beds.connect(this.master);
+      this.channels = {};
+      for (const [k] of CHANNELS) { const g = this.ctx.createGain(); g.gain.value = this.mix[k] ?? 1; g.connect(this.master); this.channels[k] = g; }
+      this.sfx = this.channels.effects;
+      this.beds = this.ctx.createGain(); this.beds.gain.value = 0.55; this.beds.connect(this.channels.ambience);
       try { const r = await fetch('sounds/library.json', { cache: 'no-cache' }); if (r.ok) this.library = await r.json(); } catch { /* synth only */ }
     }
     if (this.ctx.state === 'suspended') await this.ctx.resume().catch(() => {});
   }
   setVolume(v) { this.volume = v; if (this.master) this.master.gain.value = v; }
+  setMix(mix = {}) {
+    this.mix = { ...DEFAULT_MIX, ...mix };
+    if (this.channels) for (const [k, g] of Object.entries(this.channels)) g.gain.setTargetAtTime(this.mix[k] ?? 1, this.ctx.currentTime, 0.03);
+  }
   has(id) { return Boolean(this.library.sounds?.[id]); }
   resolve(id) {
     for (const cand of ALIASES[id] ?? [id]) if (this.has(cand)) return cand;
@@ -72,7 +95,7 @@ export class Audio {
   play(id, opts = {}) {
     if (!this.ctx || this.ctx.state !== 'running') return;
     const real = this.resolve(id) ?? (opts.fallback ? this.resolve(opts.fallback) : null);
-    const out = this.route(opts);
+    const out = this.route({ ...opts, bus: opts.bus ?? this.channels?.[channelFor(id, opts)] });
     if (!real) { synth(this.ctx, id, out, opts); return; }
     const entry = this.library.sounds[real];
     const files = entry.files;
@@ -97,7 +120,8 @@ export class Audio {
     if (!l || l.id !== id) {
       if (l) this.stopLoop(name);
       const gain = this.ctx.createGain(); gain.gain.value = 0;
-      gain.connect(opts.bus ?? this.beds);
+      const ch = LOOP_CHANNELS[id] ?? (name === 'bed' ? null : 'effects');
+      gain.connect(opts.bus ?? (ch ? this.channels[ch] : this.beds));
       l = { id, gain, src: null };
       this.loops.set(name, l);
       const real = id ? this.resolve(id) : null;

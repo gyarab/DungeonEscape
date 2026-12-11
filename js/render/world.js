@@ -136,12 +136,18 @@ export class World {
       ceilGeo = ceilModel.whole.clone(); ceilGeo.rotateX(Math.PI); ceilGeo.computeBoundingBox(); ceilGeo.translate(0, -ceilGeo.boundingBox.min.y, 0);
       ceilMat = ceilModel.material;
     }
-    const blockGeo = new THREE.BoxGeometry(0.84, WALL_H, 0.84);
-    const blockMat = plain(0x2a2622);
+    // dark rock behind the panels (diagonal corners too), so a gap between uneven panels shows rock, not sky
+    const blockGeo = new THREE.BoxGeometry(0.84, WALL_H + 0.3, 0.84);
+    const blockMat = plain(0x120f0d);
+    // dark backing just above the ceiling tiles hides gaps between them and at the wall tops
+    const backGeo = new THREE.PlaneGeometry(1.2, 1.2).rotateX(Math.PI / 2);
+    // uneven organic panels (cave rock) overlap their neighbours more
+    const organic = theme.style === 'cave';
+    const panelW = organic ? 1.12 : 1.03, panelH = organic ? 1.04 : 1;
     const chunks = new Map();
     const chunk = (x, y) => {
       const k = `${Math.floor(x / CHUNK)},${Math.floor(y / CHUNK)}`;
-      if (!chunks.has(k)) chunks.set(k, { walls: [], floors: [], ceils: [], blocks: [], water: [] });
+      if (!chunks.has(k)) chunks.set(k, { walls: [], floors: [], ceils: [], backs: [], blocks: [], water: [] });
       return chunks.get(k);
     };
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
@@ -159,7 +165,20 @@ export class World {
         if (t === T.WATER) ch.water.push([x, y]);
         else ch.floors.push(m.compose(p.set(x + 0.5, 0, y + 0.5), q.identity(), s.set(1.03, 1, 1.03)).clone());
       }
-      if (!shaftBottom.has(id)) ch.ceils.push(m.compose(p.set(x + 0.5, WALL_H - 0.004, y + 0.5), q.identity(), s.set(1.09, 1, 1.09)).clone());   // overlaps the wall tops: no seam
+      if (!shaftBottom.has(id)) {
+        ch.ceils.push(m.compose(p.set(x + 0.5, WALL_H - 0.004, y + 0.5), q.identity(), s.set(1.09, 1, 1.09)).clone());   // overlaps the wall tops: no seam
+        ch.backs.push(new THREE.Matrix4().makeTranslation(x + 0.5, WALL_H + 0.06, y + 0.5));
+      }
+      // rock blocks on every closed neighbour, diagonals included (inside corners)
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        if (!dx && !dy) continue;
+        const nx = x + dx, ny = y + dy;
+        const n = level.inside(nx, ny, f) ? level.id(nx, ny, f) : -1;
+        const key = n >= 0 ? n : `${nx},${ny}`;
+        if ((n >= 0 && this.open(level, n)) || filled.has(key)) continue;
+        filled.add(key);
+        ch.blocks.push(new THREE.Matrix4().makeTranslation(nx + 0.5, (WALL_H + 0.3) / 2 - 0.05, ny + 0.5));
+      }
       for (const d of DIRS) {
         const nx = x + d.dx, ny = y + d.dz;
         const n = level.inside(nx, ny, f) ? level.id(nx, ny, f) : -1;
@@ -173,15 +192,11 @@ export class World {
           const diag = level.inside(sx + d.dx, sz + d.dz, f) ? level.id(sx + d.dx, sz + d.dz, f) : -1;
           if (side >= 0 && this.open(level, side) && diag >= 0 && this.open(level, diag)) set(0.085);
         }
-        const width = 1.03 + extA + extB, shift = (extA - extB) / 2;
+        const width = panelW + extA + extB, shift = (extA - extB) / 2;
         q.setFromAxisAngle(up, d.yaw);
         const off = 0.54;
         p.set(x + 0.5 + d.dx * off + sideX * shift, WALL_H / 2, y + 0.5 + d.dz * off + sideZ * shift);
-        ch.walls.push(m.compose(p, q, s.set(width / 1.0, 1, 1)).clone());
-        if (n >= 0 && !filled.has(n)) {
-          filled.add(n);
-          ch.blocks.push(new THREE.Matrix4().makeTranslation(nx + 0.5, WALL_H / 2, ny + 0.5));
-        }
+        ch.walls.push(m.compose(p, q, s.set(width / 1.0, panelH, 1)).clone());
       }
     }
     const waterMat = new THREE.MeshStandardMaterial({ color: 0x0d1d1c, roughness: 0.08, metalness: 0, transparent: true, opacity: 0.86 });
@@ -190,12 +205,12 @@ export class World {
       // spread wall panels over the base model and its variants by a stable hash of position
       const wallSets = [[[], wallGeo, wallMat], ...variants.map(v => [[], v.whole, v.material])];
       for (const mx of ch.walls) { const e = mx.elements; const h = Math.abs(Math.floor(e[12] * 7.31 + e[14] * 3.17 + e[13])) % (variants.length * 2 + 2); wallSets[h < 2 ? 0 : 1 + ((h - 2) >> 1)][0].push(mx); }
-      for (const [list, geo, mat] of [...wallSets, [ch.floors, floorGeo, floorMat], [ch.ceils, ceilGeo, ceilMat], [ch.blocks, blockGeo, blockMat]]) {
+      for (const [list, geo, mat] of [...wallSets, [ch.floors, floorGeo, floorMat], [ch.ceils, ceilGeo, ceilMat], [ch.backs, backGeo, blockMat], [ch.blocks, blockGeo, blockMat]]) {
         if (!list.length) continue;
         const im = new THREE.InstancedMesh(geo, mat, list.length);
         list.forEach((mx, i) => im.setMatrixAt(i, mx));
         im.computeBoundingSphere();
-        if (list === ch.ceils) im.userData.ceiling = true;
+        if (list === ch.ceils || list === ch.backs) im.userData.ceiling = true;
         if (geo === ceilGeo) im.userData.ceiling = true;
         group.add(im);
       }
@@ -404,8 +419,11 @@ export class World {
       const [x, y, f] = level.xyf(id);
       const group = this.floors[f];
       const theme = this.floorThemes[f];
-      // passage axis: if the cells left and right are rock the passage runs along z
-      const alongZ = !this.open(level, level.id(x - 1, y, f)) && !this.open(level, level.id(x + 1, y, f));
+      // passage axis: the door spans between rock. Count rock on each axis; on a tie, the axis
+      // whose both ends are open is the passage
+      const rock = (dx, dz) => !level.inside(x + dx, y + dz, f) || !this.open(level, level.id(x + dx, y + dz, f));
+      const rockX = rock(-1, 0) + rock(1, 0), rockZ = rock(0, -1) + rock(0, 1);
+      const alongZ = rockX !== rockZ ? rockX > rockZ : !rock(0, -1) && !rock(0, 1);
       const yaw = alongZ ? 0 : Math.PI / 2;
       const holder = new THREE.Group();
       holder.position.set(x + 0.5, 0, y + 0.5);

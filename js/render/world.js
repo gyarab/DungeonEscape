@@ -13,19 +13,19 @@ import { Decals } from './decals.js';
 const DIRS = [{ dx: 1, dz: 0, yaw: -Math.PI / 2 }, { dx: -1, dz: 0, yaw: Math.PI / 2 }, { dx: 0, dz: 1, yaw: Math.PI }, { dx: 0, dz: -1, yaw: 0 }];
 const CHUNK = 8;
 const OPEN_TYPES = new Set([T.FLOOR, T.DOOR, T.WATER, T.GRATE, T.STAIR, T.LADDER, T.HIDE, T.BLOCK, T.LOCKED, T.SECRET, T.RUBBLE, T.GATE, T.SHUTTER, T.EXIT, T.BARRICADE, T.NARROW, T.WALKWAY]);
-const PICKUP_MODELS = { key: 'key', bronzeKey: 'key-bronze', oil: 'oil-flask', stones: 'stone-throw', potionSpeed: 'potion-speed', potionInvis: 'potion-invisible', mapReveal: 'map-fragment', fuse: 'service-fuse', mirror: 'stone-throw', relic: 'castle-candle', serviceKey: 'service-key' };
+const PICKUP_MODELS = { key: 'key', bronzeKey: 'key-bronze', oil: 'oil-flask', stones: 'stone-throw', potionSpeed: 'potion-speed', potionInvis: 'potion-invisible', mapReveal: 'map-fragment', fuse: 'service-fuse', mirror: 'inspection-mirror', relic: 'castle-candle', serviceKey: 'service-key' };
 const FIXTURES = {
   breaker: { model: 'service-breaker', wall: true, y: 0.9, size: [0.4, 0.5, 0.15], color: 0x5a6068 },
   terminal: { model: 'service-terminal', wall: true, size: [0.6, 1.1, 0.4], color: 0x3a4048, light: 0x60c0a0 },
   camera: { model: 'service-camera', wall: true, hang: true, size: [0.2, 0.15, 0.3], color: 0x2a2a2a },
   pump: { model: 'cistern-pump', size: [0.8, 1.2, 0.8], color: 0x4a3a2a },
-  bell: { hang: true, shape: 'cyl', open: true, size: [0.9, 0.8, 0.9], color: 0x8a6a2a, metal: 0.9, rough: 0.35 },
-  cage: { size: [0.7, 1.2, 0.7], color: 0x3a3530, bars: true, metal: 0.6 },
-  crank: { model: 'gate-pulley', size: [0.4, 1.0, 0.4], color: 0x50463a },
-  vault: { wall: true, size: [0.8, 1.4, 0.3], color: 0x403a34, bars: true },
-  relay: { wall: true, y: 0.6, size: [0.5, 0.8, 0.3], color: 0x34383c, light: 0x5080ff, glow: 0x203060 },
-  grille: { wall: true, y: 1.2, size: [0.5, 0.35, 0.06], color: 0x2c2c2c, bars: true, metal: 0.7 },
-  note: { model: 'route-plaque', wall: true, y: 1.1, size: [0.3, 0.2, 0.02], color: 0xc8b890 },
+  bell: { model: 'tower-bell', hang: true, shape: 'cyl', open: true, size: [0.9, 0.8, 0.9], color: 0x8a6a2a, metal: 0.9, rough: 0.35 },
+  cage: { model: 'maintenance-cage', size: [0.7, 1.2, 0.7], color: 0x3a3530, bars: true, metal: 0.6 },
+  crank: { model: 'foundry-lift', size: [0.4, 1.0, 0.4], color: 0x50463a },
+  vault: { model: 'archive-vault', wall: true, size: [0.8, 1.4, 0.3], color: 0x403a34, bars: true },
+  relay: { model: 'archive-relay', wall: true, y: 0.6, size: [0.5, 0.8, 0.3], color: 0x34383c, light: 0x5080ff, glow: 0x203060 },
+  grille: { model: 'observation-grille', wall: true, y: 1.2, size: [0.5, 0.35, 0.06], color: 0x2c2c2c, bars: true, metal: 0.7 },
+  note: { model: 'field-log', wall: true, y: 1.1, size: [0.3, 0.2, 0.02], color: 0xc8b890 },
 };
 const PICKUP_COLORS = { key: 0xd8a830, bronzeKey: 0x8a5a2a, oil: 0x5a4020, stones: 0x777770, potionSpeed: 0xc04a20, potionInvis: 0x4060c0, mapReveal: 0xc8b890, fuse: 0x707a80, mirror: 0x9aa0a8, relic: 0xc0a060 };
 
@@ -454,6 +454,7 @@ export class World {
 
   async buildEntities(sim) {
     this.entityViews = new Map();
+    this.mirrorModel = sim.player.inv.mirror ? await loadModel('inspection-mirror') : null;
     for (const e of sim.entities) {
       const [x, y, f] = this.level.xyf(e.cell);
       const group = this.floors[f];
@@ -519,8 +520,12 @@ export class World {
     if (ev.cell < 0) return;
     const [x, y, f] = this.level.xyf(ev.cell);
     const g = new THREE.Group();
-    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1.0, 6), plain(0x3a3a3a, 0.4, { metalness: 0.8 })); pole.position.y = 0.5; g.add(pole);
-    const glass = new THREE.Mesh(new THREE.CircleGeometry(0.11, 18), new THREE.MeshStandardMaterial({ color: 0xc8d0d8, roughness: 0.05, metalness: 1, side: THREE.DoubleSide })); glass.position.y = 1.05; glass.rotation.y = Math.PI / 4; g.add(glass);
+    const model = this.mirrorModel;
+    if (model) g.add(new THREE.Mesh(model.whole, model.material));
+    else {
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1.0, 6), plain(0x3a3a3a, 0.4, { metalness: 0.8 })); pole.position.y = 0.5; g.add(pole);
+      const glass = new THREE.Mesh(new THREE.CircleGeometry(0.11, 18), new THREE.MeshStandardMaterial({ color: 0xc8d0d8, roughness: 0.05, metalness: 1, side: THREE.DoubleSide })); glass.position.y = 1.05; glass.rotation.y = Math.PI / 4; g.add(glass);
+    }
     g.position.set(x + 0.5, 0, y + 0.5); g.rotation.y = ev.yaw;
     this.floors[f].add(g);
     this.mirrorView = g;

@@ -106,7 +106,7 @@ export function summary(res) {
   const rows = res.attempts;
   const avg = (k, from, to) => { const v = rows.slice(from, to).map(r => r[k]).filter(x => x != null); return v.length ? +(v.reduce((a, b) => a + b, 0) / v.length).toFixed(3) : null; };
   return {
-    seed: res.seed, difficulty: res.difficulty, bot: res.bot, captures: res.captures,
+    seed: res.seed, difficulty: res.difficulty, bot: res.bot, capturesOn: res.captures,
     splitOdds: rows.map(r => r.splitOdds), accuracy: rows.map(r => r.accuracy),
     early: { splitOdds: avg('splitOdds', 0, 1), accuracy: avg('accuracy', 0, 1) },
     learned: { splitOdds: avg('splitOdds', 2, 4), accuracy: avg('accuracy', 2, 4) },
@@ -114,7 +114,7 @@ export function summary(res) {
     late: { splitOdds: avg('splitOdds', 7, 9), accuracy: avg('accuracy', 7, 9) },
     plans: rows.map(r => r.plans), plansOnRoute: rows.map(r => r.plansOnRoute), encounters: rows.map(r => r.encounters),
     reachAfterKey: rows.map(r => r.reachAfterKey), waitingBranch: rows.map(r => `${r.waitingBranch.a}/${r.waitingBranch.b}`),
-    escapes: rows.filter(r => r.outcome === 'escape').length, captures: rows.filter(r => r.outcome === 'capture').length,
+    escapes: rows.filter(r => r.outcome === 'escape').length, captured: rows.filter(r => r.outcome === 'capture').length,
     contacts: rows.map(r => r.contacts), lockerChecks: rows.map(r => r.lockerChecks), checkedOccupied: rows.map(r => r.checkedOccupied),
     progress: rows.map(r => r.progress), hidePref: res.hidePref,
   };
@@ -138,7 +138,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
         console.log(`  ambush plans ${s.plans.join(' ')}   on route ${s.plansOnRoute.join(' ')}   waiting A/B ${s.waitingBranch.join(' ')}`);
         console.log(`  walked into a waiting creature ${s.encounters.join(' ')}   reach after key ${s.reachAfterKey.map(v => v ?? '–').join(' ')}`);
         console.log(`  locker checks ${s.lockerChecks.join(' ')} (occupied ${s.checkedOccupied.join(' ')})${s.hidePref != null ? `   hide preference ${s.hidePref.toFixed(2)}` : ''}`);
-        console.log(`  escapes ${s.escapes}  captures ${s.captures}  contacts ${s.contacts.join(' ')}  progress ${s.progress.join(' ')}`);
+        console.log(`  escapes ${s.escapes}  captures ${s.captured}  contacts ${s.contacts.join(' ')}  progress ${s.progress.join(' ')}`);
       }
     }
   }

@@ -398,6 +398,7 @@ class App {
     const hidden = Boolean(p.hidden);
     // inside a hiding place only the leave instruction and enabled captions stay visible
     $('#hud').hidden = false;
+    if (hidden) $('#hint').hidden = true;
     for (const id of ['#objective', '#bars', '#inventory', '#effects', '#minimap']) $(id).style.visibility = hidden ? 'hidden' : '';
     const obj = this.run.objective?.(sim) ?? (p.hasKey ? 'Return to the marked exit' : 'Find the gold key');
     $('#objective').textContent = obj;
@@ -429,7 +430,7 @@ class App {
     // first-30-seconds tutorial hints
     if (this.hintQueue?.length) {
       const h = this.hintQueue[0];
-      if (sim.t >= h.at) { $('#hint').textContent = h.text; $('#hint').hidden = false; this.hintQueue.shift(); clearTimeout(this.hintT); this.hintT = setTimeout(() => { $('#hint').hidden = true; }, 6000); }
+      if (sim.t >= h.at && !hidden) { $('#hint').textContent = h.text; $('#hint').hidden = false; this.hintQueue.shift(); clearTimeout(this.hintT); this.hintT = setTimeout(() => { $('#hint').hidden = true; }, 6000); }
     }
     this.run.hud?.(sim, this, dt);
   }

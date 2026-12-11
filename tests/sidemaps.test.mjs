@@ -171,3 +171,27 @@ test('UX-003: the practice cellar is valid and its creature cannot capture', asy
   for (const e of L.meta.entities) ok(Number.isFinite(d[e.cell]), `${e.kind} reachable`);
   ok(L.hides.length >= 1, 'a wardrobe to practise hiding');
 });
+
+// A hiding place must never plug a passage (a locker once stood in Service Wing corridors): between
+// any two walkable cells beside it the way around takes at most four steps. Lockers deliberately
+// set into the rock (the map's hideEntries) are exempt: their cell was never a passage.
+function hidesBlock(L, setIntoRock = new Set()) {
+  const bad = [];
+  for (const h of L.hides) {
+    const [x, y, f] = L.xyf(h.id);
+    const near = [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(([dx, dy]) => L.inside(x + dx, y + dy, f)).map(([dx, dy]) => L.id(x + dx, y + dy, f)).filter(n => L.walkable(n));
+    if (!near.includes(h.entrance)) { bad.push([x, y, f, 'entrance']); continue; }
+    if (setIntoRock.has(`${x},${y},${f}`)) continue;
+    for (const a of near) {
+      const dist = new Map([[a, 0]]), q = [a];
+      while (q.length) { const c = q.shift(); if (dist.get(c) >= 4) continue; for (const { to: n } of L.neighbors(c)) if (!dist.has(n) && n !== h.id && L.walkable(n)) { dist.set(n, dist.get(c) + 1); q.push(n); } }
+      if (near.some(b => !dist.has(b))) { bad.push([x, y, f]); break; }
+    }
+  }
+  return bad;
+}
+test('MAP-001 CORE-003: no hiding place plugs a passage on any side map or generated dungeon', async () => {
+  for (const [id, def] of Object.entries(SIDE_MAPS)) eq(JSON.stringify(hidesBlock(buildSideMap(id), new Set(Object.keys(def.hideEntries ?? {})))), '[]', `${id} hiding places`);
+  const { generateDungeon } = await import('../js/maps/dungeon.js');
+  for (const difficulty of ['cellar', 'dark', 'remembers']) for (const seed of [1, 2, 3, 7, 11]) eq(JSON.stringify(hidesBlock(generateDungeon({ seed, difficulty }))), '[]', `${difficulty} seed ${seed}`);
+});

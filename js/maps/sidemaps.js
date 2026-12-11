@@ -14,20 +14,22 @@ const ENTITY = { f: 'fuse', b: 'breaker', t: 'terminal', c: 'camera', p: 'pump',
 
 export const SIDE_MAPS = {
   service: {
+    // lockers set into the rock beside the corridor, entered from the corridor (they used to block it)
+    hideEntries: { '12,1,0': [13, 1], '18,8,0': [18, 9], '6,10,0': [6, 11] },
     name: 'Service Wing', theme: 'service', surface: 'steel', dark: true, creatures: ['hunter'], hideModel: 'service-locker', hideKind: 'locker',
     floors: [[
       '#######################',
-      '#X@...D.....#w.t......#',
+      '#X@...D.....w..t......#',
       '#.###.#####.#.####.##.#',
       '#.#f#.#...#...#..#..#.#',
       '#.#.#.#.#.#####.##.##.#',
       '#...B...#..b..#.......#',
       '###.#####.###.#.#####.#',
       '#c..#...Z...#.....#.n.#',
-      '#.#.#.#.#.#.####.##.#.#',
-      '#.#...#...#..G.#..w.#.#',
-      '#.#####.#.####.##.###.#',
-      '#.....w.#..r....N...K.#',
+      '#.#.#.#.#.#.####.#w.#.#',
+      '#.#...#...#..G.#....#.#',
+      '#.####w.#.####.##.###.#',
+      '#.......#..r....N...K.#',
       '#.#.#####.###.#.#.###.#',
       '#.#..h....#...#...#y..#',
       '#######################',
@@ -37,6 +39,8 @@ export const SIDE_MAPS = {
     cameras: [[1, 7, 0, 0.6], [19, 9, 0, -2.4]],
   },
   cistern: {
+    // lockers set into the rock beside the corridor, entered from the corridor (they used to block it)
+    hideEntries: { '13,12,0': [13, 13] },
     name: 'Flooded Cistern', theme: 'cistern', surface: 'damp', damp: true, creatures: ['lurker'], prints: true, keyKeepsAsleep: false,
     floors: [[
       '#######################',
@@ -51,8 +55,8 @@ export const SIDE_MAPS = {
       '#.#.#~~~~~~~~~~~~~~#..#',
       '#.#.######Z####.####.##',
       '#.#..G...#...#.....u..#',
-      '#.####.#.#.#.#.###.##.#',
-      '#..r...#...#.w.v#..K..#',
+      '#.####.#.#.#.w.###.##.#',
+      '#..r...#...#...v#..K..#',
       '#######################',
     ]],
     notes: ['Cistern ledger: "Drain the basin and the sluice lets you through the short way. The Lurker sleeps under the pump house. It always hears the pump."'],
@@ -60,6 +64,8 @@ export const SIDE_MAPS = {
     pump: { drainTime: 6 },
   },
   tower: {
+    // lockers set into the rock beside the corridor, entered from the corridor (they used to block it)
+    hideEntries: { '8,8,0': [8, 9], '11,4,1': [11, 5], '12,8,2': [12, 9] },
     name: 'Bell Tower', theme: 'tower', surface: 'stone', creatures: ['hunter'], stalker: true,
     floorNames: ['Tower Entrance', 'Clock Landing', 'Belfry'],
     floors: [
@@ -72,8 +78,8 @@ export const SIDE_MAPS = {
         '#...#...S#...# ',
         '###.###.##.#.# ',
         '#.....B....#.# ',
-        '#.###.####.#.# ',
-        '#..h....w.....#',
+        '#.###.##w#.#.# ',
+        '#..h..........#',
         '###############',
       ],
       [
@@ -81,8 +87,8 @@ export const SIDE_MAPS = {
         '#.....#......# ',
         '#.###.#.####.# ',
         '#.#n#...#..#.# ',
-        '#.#.#####..#.# ',
-        '#...#...S..w.# ',
+        '#.#.#####..w.# ',
+        '#...#...S....# ',
         '#.#.#.#.##.#.# ',
         '#.#...#..G.#.# ',
         '#.#####.####.# ',
@@ -98,8 +104,8 @@ export const SIDE_MAPS = {
         '#...#...C...v# ',
         '#.#####.###.## ',
         '#.....#.#r.... ',
-        '###.#.#.#.###. ',
-        '#.....S.....w. ',
+        '###.#.#.#.##w. ',
+        '#.....S....... ',
         '###############',
       ],
     ],
@@ -176,7 +182,9 @@ export function buildSideMap(id, opts = {}) {
   for (const id of hideChars) {
     const [x, y, f] = level.xyf(id);
     const open = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([dx, dy]) => level.id(x + dx, y + dy, f)).filter(n => level.walkable(n));
-    if (open.length) level.addHide(id, open[0], def.hideKind ?? 'wardrobe');
+    const want = def.hideEntries?.[`${x},${y},${f}`];
+    const entrance = want ? level.id(want[0], want[1], f) : open[0];
+    if (entrance != null) level.addHide(id, entrance, def.hideKind ?? 'wardrobe');
   }
   // the stair pairs in the plans include the upper landing; mark shaft cells so the renderer
   // knows which is the bottom

@@ -18,8 +18,8 @@ if (args.host === true || host === '0.0.0.0' && !args.yes) {
   console.error('LAN mode needs an explicit bind address, e.g. --host=192.168.1.20 (use --host=0.0.0.0 --yes for every interface).');
   process.exit(1);
 }
-const ALLOWED = [/^\/$/, /^\/index\.html$/, /^\/css\/[\w.-]+\.css$/, /^\/js\/[\w./-]+\.js$/, /^\/vendor\/[\w.-]+\.(js|txt)$/, /^\/models\/manifest\.json$/, /^\/models\/[\w-]+\/[\w.-]+\.(bin|webp)$/, /^\/sounds\/library\.json$/, /^\/sounds\/[\w-]+\/[\w.-]+\.ogg$/, /^\/favicon\.ico$/, /^\/presentation\/$/, /^\/presentation\/(index\.html|film\.css)$/, /^\/presentation\/(js|data|media|fonts|vendor)\/[\w.-]+\.(js|json|mp4|woff2)$/];
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.bin': 'application/octet-stream', '.ogg': 'audio/ogg', '.txt': 'text/plain', '.mp4': 'video/mp4', '.woff2': 'font/woff2' };
+const ALLOWED = [/^\/$/, /^\/index\.html$/, /^\/css\/[\w.-]+\.css$/, /^\/js\/[\w./-]+\.js$/, /^\/vendor\/[\w.-]+\.(js|txt)$/, /^\/models\/manifest\.json$/, /^\/models\/[\w-]+\/[\w.-]+\.(bin|webp)$/, /^\/sounds\/library\.json$/, /^\/sounds\/[\w-]+\/[\w.-]+\.ogg$/, /^\/favicon\.ico$/, /^\/presentation\/$/, /^\/presentation2\/$/, /^\/presentation2\/index\.html$/, /^\/presentation2\/(img|fonts)\/[\w.-]+\.(jpg|woff2)$/, /^\/presentation\/(index\.html|film\.css)$/, /^\/presentation\/(js|data|media|fonts|vendor)\/[\w.-]+\.(js|json|mp4|woff2)$/];
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.bin': 'application/octet-stream', '.ogg': 'audio/ogg', '.txt': 'text/plain', '.mp4': 'video/mp4', '.woff2': 'font/woff2', '.jpg': 'image/jpeg' };
 // "The Dungeon Remembers Everyone" API, kept in memory for local play and tests (EVR-001);
 // on balatrobot.com the Cloudflare Worker serves the same API from its database
 const everyone = memoryStore();

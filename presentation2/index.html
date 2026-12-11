@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>Dungeon Escape: prezentace</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<!-- A classic slide deck about Dungeon Escape (the film is at /presentation/).
+     Right arrow, space or a click: next slide. Left arrow: back. F: full screen. #5 in the address opens slide 5.
+     The numbers are filled in from ../presentation/data/film.json (written from the game's own code);
+     the text in the page is the same values at the time of writing, used if that file cannot be read. -->
+<style>
+@font-face { font-family: Vollkorn; src: url(fonts/vollkorn-latin-ext.woff2) format('woff2'); font-weight: 400 900; font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: Vollkorn; src: url(fonts/vollkorn-latin.woff2) format('woff2'); font-weight: 400 900; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+:root { --bone: #e8dcc4; --dim: #a89c86; --gold: #d8a830; --blood: #a2301e; --slide: #1a1510; }
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+#deck { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; margin: -540px 0 0 -960px; transform-origin: 50% 50%;
+  background: var(--slide); color: var(--bone); font: 400 42px/1.32 Vollkorn, Georgia, serif; overflow: hidden; cursor: default; user-select: none; }
+.slide { position: absolute; inset: 0; padding: 92px 110px 0; box-sizing: border-box; display: none; }
+.slide.on { display: block; }
+h1, h2, p, ul { margin: 0; }
+h2 { font: 700 82px/1.05 Vollkorn, Georgia, serif; letter-spacing: -0.01em; padding-bottom: 26px; border-bottom: 4px solid var(--gold); }
+.cols { display: grid; grid-template-columns: 790px 880px; column-gap: 30px; margin-top: 62px; align-items: start; }
+ul { list-style: none; padding: 0; }
+li { position: relative; padding-left: 46px; margin-bottom: 30px; }
+li::before { content: ''; position: absolute; left: 0; top: .5em; width: 16px; height: 16px; background: var(--gold); }
+li small { display: block; font-size: 32px; color: var(--dim); margin-top: 4px; }
+b { font-weight: 700; color: var(--gold); }
+figure { margin: 0; }
+figure img { display: block; width: 880px; height: 495px; object-fit: cover; border: 2px solid rgba(232, 220, 196, .35); box-sizing: border-box; background: #000; }
+figcaption { font-size: 28px; color: var(--dim); margin-top: 14px; }
+.foot { position: absolute; left: 110px; right: 110px; bottom: 44px; display: flex; justify-content: space-between; font-size: 28px; color: var(--dim); border-top: 1px solid rgba(232, 220, 196, .22); padding-top: 16px; }
+/* title and closing slides: one picture across the whole slide */
+.cover { padding: 0; }
+.cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cover .shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, .9) 8%, rgba(0, 0, 0, .25) 62%, rgba(0, 0, 0, .1)); }
+.cover .txt { position: absolute; left: 110px; right: 110px; bottom: 120px; }
+.cover h1 { font: 700 168px/1 Vollkorn, Georgia, serif; letter-spacing: -0.015em; }
+.cover p { font-size: 52px; margin-top: 26px; max-width: 1300px; }
+.cover .url { color: var(--gold); font-weight: 700; font-size: 60px; margin-top: 34px; }
+table { border-collapse: collapse; width: 100%; margin-top: 8px; font-size: 36px; }
+th, td { text-align: left; padding: 12px 14px 12px 0; border-bottom: 1px solid rgba(232, 220, 196, .22); }
+th { color: var(--dim); font-weight: 500; font-size: 30px; }
+td.n { font-weight: 700; color: var(--gold); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="deck">
+
+<section class="slide cover">
+  <img src="img/creature.jpg" alt="Lovec skáče na hráče v chodbě osvětlené pochodní">
+  <div class="shade"></div>
+  <div class="txt">
+    <h1>Dungeon Escape</h1>
+    <p>Úniková hra v prohlížeči, ve které se příšery učí, kudy chodíte.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>O co ve hře jde</h2>
+  <div class="cols">
+    <ul>
+      <li>3D hra z pohledu první osoby, běží rovnou v prohlížeči</li>
+      <li>Najít <b>zlatý klíč</b> a vrátit se s ním k východu</li>
+      <li>V bludišti hlídají příšery: Hunter, Lurker, Keeper a Stalker</li>
+      <li>Tři obtížnosti, denní výzva a pět vedlejších map</li>
+    </ul>
+    <figure><img src="img/exit.jpg" alt="Východ z bludiště: kamenný oblouk a denní světlo"><figcaption>Východ: sem se s klíčem vracíte.</figcaption></figure>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Jak se hraje</h2>
+  <div class="cols">
+    <ul>
+      <li>Vidíte jen tam, kam dosvítí pochodeň<small>Jde zhasnout: ve tmě vás uvidí zhruba z poloviční dálky.</small></li>
+      <li>Běh je rychlý, ale hlasitý. Plížení je tiché a pomalé.</li>
+      <li>Schovat se do skříně, hodit kámen, natáhnout vábničku, zaklínit dveře</li>
+      <li>Na počítači i na telefonu</li>
+    </ul>
+    <figure><img src="img/torch.jpg" alt="Cihlová chodba osvětlená pochodní v ruce hráče"><figcaption>Pochodeň je jediné světlo, které máte.</figcaption></figure>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Příšery se učí vaše zvyky</h2>
+  <div class="cols">
+    <ul>
+      <li>Na každé křižovatce si počítají, kam jste zahnuli</li>
+      <li>Po jednom průchodu čekají stejnou odbočku na <b data-n="odds1">76 %</b>, po třech na <b data-n="odds3">87 %</b></li>
+      <li>Jakmile vezmete klíč, odhadnou cestu zpět a jdou vám naproti</li>
+      <li>Žádná neuronová síť: jen počítání, které hra umí vysvětlit</li>
+    </ul>
+    <figure><img src="img/junction.jpg" alt="Plán křižovatky se šipkami a procenty u každého směru"><figcaption>Křižovatka po třech průchodech: tři čárky, <span data-n="odds3">87 %</span>.</figcaption></figure>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Stejná cesta, jiný konec</h2>
+  <div class="cols">
+    <ul>
+      <li>První pokus: útěk za <b data-n="t1">53</b> sekund</li>
+      <li>Druhý pokus stejnou cestou: chycen ve <b data-n="t2">35</b>. sekundě</li>
+      <li>Křížky jsou místa, kam se příšery vydaly čekat hned po sebrání klíče</li>
+      <li>Hra po každém pokusu ukáže, co si příšera myslela</li>
+    </ul>
+    <figure><img src="img/ambush.jpg" alt="Plán druhého pokusu: žlutá stopa hráče a červené stopy příšer, které mu jdou naproti"><figcaption>Žlutě hráč, červeně příšery, zlatě cesta, kterou čekaly.</figcaption></figure>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Problém první: zvuk</h2>
+  <div class="cols">
+    <ul>
+      <li>Jak daleko je slyšet krok? Obyčejný kruh by prošel zdmi.</li>
+      <li>Zvuk se proto šíří po políčkách, kudy se dá projít</li>
+      <li>Sprint zasáhne <b data-n="sprint">39</b> políček, plížení jen <b data-n="sneak">4</b></li>
+      <li>Zavřené dveře a schodiště zvuk tlumí</li>
+    </ul>
+    <figure><img src="img/sound.jpg" alt="Plán chodeb, ve kterém se zvuk sprintu rozlévá jen chodbami"><figcaption>Kam dolehne sprint z jednoho místa.</figcaption></figure>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Další věci, které jsme řešili</h2>
+  <div class="cols">
+    <ul>
+      <li>Příšery se vznášely nad zemí<small>Dostaly kloubovou chůzi, stojná noha drží na podlaze.</small></li>
+      <li>Skříně na schování ucpaly chodby<small>Jsou zapuštěné do skály a hlídá to test.</small></li>
+      <li>Chytání a vidění skrz zdi<small>Šachty mají stěny, chycení přes zeď nejde.</small></li>
+      <li>Podvádění v žebříčku<small>Server si každý běh přehraje a zkratku skrz zeď odmítne.</small></li>
+    </ul>
+    <figure><img src="img/wardrobes.jpg" alt="Plán chodby se dvěma skříněmi zapuštěnými do zdi"><figcaption>Skříně ve výklencích, chodba zůstává volná.</figcaption></figure>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Co říká měření</h2>
+  <div class="cols">
+    <div>
+      <table>
+        <tr><th>Bot, devět pokusů</th><th>Odhad příšer</th></tr>
+        <tr><td>Chodí pořád stejně</td><td class="n"><span data-n="a0">44</span> → <span data-n="a8">94 %</span></td></tr>
+        <tr><td>V půlce změní trasu</td><td class="n">pád na <span data-n="b4">7 %</span></td></tr>
+        <tr><td>Čtyři pokusy po změně</td><td class="n">zpět na <span data-n="b8">66 %</span></td></tr>
+        <tr><td>Nejlehčí obtížnost</td><td class="n"><span data-n="c8">74 %</span></td></tr>
+      </table>
+      <ul style="margin-top:34px"><li>Boti se neumí schovat ani utéct, takže je příšery chytí častěji než člověka</li></ul>
+    </div>
+    <figure><img src="img/chart.jpg" alt="Graf: odhad příšer roste s každým pokusem, po změně trasy spadne a znovu roste"><figcaption>Jak jisté si byly odbočkou, kterou bot opravdu zvolil.</figcaption></figure>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Grafika a zvuk</h2>
+  <div class="cols">
+    <ul>
+      <li><b data-n="themes">13</b> prostředí, od hradního sklepa po elektrárnu</li>
+      <li><b data-n="models">165</b> vlastních modelů a <b data-n="sounds">100</b> zvuků</li>
+      <li>Skutečné světlo nese kvůli výkonu jen pár nejbližších pochodní</li>
+      <li>three.js, žádná instalace, žádný build</li>
+    </ul>
+    <figure><img src="img/worlds.jpg" alt="Čtyři prostředí hry: sklep, servisní křídlo, cisterna a elektrárna"><figcaption>Sklep, servisní křídlo, zatopená cisterna, elektrárna.</figcaption></figure>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Jak to vzniklo</h2>
+  <div class="cols">
+    <ul>
+      <li>Celé je to <b>vibecoding</b></li>
+      <li><b data-n="lines">8 430</b> řádků JavaScriptu a <b data-n="tests">44</b> testů</li>
+      <li>Bludiště nikdo nekreslí: generují se ze semínka, takže stejné číslo dá vždy stejnou mapu</li>
+      <li>Statické soubory a jeden Cloudflare Worker</li>
+    </ul>
+    <figure><img src="img/generated.jpg" alt="Plán dvou pater vygenerovaného bludiště"><figcaption>Jedno z vygenerovaných bludišť, obě patra.</figcaption></figure>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Jedno bludiště pro všechny</h2>
+  <div class="cols">
+    <ul>
+      <li>Každý týden jedno společné bludiště</li>
+      <li>Příšery v něm mají jednu paměť a učí se ze všech hráčů najednou</li>
+      <li>Odesílají se jen volby na křižovatkách, žádná jména</li>
+      <li>V pondělí se paměť smaže a začíná se znovu</li>
+    </ul>
+    <figure><img src="img/shared.jpg" alt="Plán bludiště s mnoha hráči na stejné trase a čárkami uprostřed"><figcaption>Mnoho hráčů, jedny čárky.</figcaption></figure>
+  </div>
+</section>
+
+<section class="slide cover">
+  <img src="img/exit.jpg" alt="Východ z bludiště">
+  <div class="shade"></div>
+  <div class="txt">
+    <h1>Co dál</h1>
+    <p>Zatím chybí: zahrát si za příšeru a podpora gamepadu.</p>
+    <p class="url">Zkuste utéct: balatrobot.com</p>
+  </div>
+</section>
+
+<div class="foot"><span>Dungeon Escape</span><span id="num"></span></div>
+</div>
+<script>
+const deck = document.getElementById('deck'), slides = [...document.querySelectorAll('.slide')], foot = document.querySelector('.foot'), num = document.getElementById('num');
+let cur = 0;
+function go(i) {
+  cur = Math.min(slides.length - 1, Math.max(0, i));
+  slides.forEach((s, k) => s.classList.toggle('on', k === cur));
+  foot.style.display = slides[cur].classList.contains('cover') ? 'none' : 'flex';
+  num.textContent = (cur + 1) + ' / ' + slides.length;
+  history.replaceState(null, '', '#' + (cur + 1));
+}
+addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown', 'Space', 'Enter'].includes(e.code)) { e.preventDefault(); go(cur + 1); }
+  else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.code)) { e.preventDefault(); go(cur - 1); }
+  else if (e.code === 'Home') go(0); else if (e.code === 'End') go(slides.length - 1);
+  else if (e.code === 'KeyF') (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {});
+});
+deck.addEventListener('click', e => go(cur + (e.clientX < innerWidth * .25 ? -1 : 1)));
+const fit = () => { deck.style.transform = 'scale(' + Math.min(innerWidth / 1920, innerHeight / 1080) + ')'; };
+addEventListener('resize', fit); fit();
+go((parseInt(location.hash.slice(1), 10) || 1) - 1);
+
+// numbers from the game's own export
+fetch('../presentation/data/film.json').then(r => r.json()).then(d => {
+  const pct = v => Math.round(v * 100) + ' %', h = d.harness, sp = v => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  const v = {
+    odds1: pct(d.attempts[1].splitOddsBefore[0].p), odds3: pct(d.attempts[3].splitOddsBefore[0].p), t1: Math.round(d.attempts[0].time), t2: Math.round(d.attempts[1].time),
+    sprint: d.noise.sprint.cells.length, sneak: d.noise.sneak.cells.length,
+    a0: Math.round(h['remembers/route/off'].splitOdds[0] * 100), a8: pct(h['remembers/route/off'].splitOdds[8]), b4: pct(h['remembers/switch/off'].splitOdds[4]), b8: pct(h['remembers/switch/off'].splitOdds[8]), c8: pct(h['cellar/route/on'].splitOdds[8]),
+    themes: d.counts.themes, models: d.counts.models, sounds: d.counts.sounds, lines: sp(d.counts.jsLines), tests: d.counts.tests,
+  };
+  document.querySelectorAll('[data-n]').forEach(el => { if (v[el.dataset.n] != null) el.textContent = v[el.dataset.n]; });
+}).catch(() => {});
+</script>
+</body>
+</html>

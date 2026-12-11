@@ -28,6 +28,10 @@ Probabilities are smoothed (Laplace-style, alpha 0.35) over the legal next moves
 
 **Habit traps.** A familiar hiding place gets watched from outside; an explorer who doubles back finds the way back watched; a trained creature taking an intercept fakes retreating steps (with a dragging hitch as the tell). The Bell Tower creature waits under the ladder after two recent ladder escapes, with breathing audible from the top. Creatures imitate the gear the explorer relies on (a decoy with an uneven tick, a latch with a second scrape); imitations make no real lure.
 
+## The Dungeon Remembers Everyone
+
+A shared weekly dungeon (layout seed from the ISO week) with one model for every player, kept on balatrobot.com. After a run the browser extracts its junction decisions and sends only those, plus the cells walked, hiding places used, seconds per region, habit numbers, outcome and time. The server validates every field and bound, limits each network (by a salted hash of its address) to 20 runs an hour, and trains with the same counting step as personal models (`trainDecisions`) at a crowd rate: learning rate 0.6, retention 0.97 and at most two counts per decision per run, so the model reflects many players and no single run dominates. Writes are optimistic (an update applies only if the row is unchanged since it was read; otherwise it retries). The shared model is never trained into or saved as a personal one.
+
 ## Measuring it
 
 The report scores the run against the model as it was at the start of the run: how often the forecast got the next four decisions right. `node bots/harness.mjs` runs route, hiding and switching bots for nine attempts on committed seeds and prints turn odds at the first split between two escapes, four-step accuracy, intercept plans, waiting creatures and outcomes; `--json` gives machine-readable output and `--rate`, `--retention` and `--difficulty` tune it.

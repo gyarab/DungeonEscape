@@ -1,11 +1,19 @@
-// Cloudflare deployment of the game (static files only). Deploy with: bash tools/deploy.sh
-// The Worker serves the runtime files copied into .deploy/; it is attached to balatrobot.com.
+// Cloudflare deployment of the game. Deploy with: bash tools/deploy.sh
+// The Worker serves the runtime files copied into .deploy/ and, under /api/, the shared memory of
+// "The Dungeon Remembers Everyone" (worker/index.js, D1 database below, schema worker/schema.sql).
+// It is attached to balatrobot.com; /excel and /kocofotky there are other Workers.
 {
   "name": "dungeon-escape",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": false,
   "assets": {
     "directory": "./.deploy",
-    "not_found_handling": "404-page"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "dungeon-everyone", "database_id": "f6ed23d3-f872-4eec-8330-ee894283b1d2" }
+  ]
 }

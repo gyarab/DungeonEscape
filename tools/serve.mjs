@@ -7,6 +7,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { handleEveryone, memoryStore } from '../js/share/everyone.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = Object.fromEntries(process.argv.slice(2).map(a => { const [k, v] = a.replace(/^--/, '').split('='); return [k, v ?? true]; }));
@@ -18,9 +19,21 @@ if (args.host === true || host === '0.0.0.0' && !args.yes) {
 }
 const ALLOWED = [/^\/$/, /^\/index\.html$/, /^\/css\/[\w.-]+\.css$/, /^\/js\/[\w./-]+\.js$/, /^\/vendor\/[\w.-]+\.(js|txt)$/, /^\/models\/manifest\.json$/, /^\/models\/[\w-]+\/[\w.-]+\.(bin|webp)$/, /^\/sounds\/library\.json$/, /^\/sounds\/[\w-]+\/[\w.-]+\.ogg$/, /^\/favicon\.ico$/];
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.bin': 'application/octet-stream', '.ogg': 'audio/ogg', '.txt': 'text/plain' };
+// "The Dungeon Remembers Everyone" API, kept in memory for local play and tests (EVR-001);
+// on balatrobot.com the Cloudflare Worker serves the same API from its database
+const everyone = memoryStore();
 const server = http.createServer((req, res) => {
   let url;
   try { url = decodeURIComponent(new URL(req.url, 'http://x').pathname); } catch { res.writeHead(400).end(); return; }
+  if (url.startsWith('/api/')) {
+    let body = '';
+    req.on('data', d => { body += d; if (body.length > 70000) req.destroy(); });
+    req.on('end', async () => {
+      const r = await handleEveryone({ method: req.method, path: url, body: req.method === 'POST' ? body : null, client: req.socket.remoteAddress ?? 'local' }, everyone);
+      res.writeHead(r.status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }).end(JSON.stringify(r.data));
+    });
+    return;
+  }
   if (url.includes('..') || !ALLOWED.some(r => r.test(url))) { res.writeHead(404).end('Not found'); return; }
   const file = path.join(root, url === '/' ? 'index.html' : url);
   fs.stat(file, (err, st) => {

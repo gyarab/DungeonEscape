@@ -2,7 +2,7 @@
 
 A first-person 3D escape game in the browser. Find the gold key, get back to the exit, and survive creatures that **learn how you run**: the turns you take, where you hide, when you sprint and which gear you use. Every escape and every capture teaches them, and the next attempt they wait where you usually go.
 
-Plain HTML, CSS and JavaScript modules with a vendored copy of three.js. No build step, no install, no network needed while playing. `PROMPT.md` is the living specification the game is built from.
+Plain HTML, CSS and JavaScript modules with a vendored copy of three.js. No build step, no install. Everything but the shared weekly dungeon works offline; your progress and your creatures' memory stay on your device. `PROMPT.md` is the living specification the game is built from.
 
 ## Play
 
@@ -34,7 +34,7 @@ Then open `http://192.168.1.20:8080/` on the other device. Binding to every inte
 
 ### Publishing to balatrobot.com
 
-`bash tools/deploy.sh` copies only the runtime files into `.deploy/` and deploys them with Cloudflare's `wrangler` as the Worker `dungeon-escape` (configured in `wrangler.jsonc`), which is attached to `balatrobot.com`. It needs a one-time `npx wrangler login`. The `/excel` and `/kocofotky` pages on the same domain are separate Workers and are not touched.
+`bash tools/deploy.sh` copies only the runtime files into `.deploy/` and deploys them with Cloudflare's `wrangler` as the Worker `dungeon-escape` (configured in `wrangler.jsonc`), which is attached to `balatrobot.com`. It needs a one-time `npx wrangler login`. The same Worker (`worker/index.js`) answers `/api/everyone` for the shared weekly dungeon from the D1 database `dungeon-everyone` (schema in `worker/schema.sql`); the local preview server offers the same API in memory, so the mode can be tried offline. The `/excel` and `/kocofotky` pages on the same domain are separate Workers and are not touched.
 
 ### Static hosting
 
@@ -65,6 +65,7 @@ Open the same address on the phone (see *Same Wi-Fi* above); landscape works bes
 ## What is in the game
 
 - **Escape the dungeon:** a generated two-floor dungeon per difficulty (Cellar Echoes, Hunt in the Dark, The Dungeon Remembers) with rooms, a locked shortcut, a secret wall, gate traps, drafts and collapses. **Daily Challenge** with a fixed seed per local date.
+- **The Dungeon Remembers Everyone** (online, on balatrobot.com): one dungeon a week, the same for every player, against creatures with one shared memory that every run there teaches. A new layout and a fresh memory every Monday. Your personal creatures are not affected.
 - **Side maps:** Service Wing (fuse, breaker, cameras or shutters), Flooded Cistern (pump, sluice, the Lurker), Bell Tower (three floors, bell, ladder stakeout, cage bluff), Iron Foundry (30-second lift crank, wet footprints, inspection mirror). Each has maintenance notes, an observation grille, a vault and an archive relay.
 - **The Keeper's Route:** a four-chapter campaign ending in the three-site Blackout; site changes persist, general habits carry between chapters.
 - **Bell Tower demo:** two escapes; the second shows the tower using what it learned from the first.

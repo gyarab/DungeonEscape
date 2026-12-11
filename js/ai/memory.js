@@ -58,12 +58,21 @@ export function odds(model, level, prev, cell, phase = 'explore', alpha = DEFAUL
 // regions:{name:seconds}, habits:{...}}. Contributions per decision are bounded per run.
 // A decision point the run never reached fades four times more slowly than one it passed.
 export function train(model, level, run, opts = {}) {
-  const o = { ...DEFAULT_LEARNING, ...opts };
   trainSite(model, run.site);
   trainTraps(model, run.traps, run.outcome);
+  return trainDecisions(model, {
+    seen: decisionsFromTrail(level, run.trail, run.keyTime ?? Infinity),
+    cells: [...new Set(run.trail.map(s => s.cell))], hides: run.hides, regions: run.regions,
+  }, opts);
+}
+
+// The counting half of training, without the layout: decisions already extracted from a run
+// ({key, next, phase}), the cells walked, hiding places used and seconds per region. The shared
+// "Dungeon Remembers Everyone" memory trains with this on the server (EVR-001).
+export function trainDecisions(model, { seen = [], cells = [], hides = [], regions = {} }, opts = {}) {
+  const o = { ...DEFAULT_LEARNING, ...opts };
   const rate = Math.max(0, o.rate), keep = Math.min(0.999, Math.max(0, o.retention));
   const keepUnreached = 1 - (1 - keep) / 4;
-  const seen = decisionsFromTrail(level, run.trail, run.keyTime ?? Infinity);
   const reached = new Set(seen.map(d => d.key));
   for (const table of [model.trans, model.escape]) {
     for (const k of Object.keys(table)) {
@@ -91,16 +100,15 @@ export function train(model, level, run, opts = {}) {
   }
   // per-cell visits: decayed and bounded (one count per cell per run)
   for (const c of Object.keys(model.visits)) { model.visits[c] *= keep; if (model.visits[c] < 0.02) delete model.visits[c]; }
-  const cells = new Set(run.trail.map(s => s.cell));
-  for (const c of cells) model.visits[c] = (model.visits[c] ?? 0) + rate;
+  for (const c of new Set(cells)) model.visits[c] = (model.visits[c] ?? 0) + rate;
   // hiding preferences: a spot used in this run counts once (twice at most)
   for (const h of Object.keys(model.hides)) { model.hides[h] *= keep; if (model.hides[h] < 0.02) delete model.hides[h]; }
   const hideCounts = {};
-  for (const h of run.hides ?? []) hideCounts[h] = Math.min(2, (hideCounts[h] ?? 0) + 1);
+  for (const h of hides ?? []) hideCounts[h] = Math.min(2, (hideCounts[h] ?? 0) + 1);
   for (const [h, n] of Object.entries(hideCounts)) model.hides[h] = (model.hides[h] ?? 0) + n * rate;
   // time per region (seconds, decayed)
   for (const r of Object.keys(model.regions)) model.regions[r] *= keep;
-  for (const [r, s] of Object.entries(run.regions ?? {})) model.regions[r] = (model.regions[r] ?? 0) + Math.min(120, s) * rate;
+  for (const [r, s] of Object.entries(regions ?? {})) model.regions[r] = (model.regions[r] ?? 0) + Math.min(120, s) * rate;
   model.runs += 1;
   return model;
 }

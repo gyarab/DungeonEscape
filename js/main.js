@@ -18,6 +18,7 @@ import './modes/campaign.js';
 import './modes/extras.js';
 import './modes/workshop.js';
 import './modes/practice.js';
+import './modes/everyone.js';
 
 const $ = s => document.querySelector(s);
 const el = (tag, attrs = {}, ...kids) => {
@@ -86,6 +87,7 @@ class App {
       el('div', { class: 'menu' },
         el('button', { class: 'primary', onclick: () => this.startStandard() }, 'Escape the dungeon', el('small', {}, `${diff.name} · attempt ${model.runs + 1} on this layout`)),
         el('button', { onclick: () => this.playSetup() }, 'Difficulty and loadout', el('small', {}, `${s.loadout.map(toolName).join(' + ')}`)),
+        el('button', { onclick: () => m.everyone?.(this) }, 'The Dungeon Remembers Everyone', el('small', {}, 'One dungeon a week, one memory shared by every player')),
         el('button', { onclick: () => this.startDaily() }, 'Daily Challenge', el('small', {}, `${dailySeed().key} · Castle Crypt and Ashen Catacombs`)),
         el('button', { onclick: () => m.campaignMenu?.(this) }, "The Keeper's Route", el('small', {}, 'Campaign: four chapters')),
         el('button', { onclick: () => m.sideMenu?.(this) }, 'Side maps', el('small', {}, 'Service Wing · Flooded Cistern · Bell Tower · Iron Foundry')),
@@ -222,7 +224,7 @@ class App {
     this.fullscreen(false, true);
     this.run = cfg;
     const level = cfg.level;
-    const model = cfg.model ?? (cfg.scope === 'tutorial' || cfg.scope === 'challenge' ? null : progress.loadModel(level.meta.mapKey, cfg.scope));
+    const model = cfg.model ?? (ISOLATED.has(cfg.scope) ? null : progress.loadModel(level.meta.mapKey, cfg.scope));
     this.model = model;
     const sim = new Sim({
       level, model: model ? JSON.parse(JSON.stringify(model)) : undefined,
@@ -475,7 +477,7 @@ class App {
     res.trail = sim.rec.trail.map(s => s.cell);
     // train after wins and captures, keeping tutorial play and imported challenges isolated
     let trained = null;
-    if (cfg.scope !== 'tutorial' && cfg.scope !== 'challenge' && this.model) {
+    if (!ISOLATED.has(cfg.scope) && this.model) {
       trained = JSON.parse(JSON.stringify(sim.model));   // includes per-run locker scratches
       const rate = (this.settings.learningRate ?? 1) * (cfg.learning ?? 1);
       train(trained, sim.level, sim.runRecord(), { rate, retention: this.settings.retention });
@@ -528,6 +530,10 @@ class App {
     return this.startRun({ ...cfg, level: cfg.level });
   }
 }
+
+// scopes whose model is never trained or saved on this device: the tutorial, friend challenges,
+// and the shared weekly dungeon (trained on the server instead, EVR-001)
+const ISOLATED = new Set(['tutorial', 'challenge', 'everyone']);
 
 export function toolName(t) { return { decoy: 'Wind-up decoy', wedge: 'Door wedge', spareOil: 'Spare oil' }[t] ?? t; }
 export function fmtTime(s) { const m = Math.floor(s / 60), r = s - m * 60; return `${m}:${r.toFixed(1).padStart(4, '0')}`; }

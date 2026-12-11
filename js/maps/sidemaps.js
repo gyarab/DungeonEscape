@@ -1,0 +1,211 @@
+// Hand-built side maps (MAP-002, MAP-003, MAP-004, FND-001). Each floor is an ASCII plan;
+// the same letter at the same place on two floors joins them (S stair, H ladder).
+//   # wall   . floor   D door   ~ water   = raised walkway   g dry grate   S stair   H ladder
+//   w hiding place (entrance: the open neighbour)   X exit   @ spawn   K gold key   L locked door
+//   $ secret wall   B barricade   N narrow cut-through   Z shutter / sluice   o blocked centrepiece
+//   space: void (outside)
+// Entities on floor cells: f fuse  b breaker  t terminal  c camera  p pump  e bell  n note
+//   v vault  r relay  G observation grille  C cage  m mirror  k lift crank  O oil  s stones
+//   h Hunter lair  u Lurker lair  P speed potion  I invisibility potion  M map  R survivor  l lever  y bronze key
+import { Level, T } from '../core/grid.js';
+
+const TILE = { '#': T.WALL, '.': T.FLOOR, D: T.DOOR, '~': T.WATER, '=': T.WALKWAY, g: T.GRATE, S: T.STAIR, H: T.LADDER, X: T.EXIT, L: T.LOCKED, $: T.SECRET, B: T.BARRICADE, N: T.NARROW, Z: T.SHUTTER, o: T.BLOCK, ' ': T.VOID };
+const ENTITY = { f: 'fuse', b: 'breaker', t: 'terminal', c: 'camera', p: 'pump', e: 'bell', n: 'note', v: 'vault', r: 'relay', G: 'grille', C: 'cage', m: 'mirror', k: 'crank', O: 'oil', s: 'stones', P: 'potionSpeed', I: 'potionInvis', M: 'mapReveal', R: 'survivor', l: 'lever', y: 'bronzeKey', K: 'key' };
+
+export const SIDE_MAPS = {
+  service: {
+    name: 'Service Wing', theme: 'service', surface: 'steel', dark: true, creatures: ['hunter'], hideModel: 'service-locker', hideKind: 'locker',
+    floors: [[
+      '#######################',
+      '#X@...D.....#w.t......#',
+      '#.###.#####.#.####.##.#',
+      '#.#f#.#...#...#..#..#.#',
+      '#.#.#.#.#.#####.##.##.#',
+      '#...#...#..b..#.......#',
+      '###.#####.###.#.#####.#',
+      '#c..#...Z...#.....#.n.#',
+      '#.#.#.#.#.#.####.##.#.#',
+      '#.#...#...#..G.#..w.#.#',
+      '#.#####.#.####.##.###.#',
+      '#.....w.#..r....N...K.#',
+      '#.#.#####.###.#.#.###.#',
+      '#.#..h....#...#...#y..#',
+      '#######################',
+    ]],
+    notes: ['Maintenance log, Service Wing: "The breaker takes one circuit at a time. Cameras or shutters — never both. The last keeper left by the shutter and came back by the tower."'],
+    grille: { look: [13, 7], yaw: -Math.PI / 2 },
+    cameras: [[1, 7, 0, 0.6], [19, 9, 0, -2.4]],
+  },
+  cistern: {
+    name: 'Flooded Cistern', theme: 'cistern', surface: 'damp', damp: true, creatures: ['lurker'], prints: true, keyKeepsAsleep: false,
+    floors: [[
+      '#######################',
+      '#X@..#.......#....n...#',
+      '#.##.#.#####.#.######.#',
+      '#.w#...#~~~~~~~~~~~#..#',
+      '#.##.###~=========~#.##',
+      '#....#~~~=~~~~~~~=~#..#',
+      '###.##~p~=~~~o~~~=~~~.#',
+      '#...Z~~~~=~~~~~~~=~#..#',
+      '#.#.#~~~~=========~#.##',
+      '#.#.#~~~~~~~~~~~~~~#..#',
+      '#.#.######Z####.####.##',
+      '#.#..G...#...#.....u..#',
+      '#.####.#.#.#.#.###.##.#',
+      '#..r...#...#.w.v#..K..#',
+      '#######################',
+    ]],
+    notes: ['Cistern ledger: "Drain the basin and the sluice lets you through the short way. The Lurker sleeps under the pump house. It always hears the pump."'],
+    grille: { look: [10, 5], yaw: Math.PI },
+    pump: { drainTime: 6 },
+  },
+  tower: {
+    name: 'Bell Tower', theme: 'tower', surface: 'stone', creatures: ['hunter'], stalker: true,
+    floorNames: ['Tower Entrance', 'Clock Landing', 'Belfry'],
+    floors: [
+      [
+        '###############',
+        '#X@....#.....H ',
+        '#.###..#.###.# ',
+        '#.#w#..D...#.# ',
+        '#.#.#.##.#.#.# ',
+        '#...#...S#...# ',
+        '###.###.##.#.# ',
+        '#.....#....#.# ',
+        '#.###.####.#.# ',
+        '#..h....w.....#',
+        '###############',
+      ],
+      [
+        '###############',
+        '#.....#......# ',
+        '#.###.#.####.# ',
+        '#.#n#...#..#.# ',
+        '#.#.#####..#.# ',
+        '#...#...S..w.# ',
+        '#.#.#.#.##.#.# ',
+        '#.#...#..G.#.# ',
+        '#.#####.####.# ',
+        '#.....S......# ',
+        '###############',
+      ],
+      [
+        '###############',
+        '#....e..#....H ',
+        '#.###.#.#.##.# ',
+        '#.#K#.#...#..# ',
+        '#.#.#.#####.## ',
+        '#...#...C...v# ',
+        '#.#####.###.## ',
+        '#.....#.#r.... ',
+        '###.#.#.#.###. ',
+        '#.....S.....w. ',
+        '###############',
+      ],
+    ],
+    notes: ['Bell keeper\'s note: "Ring the bell and it climbs to you. Take the outside ladder while it climbs. It has learned the ladder before — listen below before you go down."'],
+    grille: { look: [8, 5], yaw: Math.PI / 2, floor: 0 },
+  },
+  foundry: {
+    name: 'Iron Foundry', theme: 'foundry', surface: 'steel', creatures: ['hunter'], prints: true, mirror: true,
+    floorNames: ['Casting Floor', 'Steel Gallery'],
+    floors: [
+      [
+        '#######################',
+        '#X....k..#...........##',
+        '#@~~~~...#.####.###..##',
+        '#.~~~~.ggg.#oo#.#w#..##',
+        '#.~~w~.g.#.#oo#.#.#..##',
+        '#.~~~~.g.#.####...#..##',
+        '#.......S#......#.#.S.#',
+        '###.######.###.##.#.#.#',
+        '#.....~~~....#.....#..#',
+        '#.###.~~~.##.#####.#.##',
+        '#..G#.......h#..K..m..#',
+        '#######################',
+      ],
+      [
+        '#######################',
+        '#      ######         #',
+        '#      #....#         #',
+        '#      #.##.#         #',
+        '#      #.##.#         #',
+        '#      #....=======   #',
+        '#       S##.#     =.S #',
+        '#         #.#     =.. #',
+        '#         #.=======.  #',
+        '#         #.#      .  #',
+        '#         #u#      .w #',
+        '#######################',
+      ],
+    ],
+    notes: [],
+    grille: { look: [12, 8], yaw: 0 },
+    lift: { crankTime: 30 },
+  },
+};
+
+export function buildSideMap(id, opts = {}) {
+  const def = SIDE_MAPS[id];
+  const F = def.floors.length, H = def.floors[0].length, W = Math.max(...def.floors.flat().map(r => r.length));
+  const level = new Level(W, H, F);
+  const entities = [], spawns = { hunter: [], lurker: [] };
+  let spawn = -1, exit = -1, key = -1;
+  const hideChars = [];
+  for (let f = 0; f < F; f++) for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const ch = def.floors[f][y][x] ?? ' ';
+    const id = level.id(x, y, f);
+    if (TILE[ch] != null) level.type[id] = TILE[ch];
+    else level.type[id] = T.FLOOR;
+    if (ch === '@') spawn = id;
+    if (ch === 'X') exit = id;
+    if (ch === 'w') { level.type[id] = T.WALL; hideChars.push(id); }
+    if (ch === 'h') spawns.hunter.push(id);
+    if (ch === 'u') spawns.lurker.push(id);
+    if (ENTITY[ch]) { entities.push({ kind: ENTITY[ch], cell: id }); if (ch === 'K') key = id; }
+  }
+  // links: matching S or H cells on different floors
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    for (const [ch, kind, cost] of [['S', 'stair', 5], ['H', 'ladder', 6]]) {
+      const fs = [];
+      for (let f = 0; f < F; f++) if ((def.floors[f][y][x] ?? ' ') === ch) fs.push(f);
+      if (kind === 'stair') for (let i = 0; i + 1 < fs.length; i++) level.addLink(level.id(x, y, fs[i]), level.id(x, y, fs[i + 1]), kind, cost);
+      else if (fs.length >= 2) level.addLink(level.id(x, y, fs[0]), level.id(x, y, fs[fs.length - 1]), kind, cost * (fs[fs.length - 1] - fs[0]));
+    }
+  }
+  for (const id of hideChars) {
+    const [x, y, f] = level.xyf(id);
+    const open = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([dx, dy]) => level.id(x + dx, y + dy, f)).filter(n => level.walkable(n));
+    if (open.length) level.addHide(id, open[0], def.hideKind ?? 'wardrobe');
+  }
+  // the stair pairs in the plans include the upper landing; mark shaft cells so the renderer
+  // knows which is the bottom
+  const links = {};
+  for (const [a, list] of level.links) for (const l of list) if (level.xyf(l.to)[2] > level.xyf(a)[2]) (links[l.kind] ??= []).push([a, l.to]);
+  const theme = def.theme;
+  Object.assign(level.meta, {
+    map: id, mapKey: `map:${id}`, seed: 7000 + Object.keys(SIDE_MAPS).indexOf(id), spawn, exit, keyCell: key,
+    spawnYaw: 0, themes: Array(F).fill(theme), entities, events: [], rooms: [], links: { stair: links.stair?.[0] ?? [], ladder: links.ladder?.[0] ?? [] },
+    surface: def.surface, damp: def.damp, dark: def.dark, prints: def.prints, hideModel: def.hideModel, def,
+    creatureSpawns: (def.creatures ?? []).map(k => spawns[k]?.shift() ?? -1),
+    ladderModel: id === 'tower' || id === 'foundry' ? 'ladder-iron' : 'ladder-wood',
+  });
+  level.floorNames = def.floorNames ?? [def.name];
+  // spawn faces the open way out of the start
+  const open = level.openSides(spawn).filter(n => n !== exit);
+  if (open.length) { const a = level.center(spawn), b = level.center(open[0]); level.meta.spawnYaw = Math.atan2(-(b.x - a.x), -(b.z - a.z)); }
+  for (let id2 = 0; id2 < level.size; id2++) {
+    const [x, y] = level.xyf(id2);
+    level.regions.set(id2, `${level.xyf(id2)[2]}:${y < H / 2 ? 'north' : 'south'}-${x < W / 2 ? 'west' : 'east'}`);
+  }
+  if (opts.site) applySiteState(level, opts.site);
+  return level;
+}
+
+// Campaign changes a player made earlier at a site persist (BFL-003): broken wedges, forced
+// vaults, dropped barricades and opened shortcuts.
+export function applySiteState(level, site) {
+  for (const c of site.opened ?? []) level.open[c] = 1;
+  for (const c of site.barricades ?? []) { level.type[c] = T.FLOOR; level.open[c] = 1; level.marks.set(c, { ...(level.marks.get(c) ?? {}), remains: 'barricade' }); }
+  level.meta.site = site;
+}

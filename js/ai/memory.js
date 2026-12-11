@@ -57,6 +57,7 @@ export function odds(model, level, prev, cell, phase = 'explore', alpha = DEFAUL
 // A decision point the run never reached fades four times more slowly than one it passed.
 export function train(model, level, run, opts = {}) {
   const o = { ...DEFAULT_LEARNING, ...opts };
+  trainSite(model, run.site);
   const rate = Math.max(0, o.rate), keep = Math.min(0.999, Math.max(0, o.retention));
   const keepUnreached = 1 - (1 - keep) / 4;
   const seen = decisionsFromTrail(level, run.trail, run.keyTime ?? Infinity);
@@ -168,20 +169,33 @@ export function trainHabits(model, run, rate = 1, keep = 0.8) {
   for (const [k, v] of Object.entries(run.habits ?? {})) h[k] = (h[k] ?? 0) + Math.min(1, v) * rate * (1 - keep);
 }
 
-// Remove the strongest learned escape route (archive relay, BFL-004): drop the most
-// confident escape decision chain without wiping hiding history or the whole model.
-export function forgetStrongestRoute(model) {
+// Remove the strongest learned escape route (archive relay, BFL-004): follow the most
+// confident escape forecast from its strongest decision and drop the decisions along it,
+// without wiping hiding history, region counts or the rest of the model.
+export function forgetStrongestRoute(model, level) {
   let bestK = null, best = 0;
   for (const [k, nexts] of Object.entries(model.escape)) {
     const total = Object.values(nexts).reduce((a, b) => a + b, 0);
     if (total > best) { best = total; bestK = k; }
   }
   if (!bestK) return 0;
-  // drop that decision and others sharing its strongest next cell chain
-  let removed = 0;
-  const strongNext = Object.entries(model.escape[bestK]).sort((a, b) => b[1] - a[1])[0][0];
-  for (const k of Object.keys(model.escape)) {
-    if (k === bestK || k.startsWith(bestK.split('>')[1] + '>') || k.endsWith('>' + strongNext)) { delete model.escape[k]; removed++; }
+  const [prev, cell] = bestK.split('>').map(Number);
+  const chain = new Set([bestK]);
+  if (level) {
+    const fc = forecast(model, level, prev, cell, 'escape', 12, { maxCells: 200 });
+    for (const st of fc.steps) chain.add(dkey(st.prev, st.cell));
   }
+  let removed = 0;
+  for (const k of chain) if (model.escape[k]) { delete model.escape[k]; removed++; }
   return removed;
+}
+
+// Map-specific habits the creatures carry between attempts at one site (CAM-001, BFL-001)
+export function trainSite(model, site = {}) {
+  if (!site.map) return;
+  if (site.map === 'tower') {
+    const t = (model.tower ??= { ladderEscapes: [], bluffs: 0 });
+    if (site.escaped) t.ladderEscapes = [...t.ladderEscapes, Boolean(site.ladderEscape)].slice(-3);
+    if (site.bluffUsed) t.bluffs = (t.bluffs ?? 0) + 1;
+  }
 }

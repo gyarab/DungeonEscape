@@ -8,6 +8,7 @@ import { planAmbush, likelyArea, clawMarks, relativeLabel, PLAN } from '../ai/pl
 import { odds, hotspots, emptyModel, scoreTrail, isDecision } from '../ai/memory.js';
 import { Recorder } from './recorder.js';
 import { features } from './features.js';
+import './sidefeatures.js';
 
 export const PLAYER = {
   radius: 0.24, walk: 2.15, sprint: 3.75, sneak: 1.15, eye: 1.48,
@@ -150,7 +151,10 @@ export class Sim {
 
     if (p.climb) this.updateClimb(dt);
     else if (p.hidden) { if (pressed.has('interact')) this.leaveHide(); }
-    else if (p.peek) { this.feature.updatePeek?.(dt, pressed); if (pressed.has('interact') || pressed.has('mirror')) this.feature.endPeek?.(); }
+    else if (p.peek) {
+      const handled = this.feature.updatePeek?.(dt, pressed);
+      if (!handled && (pressed.has('interact') || pressed.has('mirror'))) this.endPeek();
+    }
     else {
       this.movePlayer(dt, input);
       this.handleActions(pressed, input);
@@ -634,6 +638,20 @@ export class Sim {
     } else this.message('Your torch is where you left it: pick it up on that tile');
   }
 
+  // ---------------- looking through grilles, feeds and the mirror (BFL-002, FND-003) ----------------
+  startPeek(view) {
+    const p = this.player;
+    p.peek = { ...view };
+    p.frozen = true; p.moving = false;
+    this.emit({ type: 'peek', on: true, label: view.label });
+  }
+  endPeek() {
+    const p = this.player;
+    if (!p.peek) return;
+    p.peek = null; p.frozen = false;
+    this.emit({ type: 'peek', on: false });
+  }
+
   // ---------------- climbing ----------------
   startClimb(link) {
     const p = this.player;
@@ -921,6 +939,7 @@ export class Sim {
       trail: this.rec.trail, keyTime: this.keyTaken ? this.keyTime : Infinity,
       hides: this.rec.hides, regions: this.rec.regions, outcome: this.outcome,
       habits: this.habits(),
+      site: { map: this.level.meta.map, escaped: this.outcome === 'escape', ladderEscape: Boolean(this.flags.ladderEscape), bluffUsed: Boolean(this.flags.bluffUsed) },
     };
   }
   habits() {

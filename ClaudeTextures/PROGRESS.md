@@ -117,42 +117,61 @@ agent against the references and fixed, but not yet seen by the user.
 | under-altar, boulder, tomb, skeleton, crypt-bonfire | props_d | second review fixes applied, browser-checked | 728 / 2576 / 348 / 4378 / 1128 |
 | key, service-key | props_e | second review fixes applied, browser-checked | 772 / 604 |
 | service-breaker, service-locker, service-door | props_e | reviewed, passed, polish applied | 404 / 388 / 752 |
-| service-concrete, service-tile | walls_b | built, two rounds, browser-checked; review pending | 1762 / 1154 |
-| service-pipe, service-pipe-elbow, service-pipe-bracket | props_f | built, browser-checked; review pending | 200 / 260 / 196 |
-| service-lamp, service-fuse, service-sign | props_f | built, browser-checked; review pending | 108 / 196 / 12 |
-| service-camera, service-terminal, service-vent | props_f | built, browser-checked; review pending | 212 / 178 / 104 |
-| service-shutter, service-shutter-box | props_f | built, browser-checked; review pending | 244 / 208 |
-| key-bronze, stone-throw, map-fragment, oil-flask | props_g | built, browser-checked; review pending | 772 / 80 / 96 / 224 |
-| door-wedge, door-wedge-snapped, noise-decoy, lantern | props_g | built, browser-checked; review pending | 12 / 24 / 244 / 648 |
-| ladder-wood, ladder-iron, trap-plate | props_g | built, browser-checked; review pending | 168 / 152 / 220 |
-| door-wood, portcullis | props_h | built, browser-checked; review pending | 576 / 616 |
-| gate-chain, gate-pulley, gate-lever | props_h | built, browser-checked; review pending | 396 / 252 / 172 |
-| stone-arch, under-arch | props_h | built, browser-checked; review pending | 748 / 748 |
-| crypt-ceiling, castle-ceiling | walls_c | built, browser-checked; review pending | 1154 each |
-| cave-wall, cave-floor, cave-ceiling | walls_c | built, two rounds, browser-checked; review pending | 1762 / 1154 / 1154 |
-| cistern-wall, cistern-floor | walls_c | built, browser-checked; review pending | 1762 / 1154 |
-| cave-outcrop, cave-rubble | props_i | built, browser-checked; review pending | 1080 / 1156 |
-| secret-door, sliding-slab | props_i | built, browser-checked; review pending | 792 / 420 |
-| shortcut-lever, route-plaque | props_i | built, browser-checked; review pending | 348 / 44 |
-| walkway-straight, walkway-corner, walkway-end, walkway-railing | props_j | built, browser-checked; review pending | 388 / 388 / 500 / 92 |
-| stone-steps, cistern-arch | props_j | built, browser-checked; review pending | 88 / 748 |
-| cistern-pump, water-gauge, intake-grate, drain-outlet, sluice-gate | props_j | built, browser-checked; review pending | 752 / 140 / 188 / 116 / 492 |
-| tower-wall | walls_c | built, two rounds, browser-checked; review pending | 1762 |
-| spiral-step, spiral-handrail, belfry-arch | props_k | built, browser-checked; review pending | 56 / 104 / 748 |
-| tower-bell, bell-rope, ladder-caged, hanging-metal | props_k | built, browser-checked; review pending | 414 / 184 / 312 / 406 |
-| field-log, archive-vault, archive-relay | props_l | built, browser-checked; review pending | 364 / 244 / 328 |
-| maintenance-cage, escape-hatch, observation-grille | props_l | built, browser-checked; review pending | 984 / 300 / 40 |
-| barricade, barricade-collapsed | props_l | built, browser-checked; review pending | 308 / 308 |
-| paper-sketch, paper-roster, paper-survey | props_l | built, two rounds, browser-checked; review pending | 96 each |
-| foundry-grating | walls_c | built, browser-checked; review pending | 1154 |
-| foundry-furnace, foundry-lift, transfer-gate | props_m | built, browser-checked; review pending | 268 / 420 / 504 |
-| puddle, bootprints, inspection-mirror | props_m | built, browser-checked; review pending | 80 / 112 / 228 |
-| worker | monsters | built, two rounds, browser-checked; review pending | 16048 |
+| service-concrete, service-tile | walls_b | built, reviewed 2026-12-11, fixes applied | 1762 / 1154 |
+| service-pipe, service-pipe-elbow, service-pipe-bracket | props_f | built, reviewed 2026-12-11, fixes applied | 200 / 260 / 196 |
+| service-lamp, service-fuse, service-sign | props_f | built, reviewed 2026-12-11, fixes applied | 108 / 196 / 12 |
+| service-camera, service-terminal, service-vent | props_f | built, reviewed 2026-12-11, fixes applied | 212 / 178 / 104 |
+| service-shutter, service-shutter-box | props_f | built, reviewed 2026-12-11, fixes applied | 244 / 208 |
+| key-bronze, stone-throw, map-fragment, oil-flask | props_g | built, reviewed 2026-12-11, fixes applied | 772 / 80 / 96 / 224 |
+| door-wedge, door-wedge-snapped, noise-decoy, lantern | props_g | built, reviewed 2026-12-11, fixes applied | 12 / 24 / 244 / 648 |
+| ladder-wood, ladder-iron, trap-plate | props_g | built, reviewed 2026-12-11, fixes applied | 168 / 152 / 220 |
+| door-wood, portcullis | props_h | built, reviewed 2026-12-11, fixes applied | 576 / 616 |
+| gate-chain, gate-pulley, gate-lever | props_h | built, reviewed 2026-12-11, fixes applied | 396 / 252 / 172 |
+| stone-arch, under-arch | props_h | built, reviewed 2026-12-11, fixes applied | 748 / 748 |
+| crypt-ceiling, castle-ceiling | walls_c | built, reviewed 2026-12-11, fixes applied | 1154 each |
+| cave-wall, cave-floor, cave-ceiling | walls_c | built, reviewed 2026-12-11, fixes applied | 1762 / 1154 / 1154 |
+| cistern-wall, cistern-floor | walls_c | built, reviewed 2026-12-11, fixes applied | 1762 / 1154 |
+| cave-outcrop, cave-rubble | props_i | built, reviewed 2026-12-11, fixes applied | 1080 / 1156 |
+| secret-door, sliding-slab | props_i | built, reviewed 2026-12-11, fixes applied | 792 / 420 |
+| shortcut-lever, route-plaque | props_i | built, reviewed 2026-12-11, fixes applied | 348 / 44 |
+| walkway-straight, walkway-corner, walkway-end, walkway-railing | props_j | built, reviewed 2026-12-11, fixes applied | 388 / 388 / 500 / 92 |
+| stone-steps, cistern-arch | props_j | built, reviewed 2026-12-11, fixes applied | 88 / 748 |
+| cistern-pump, water-gauge, intake-grate, drain-outlet, sluice-gate | props_j | built, reviewed 2026-12-11, fixes applied | 752 / 140 / 188 / 116 / 492 |
+| tower-wall | walls_c | built, reviewed 2026-12-11, fixes applied | 1762 |
+| spiral-step, spiral-handrail, belfry-arch | props_k | built, reviewed 2026-12-11, fixes applied | 56 / 104 / 748 |
+| tower-bell, bell-rope, ladder-caged, hanging-metal | props_k | built, reviewed 2026-12-11, fixes applied | 414 / 184 / 312 / 406 |
+| field-log, archive-vault, archive-relay | props_l | built, reviewed 2026-12-11, fixes applied | 364 / 244 / 328 |
+| maintenance-cage, escape-hatch, observation-grille | props_l | built, reviewed 2026-12-11, fixes applied | 984 / 300 / 40 |
+| barricade, barricade-collapsed | props_l | built, reviewed 2026-12-11, fixes applied | 308 / 308 |
+| paper-sketch, paper-roster, paper-survey | props_l | built, reviewed 2026-12-11, fixes applied | 96 each |
+| foundry-grating | walls_c | built, reviewed 2026-12-11, fixes applied | 1154 |
+| foundry-furnace, foundry-lift, transfer-gate | props_m | built, reviewed 2026-12-11, fixes applied | 268 / 420 / 504 |
+| puddle, bootprints, inspection-mirror | props_m | built, reviewed 2026-12-11, fixes applied | 80 / 112 / 228 |
+| worker | monsters | built, reviewed 2026-12-11, fixes applied | 16048 |
 | crypt-wall-b, crypt-wall-c | walls | built, browser-checked mixed with crypt-wall; review pending | 1762 each |
+| tower-wall-b, cistern-wall-b | walls_c | built, browser-checked mixed with their originals; review pending | 1762 each |
 | hunter | monsters | detail and colour passes done at the user's request; verdict pending | 18086 |
 | lurker | monsters | same, with a stained sack over the head instead of a skull (pending) | 19110 |
 
 Reviewer findings that became rules:
+- (2026-12-11 round, two reviewers, 84 models: 43 passed, 41 fixed.) A matt black never looks
+  black under the game's head-on light: its specular floor equals the walls' albedo and it reads
+  tan. Dark glass, bores and openings are therefore GLOSSY black (roughness 0.1): black with one
+  small glint. `Metal`'s 'dark' layer does this now.
+- Chamfer strips on a low-poly stone box bake as rows of dark dashes. Use `low_box(...,
+  chamfer=0)` for stone; the normal map carries the rounded edge.
+- The bake only sees what is in front of the nearest high-poly surface: detail set back inside
+  a solid casing (the furnace's coals) bakes as the casing. Build such things proud of the face.
+- A thin shell (bucket, bell lip) displaced along its normals crosses itself and bakes black
+  slits: dent it along a fixed axis instead.
+- Rock: bedding drawn as contour lines reads as wood grain. `_rock()` in walls_c now makes
+  broken planes from the polygonal-stone generator.
+- Small pale props near the player (wedge, keys, hatch) need albedo two to three times darker
+  than furniture, or they read as plastic.
+- A secret door must not have a frame; a pile must have height; a blank sheet needs its drawing
+  visible at 2 m.
+- Not done from that round: the worker's face, the walkway-end treads, joints across the arch
+  soffits, a rounder look for the cave floor's wet shine.
 - Wood: 30-40% darker than first tried, greyer, matt, finer grain, dirt at the floor, dust on tops.
 - Glass is opaque in the game: near-black tinted body, very low roughness, thin dust film, liquid as
   a dark-to-light gradient with no marbling.

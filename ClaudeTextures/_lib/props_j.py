@@ -98,7 +98,7 @@ def steps(name='stone-steps'):
     co_set(hi, p)
     chip(hi, [((0.4, -0.3, 0.2), 0.07, 0.009), ((-0.4, 0.0, 0.4), 0.06, 0.008)], 3)
     hi.data.materials.append(stone_mat(name + '-stone', WET, bump=3.0, seed=31.0, moss=0.9, dirt=0.4, cracks=1.0, lichen=0.2))
-    low = C.join([low_box((0.8, 0.6, 0.2), (0, 0.0, 0.1), chamfer=0.012), low_box((0.8, 0.3, 0.2), (0, 0.15, 0.3), chamfer=0.012)], name)
+    low = C.join([low_box((0.8, 0.6, 0.2), (0, 0.0, 0.1), chamfer=0), low_box((0.8, 0.3, 0.2), (0, 0.15, 0.3), chamfer=0)], name)     # no chamfer strips: they bake as dark dashes
     C.finish_prop(name, [hi], low, uv='smart', cage=0.035, ray=0.07, ao=0.85, ao_dist=0.2, sharp=40, fix=False)
 
 
@@ -188,11 +188,21 @@ def drain(name='drain-outlet'):
     """Drain outlet: the flanged mouth of a cast pipe standing out of the wall, black inside."""
     m = iron(name, 78)
     zc = 0.2
-    m.rod([(0, 0.2, zc), (0, -0.02, zc)], 0.16, lo=14, sides=48)
-    m.rod([(0, -0.02, zc), (0, -0.05, zc)], 0.2, lo=14, sides=48)
-    disc = C.uvsphere('mouth', 0.14, (0, -0.05, zc), (1, 0.1, 1), segs=40, rings=16)        # the bore: a black lens just proud of the end, so the bake finds it
-    C.apply_tf(disc)
-    m.hi['dark'].append(disc)
+    prof = [(0.16, -0.2), (0.16, 0.02), (0.2, 0.02), (0.2, 0.05), (0.135, 0.05), (0.128, -0.16), (0.0005, -0.16)]      # a real bore, a hand and a half deep
+    for hi_ in (True, False):
+        b = C.lathe('pipe', prof, 48 if hi_ else 16)
+        C.fix_normals(b)
+        b.rotation_euler = (R(90), 0, 0)
+        b.location = (0, 0, zc)
+        C.apply_tf(b)
+        if hi_:
+            C.smooth(b, 50)
+            m.hi['paint'].append(b)
+        else:
+            m._lo(b, 0)
+    end = C.uvsphere('end', 0.126, (0, 0.155, zc), (1, 0.05, 1), segs=32, rings=10)          # blackness at the bottom of it
+    C.apply_tf(end)
+    m.hi['dark'].append(end)
     for k in range(8):
         a = 2 * math.pi * k / 8
         m.bolt((0.18 * math.cos(a), -0.05, zc + 0.18 * math.sin(a)), (0, -1, 0), 0.012, 0.01)

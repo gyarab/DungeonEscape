@@ -11,6 +11,7 @@ from props_e import Metal, steel_mat, brass_mat, gold_key, PLANT_GREY
 
 R = math.radians
 WOOD = ((0.004, 0.003, 0.0022), (0.012, 0.0085, 0.0058), (0.025, 0.019, 0.013))
+DARKWOOD = ((0.002, 0.0015, 0.0011), (0.006, 0.0042, 0.0028), (0.014, 0.0105, 0.007))    # small things near the player's light
 
 
 def wood_mat(name, seed=0.0, grain=(1, 0.05, 1), pal=WOOD):
@@ -114,24 +115,24 @@ def _wedge_hi(ob, seed, rough_side=None):
 
 def wedge(name='door-wedge'):
     """Oak door wedge, hammered so often the thick end has mushroomed."""
-    hi = _wedge_hi(_wedge(0.17, 0.055, 0.045), 3)
-    hi.data.materials.append(wood_mat(name + '-oak', 2.0))
-    low = _wedge(0.17, 0.055, 0.045)
+    hi = _wedge_hi(_wedge(0.15, 0.06, 0.055), 3)
+    hi.data.materials.append(wood_mat(name + '-oak', 2.0, pal=DARKWOOD))
+    low = _wedge(0.15, 0.06, 0.055)
     low.name = name
-    C.finish_prop(name, [hi], low, uv='smart', cage=0.004, ray=0.012, ao=0.8, ao_dist=0.04, sharp=40, fix=False)
+    C.finish_prop(name, [hi], low, uv='smart', cage=0.008, ray=0.02, ao=0.8, ao_dist=0.04, sharp=40, fix=False)
 
 
 def wedge_snapped(name='door-wedge-snapped'):
     """The same wedge after the door was forced: split down the grain, the halves lying apart."""
-    A = dict(loc=(-0.01, -0.03, 0), rot=R(8), split=(-1, 0.004))
-    B = dict(loc=(0.025, 0.035, 0), rot=R(-21), split=(1, 0.004))
-    his = [_wedge_hi(_wedge(0.17, 0.055, 0.045, **A), 3, (math.sin(R(8)) * -1, math.cos(R(8)), 0)),
-           _wedge_hi(_wedge(0.17, 0.055, 0.045, **B), 5, (math.sin(R(-21)), -math.cos(R(-21)), 0))]
-    m = wood_mat(name + '-oak', 2.0)
+    A = dict(loc=(-0.01, -0.035, 0), rot=R(8), split=(-1, 0.004))
+    B = dict(loc=(0.03, 0.04, 0), rot=R(-27), split=(1, 0.004))
+    his = [_wedge_hi(_wedge(0.15, 0.06, 0.055, **A), 3, (math.sin(R(8)) * -1, math.cos(R(8)), 0)),
+           _wedge_hi(_wedge(0.15, 0.06, 0.055, **B), 5, (math.sin(R(-27)), -math.cos(R(-27)), 0))]
+    m = wood_mat(name + '-oak', 2.0, pal=DARKWOOD)
     for h in his:
         h.data.materials.append(m)
-    low = C.join([_wedge(0.17, 0.055, 0.045, **A), _wedge(0.17, 0.055, 0.045, **B)], name)
-    C.finish_prop(name, his, low, uv='smart', cage=0.006, ray=0.014, ao=0.8, ao_dist=0.04, sharp=40, fix=False)
+    low = C.join([_wedge(0.15, 0.06, 0.055, **A), _wedge(0.15, 0.06, 0.055, **B)], name)
+    C.finish_prop(name, his, low, uv='smart', cage=0.009, ray=0.02, ao=0.8, ao_dist=0.04, sharp=40, fix=False)
 
 
 def decoy(name='noise-decoy'):
@@ -264,15 +265,15 @@ def iron_ladder(name='ladder-iron'):
     """One metre of wall ladder in flat bar and round rungs, standing off the wall on two cleats."""
     m = Metal(name, seed=61, paint=PLANT_GREY, chips=0.85, rust=0.85, grime=0.3, size=1.4, foot=0.25)
     for sx in (-1, 1):
-        m.plate((0.012, 0.045, 1.0), (sx * 0.19, 0, 0.5), bev=0.002)
-        m.plate((0.012, 0.11, 0.04), (sx * 0.19, 0.075, 0.5), bev=0.002)                          # cleat to the wall
+        m.plate((0.022, 0.06, 1.0), (sx * 0.19, 0, 0.5), bev=0.003)
+        m.plate((0.022, 0.11, 0.05), (sx * 0.19, 0.075, 0.5), bev=0.002)                          # cleat to the wall
         m.plate((0.06, 0.008, 0.07), (sx * 0.19, 0.126, 0.5), layer='steel')
         m.bolt((sx * 0.19, 0.122, 0.5), (0, -1, 0), 0.008, 0.007)
     for k in range(4):
         z = 0.125 + 0.25 * k
-        m.rod([(-0.2, 0, z), (0.2, 0, z)], 0.011, lo=6, layer='steel')
+        m.rod([(-0.2, 0, z), (0.2, 0, z)], 0.017, lo=6, layer='steel')
         for sx in (-1, 1):
-            m.hi['steel'].append(C.sweep('peen', [(sx * 0.196, 0, z), (sx * 0.2, 0, z)], 0.015, 10))
+            m.hi['steel'].append(C.sweep('peen', [(sx * 0.198, 0, z), (sx * 0.204, 0, z)], 0.022, 10))
     m.finish(minor=lambda c, n: n.y > 0.7 and c.y > 0.12, cage=0.006, ray=0.016, ao_dist=0.08)
 
 

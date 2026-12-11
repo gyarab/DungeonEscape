@@ -59,7 +59,8 @@ def portcullis(name='portcullis'):
     """Drop gate: an oak grille shod with iron, each upright ending in a spike, sliding in two iron
     channels under a slotted beam. The gate is a separate part (origin at the middle of its foot)."""
     W, H = 0.93, 2.07
-    j = Joinery(name, seed=13, wood=GREY)
+    from props_c import WALNUT
+    j = Joinery(name, seed=13, wood=WALNUT)
     for sx in (-1, 1):                                                  # channels
         j.plate((0.07, 0.11, H - 0.14), (sx * (W / 2 - 0.035), 0, (H - 0.14) / 2), lo=True)
         j.plate((0.014, 0.03, H - 0.16), (sx * (W / 2 - 0.077), -0.04, (H - 0.14) / 2))
@@ -92,11 +93,11 @@ def portcullis(name='portcullis'):
 def gate_chain(name='gate-chain'):
     """Half a metre of heavy hand-forged chain; hang sections end to end."""
     from monsters import chain, iron_mat
-    links = chain((0, 0, 0.5), 11, R=0.0225, r=0.0062)
+    links = chain((0, 0, 0.5), 10, R=0.025, r=0.0085)
     hi = C.join([l[0] for l in links], 'hi-chain')
     C.displace(hi, 0.0006, 60, 3)
     C.smooth(hi, 60)
-    hi.data.materials.append(iron_mat(name + '-iron', 3.0))
+    hi.data.materials.append(iron_mat(name + '-iron', 3.0, rust=0.35))
     low = C.join([l[1] for l in links], name)
     C.finish_prop(name, [hi], low, uv='smart', cage=0.004, ray=0.012, ao=0.9, ao_dist=0.04, sharp=60, fix=False)
 
@@ -174,7 +175,7 @@ def arch(name='stone-arch', pal=RUBBLE, pointed=False, seed=3):
     z = 0.0
     for hgt in ((0.42, 0.36, 0.38, 0.36) if not pointed else (0.4, 0.33, 0.35, 0.32)):
         for sx in (-1, 1):
-            stone((pw + rng.uniform(-0.006, 0.01), D - rng.uniform(0, 0.012), hgt - 0.006), (sx * (W / 2 - pw / 2), 0, z + hgt / 2))
+            stone((pw + rng.uniform(-0.006, 0.01), D - rng.uniform(0, 0.012), hgt - 0.002), (sx * (W / 2 - pw / 2), 0, z + hgt / 2))
         z += hgt
     ri, t = W / 2 - pw, 0.125
     if pointed:                                                      # two arcs struck from beyond the opposite springing, meeting in a point
@@ -187,7 +188,7 @@ def arch(name='stone-arch', pal=RUBBLE, pointed=False, seed=3):
                 a = amax * (k + 0.5) / 4.4
                 x, zz = -side * (rr - ri) + side * (rr + t / 2) * math.cos(a), spring + (rr + t / 2) * math.sin(a)
                 stone((ln, D + rng.uniform(-0.01, 0.0), t), (x, 0, zz), (0, side * (math.pi / 2 - a), 0))
-        stone((ln * 1.05, D + 0.03, t + 0.05), (0, 0, spring + rr * math.sin(amax) + t / 2 - 0.02))
+        stone((ln * 1.25, D + 0.03, t + 0.09), (0, 0, spring + rr * math.sin(amax) + t / 2 - 0.05))     # deep enough to close the point from below
     else:
         n = 9
         ln = math.pi * (ri + t / 2) / n * 1.02

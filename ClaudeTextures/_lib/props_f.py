@@ -8,7 +8,7 @@ import bpy
 import ctlib as C
 from props_e import Metal, PLANT_GREEN, PLANT_GREY
 
-OXIDE = (0.017, 0.0062, 0.0036)            # red lead on the pipework
+OXIDE = (0.0095, 0.0115, 0.0095)           # pipework in the same tired green-grey enamel, rusting through
 GREEN = (0.0062, 0.0125, 0.0088)           # the same enamel as the locker and door
 R = math.radians
 
@@ -18,18 +18,18 @@ def flange(m, x, y, z, axis='x', r=0.06, t=0.012, bolts=6, part=0):
     a = np.array({'x': (1, 0, 0), 'z': (0, 0, 1)}[axis], float)
     c = np.array((x, y, z), float)
     for s in (-1, 1):
-        m.rod([tuple(c + a * s * 0.002), tuple(c + a * s * (0.002 + t))], r, part=part, lo=10, sides=28)
+        m.rod([tuple(c + a * s * 0.002), tuple(c + a * s * (0.002 + t))], r, part=part, lo=16, sides=32)
     for k in range(bolts):
         t_ = 2 * math.pi * k / bolts
         off = np.array((0, math.cos(t_), math.sin(t_))) if axis == 'x' else np.array((math.cos(t_), math.sin(t_), 0))
         p = c + off * r * 0.78
-        m.hi['steel'].append(C.sweep('bolt', [tuple(p - a * (t + 0.01)), tuple(p + a * (t + 0.01))], 0.0065, 6))
+        m.hi['steel'].append(C.sweep('bolt', [tuple(p - a * (t + 0.014)), tuple(p + a * (t + 0.014))], 0.009, 6))
 
 
 def pipe(name='service-pipe'):
     """One metre of steam pipe for a wall: red-leaded, a bolted flange joint, a weld seam, and a
     strap bracket standing it off the wall. Runs along x; the wall is behind it."""
-    m = Metal(name, seed=21, paint=OXIDE, chips=0.8, rust=0.8, grime=0.0, size=1.4)
+    m = Metal(name, seed=21, paint=OXIDE, chips=0.95, rust=0.95, grime=0.0, size=1.8)
     z, y = 0.065, 0.0
     m.rod([(-0.4985, y, z), (0.4985, y, z)], 0.0375, lo=10, sides=32)
     flange(m, 0.28, y, z)
@@ -49,7 +49,7 @@ def pipe(name='service-pipe'):
 
 def elbow(name='service-pipe-elbow'):
     """Quarter bend for the same pipe, flanged at both ends: comes in along x, leaves upward."""
-    m = Metal(name, seed=22, paint=OXIDE, chips=0.8, rust=0.8, grime=0.0, size=1.4)
+    m = Metal(name, seed=22, paint=OXIDE, chips=0.95, rust=0.95, grime=0.0, size=1.8)
     y, rb = 0.0, 0.11
     pts = [(-0.16, y, 0.065)] + [(-rb * math.cos(t) * 0 - rb + rb * math.sin(t) - 0.0, y, 0.065 + rb - rb * math.cos(t)) for t in np.linspace(0, math.pi / 2, 9)] + [(0.0, y, 0.065 + rb + 0.05)]
     h = C.sweep('hi-bend', [pts[0]] + [tuple(p) for p in pts[1:]], 0.0375, 32)
@@ -187,7 +187,7 @@ def terminal(name='service-terminal'):
     sc = C.box('hi-screen', (0.26, 0.004, 0.195), (0, yf - 0.021, 0.345))
     C.bevel(sc, 0.018, 4, 40)
     lsc = C.mesh_obj('lo-screen', [(-0.13, yf - 0.024, 0.2475), (0.13, yf - 0.024, 0.2475), (0.13, yf - 0.024, 0.4425), (-0.13, yf - 0.024, 0.4425)], [(0, 1, 2, 3)])
-    m.add(sc, lsc, part=1, layer='black')
+    m.add(sc, lsc, part=1, layer='dark')            # a dead tube: matt black is the darkest thing the game's light allows
     m.plate((0.35, 0.05, 0.008), (0, yf - 0.03, 0.485), (R(-12), 0, 0), bev=0.002)               # hood
     m.plate((0.36, 0.1, 0.02), (0, yf - 0.045, 0.165), (R(22), 0, 0), bev=0.004)                 # key shelf
     for r_ in range(2):

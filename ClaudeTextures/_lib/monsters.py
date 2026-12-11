@@ -391,7 +391,7 @@ def skin_mat(name, pal, seed=0.0, bone=(0.026, 0.021, 0.015), flesh=(0.0055, 0.0
     hard = nb.mr(bn, 0.85, 1.0, 0, 1)                                                            # bare bone: cracked, pitted, stained
     bw = nb.vadd(co, nb.scale(nb.noise(co, 14, 3, 0.5, col=True), 0.05))
     split = nb.math('MULTIPLY', nb.mr(nb.voronoi(bw, 24, 'DISTANCE_TO_EDGE'), 0.0, 0.01, 1, 0), nb.math('MULTIPLY', hard, nb.mr(nb.noise(co, 7, 3, 0.5), 0.4, 0.6, 0.2, 1)))
-    pitted = nb.math('MULTIPLY', nb.mr(nb.voronoi(co, 300, 'F1'), 0.0, 0.25, 1, 0), hard)
+    pitted = nb.math('MULTIPLY', nb.mr(nb.voronoi(co, 150, 'F1'), 0.0, 0.3, 0.6, 0), hard)
     col = nb.mix(nb.math('MULTIPLY', nb.math('MAXIMUM', split, nb.math('MULTIPLY', pitted, 0.5)), 0.85), col, (0.0012, 0.0009, 0.0006))
     col = nb.mix(nb.math('MULTIPLY', hard, nb.mr(nb.noise(nb.co(1, loc=(seed, 9, 4)), 16, 4, 0.6), 0.45, 0.7, 0, 0.7)), col, (0.006, 0.0038, 0.002))
     h = nb.math('MULTIPLY', crack, -0.0002)
@@ -418,9 +418,9 @@ def skin_mat(name, pal, seed=0.0, bone=(0.026, 0.021, 0.015), flesh=(0.0055, 0.0
     return nb.finish(col, r, h, bump=1.5)
 
 
-def iron_mat(name, seed=0.0):
+def iron_mat(name, seed=0.0, rust=0.75):
     nb = C.NB(name)
-    col, r, h = C.iron_s(nb, base=(0.0035, 0.0035, 0.004), rust=(0.018, 0.0075, 0.003), rust_amt=0.75, seed=seed)
+    col, r, h = C.iron_s(nb, base=(0.0035, 0.0035, 0.004), rust=(0.018, 0.0075, 0.003), rust_amt=rust, seed=seed)
     return nb.finish(col, r, h, bump=1.5, ao=0.5, ao_dist=0.01)
 
 
@@ -476,7 +476,7 @@ def sack_head(head):
 
     def fold(a, z, r, fine=True):
         g = 0.3 + 0.7 * min(max((0.02 - z) / 0.14, 0.0), 1.0)                   # gathered toward the rope
-        return r * (1 + (0.05 * math.sin(7 * a + 2.0 * math.sin(26 * z)) + (0.02 * math.sin(13 * a + 1.3) if fine else 0.0)) * g + nose(a, z))
+        return r * (1 + (0.075 * math.sin(7 * a + 2.0 * math.sin(26 * z)) + (0.025 * math.sin(13 * a + 1.3) if fine else 0.0)) * g + nose(a, z))
     P3 = spline(np.array([(r, 0.0, z) for r, z in prof]), 48)[::-1]
     out = []
     for hi_ in (True, False):
@@ -496,15 +496,15 @@ def sack_head(head):
         if hi_:
             z = q[:, 2]
             da = (a + 0.5 * math.pi + math.pi) % (2 * math.pi) - math.pi       # 0 at the face
-            st = 1.4 * np.exp(-((da * 0.12) ** 2 + (z + 0.055) ** 2) / 0.055 ** 2)   # where the mouth is, and what ran from it
-            st = np.maximum(st, 1.2 * np.exp(-(da * 0.12 / 0.05) ** 2) * np.clip((-0.05 - z) / 0.03, 0, 1))
+            wob_ = 0.02 * np.sin(9 * da + 2) + 0.015 * np.sin(23 * z * 9 + da * 5)
+            st = 1.4 * np.exp(-(((da - 0.12) * 0.12) ** 2 * 0.5 + (z + 0.04 + wob_) ** 2) / 0.06 ** 2)   # one soak from the mouth, off to one side
+            st = np.maximum(st, 1.2 * np.exp(-((da - 0.18 + 2 * wob_) * 0.12 / 0.06) ** 2) * np.clip((-0.03 - z) / 0.03, 0, 1))   # and what ran from it
             for e in (-0.3, 0.3):                                              # and under each eye
                 de = da - e
-                st = np.maximum(st, 1.5 * np.exp(-((de * 0.12) ** 2 + (z - 0.03) ** 2) / 0.038 ** 2))
-                st = np.maximum(st, 1.2 * np.exp(-(de * 0.12 / 0.02) ** 2) * np.clip((0.03 - z) / 0.02, 0, 1) * np.clip((z + 0.12) / 0.12, 0, 1))
+                st = np.maximum(st, 2.0 * np.exp(-((de * 0.12) ** 2 + ((z - 0.03) * (1.6 if e > 0 else 0.8)) ** 2) / 0.014 ** 2))        # the holes it looks through, torn unevenly
             at = ob.data.attributes.new('stain', 'FLOAT', 'POINT')
             at.data.foreach_set('value', np.clip(st, 0, 1).astype(np.float32))
-            C.displace(ob, 0.003, 25, 7)
+            C.displace(ob, 0.005, 22, 7)
             C.displace(ob, 0.001, 80, 8)
             C.smooth(ob, 80)
             q = co_get(ob)
@@ -823,7 +823,7 @@ def hunter(name='hunter'):
         return (skin_mat(name + '-skin', ((0.001, 0.0004, 0.0003), (0.0036, 0.0013, 0.0009), (0.0098, 0.0038, 0.0025)), seed=1.0,
                          bone=(0.062, 0.045, 0.018), flesh=(0.022, 0.0026, 0.002), mouth=gullet, pits=pits, wet=0.5, torn=0.28, drool=slaver,
                          gore=((0.003, 0.0004, 0.0004), (0.03, 0.003, 0.003)), slaver=(0.0042, 0.0005, 0.0004), mottle=(0.0004, 0.0003, 0.0003)),      # burnt red-brown hide, yellow bone, fresh blood
-                horn_mat(name + '-horn', root=(0.012, 0.002, 0.0015), mid=(0.04, 0.026, 0.01), tip=(0.1, 0.078, 0.04)), eye_mat(name + '-eye', (1.0, 0.2, 0.04)))
+                horn_mat(name + '-horn', root=(0.01, 0.002, 0.0015), mid=(0.024, 0.014, 0.006), tip=(0.07, 0.052, 0.026)), eye_mat(name + '-eye', (1.0, 0.2, 0.04)))
     # what it broke out of: an iron collar and a wrist shackle, both trailing chain; sacking at the waist
     iron, sack, gear = iron_mat(name + '-iron', 2.0), cloth_mat(name + '-sack'), []
 
@@ -947,7 +947,7 @@ def lurker(name='lurker'):
                          bone=(0.026, 0.036, 0.038), flesh=(0.014, 0.0013, 0.004), mouth=maw, wet=0.4, torn=0.12, fibre=0.7, veins=0.9, boils=1.3,
                          belly=(0.014, 0.022, 0.0235), drool=slaver, mottle=(0.0075, 0.0028, 0.0098),
                          gore=((0.004, 0.0005, 0.0008), (0.036, 0.004, 0.005))),        # drowned blue-green, purple where the blood settled, crimson inside
-                horn_mat(name + '-horn', tip=(0.085, 0.08, 0.066)), eye_mat(name + '-eye', (0.5, 0.62, 0.8)))
+                horn_mat(name + '-horn', mid=(0.05, 0.045, 0.034), tip=(0.15, 0.14, 0.115)), eye_mat(name + '-eye', (0.5, 0.62, 0.8)))
     # the rope it was hanged with, iron spikes somebody drove into it, and strings of flesh across the gash
     iron, rope, meat, gear = iron_mat(name + '-iron', 5.0), rope_mat(name + '-rope'), flesh_mat(name + '-meat'), []
 
@@ -978,7 +978,7 @@ def lurker(name='lurker'):
 
 
 # ------------------------------------------------------------------ worker
-def worker_mat(name, flesh=(), boots=(), cap=(), seed=0.0):
+def worker_mat(name, flesh=(), boots=(), cap=(), blood=(), seed=0.0):
     """Boiler suit of oily canvas; the spheres say where the body is bare skin, boot leather or
     the wool of the cap instead."""
     nb = C.NB(name)
@@ -993,6 +993,10 @@ def worker_mat(name, flesh=(), boots=(), cap=(), seed=0.0):
     col = nb.mix(nb.math('MULTIPLY', nb.mr(z, 0.5, 0.0, 0, 1), 0.7), col, (0.004, 0.0035, 0.003))    # mud to the knees
     h = nb.math('ADD', nb.math('MULTIPLY', weave, 0.0005), nb.math('MULTIPLY', nb.math('SUBTRACT', fold, 0.5), 0.006))
     r = nb.mixf(oil, nb.mr(n2, 0.3, 0.7, 0.85, 0.97), 0.5)
+    if blood:                                                                                  # the wound he is holding
+        bl = nb.math('MULTIPLY', spheres(nb, blood), nb.mr(nb.noise(co, 18, 4, 0.6), 0.25, 0.6, 0.4, 1))
+        col = nb.mix(bl, col, (0.009, 0.0011, 0.0009))
+        r = nb.mixf(bl, r, 0.3)
     if flesh:
         f = spheres(nb, flesh)
         skin = nb.ramp(n2, [(0.3, (0.018, 0.011, 0.008)), (0.55, (0.032, 0.02, 0.014)), (0.8, (0.05, 0.033, 0.023))])
@@ -1038,7 +1042,7 @@ def worker(name='worker'):
     neck = [chest((0, 0.0, 0.3)), chest((0.01, -0.03, 0.36)), head((0, 0.04, -0.07))]
     core = [ball((0, 0.03, 0.96), 1, (0.16, 0.12, 0.12)),                                       # hips
             tube([(0, 0.03, 0.98), (0.01, 0.03, 1.1), chest((0, 0, -0.04))], [0.14, 0.13, 0.15], flat=0.8),       # belly
-            ball(chest((0, 0, 0.06)), 1, (0.175, 0.12, 0.19), chest.rot),                       # chest
+            ball(chest((0, 0.01, 0.06)), 1, (0.175, 0.1, 0.2), chest.rot),                      # chest
             tube(neck, [0.055, 0.05, 0.048]),
             ball(head((0, 0.012, 0.012)), 1, (0.078, 0.095, 0.09), head.rot), ball(head((0, -0.02, -0.055)), 1, (0.06, 0.07, 0.055), head.rot)]
     for s in (-1, 1):
@@ -1104,7 +1108,8 @@ def worker(name='worker'):
     def mats(fit):
         flesh = [(fit(head((0, -0.03, -0.03))), 0.105), (fit(V(arms['arm-l'][3]) + unit(V(arms['arm-l'][4])) * 0.07), 0.1), (fit(grip), 0.1)]
         cap_ = [(fit(head((0, -0.02, 0.095))), 0.11)]
-        return (worker_mat(name + '-suit', flesh, [(fit(p), r) for p, r in boots], cap_, seed=3.0),
+        wound = [(fit(V(arms['arm-l'][3]) + V((0.0, 0.02, -0.04))), 0.13), (fit(V(arms['arm-l'][3]) + V((0.02, 0.0, -0.16))), 0.07)]
+        return (worker_mat(name + '-suit', flesh, [(fit(p), r) for p, r in boots], cap_, wound, seed=3.0),
                 horn_mat(name + '-nail', root=(0.012, 0.008, 0.006), mid=(0.02, 0.014, 0.01), tip=(0.03, 0.022, 0.016)), eye_mat(name + '-eye', (0.012, 0.012, 0.012)))
     spine = [((0, 0.03, 0.96), 0.13), ((0.01, 0.03, 1.1), 0.13), (chest.o, 0.17), (neck[1], 0.05), (head.o, 0.1)]
     assemble(name, (0.62, 0.46, 1.72), skin, limbs, [], eyes, mats, 14500, spine, gear)

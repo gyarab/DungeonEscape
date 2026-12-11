@@ -29,10 +29,10 @@ def _stones(spec, pal, name, seed, bump=3.0, **kw):
 
 def outcrop(name='cave-outcrop'):
     """Rock standing out of the cave wall: three leaning fins of slate and what has fallen from them."""
-    spec = [(11, (0.3, 0.26, 0.95), (0.0, 0.05, 0.0), 0.3, 7, 3, 9), (12, (0.24, 0.2, 0.62), (-0.17, -0.02, 0.0), -0.5, 7, 3, 9),
-            (13, (0.22, 0.2, 0.44), (0.18, -0.04, 0.0), 0.9, 6, 3, 8), (14, (0.16, 0.12, 0.12), (0.05, -0.16, 0.0), 0.2, 5, 2, 7),
+    spec = [(11, (0.42, 0.3, 0.72), (0.0, 0.05, 0.0), 0.3, 7, 3, 14), (12, (0.3, 0.24, 0.48), (-0.17, -0.03, 0.0), -0.5, 7, 3, 12),
+            (13, (0.26, 0.22, 0.34), (0.18, -0.05, 0.0), 0.9, 6, 3, 11), (17, (0.24, 0.2, 0.3), (0.03, 0.06, 0.62), 1.3, 6, 3, 11), (14, (0.16, 0.12, 0.12), (0.05, -0.16, 0.0), 0.2, 5, 2, 7),
             (15, (0.1, 0.08, 0.07), (-0.2, -0.17, 0.0), 1.2, 5, 1, 7), (16, (0.08, 0.07, 0.05), (0.24, -0.17, 0.0), 2.0, 5, 1, 7)]
-    hi, lows = _stones(spec, SLATE, name, 3, moss=0.5, dirt=0.15, cracks=1.2, lichen=0.4, strata=1.0)
+    hi, lows = _stones(spec, SLATE, name, 3, moss=0.5, dirt=0.15, cracks=1.2, lichen=0.4, strata=0.25)
     C.finish_prop(name, [hi], C.join(lows, name), uv='smart', cage=0.02, ray=0.05, ao=0.95, ao_dist=0.3, sharp=45, fix=False)
 
 
@@ -77,7 +77,7 @@ def _courses(W, H, D, seed, y=0.0, part=0, rows=6):
             size = (w - 0.006, D - rng.uniform(0, 0.012), hs[r] - 0.006)
             loc = (x + w / 2, y, z + hs[r] / 2)
             his.append(block(size, loc, seed * 20 + len(his), edge=0.02, bev=0.007))
-            l = low_box(size, loc, chamfer=0.006)
+            l = low_box(size, loc, chamfer=0)
             C.part_id(l, part)
             lows.append(l)
             x += w
@@ -86,28 +86,16 @@ def _courses(W, H, D, seed, y=0.0, part=0, rows=6):
 
 
 def secret_door(name='secret-door'):
-    """A piece of wall that is a door: coursed blocks on a hidden frame, a hand's breadth of dark
-    all round where it does not quite meet the rock. The door is a separate part hung on one side."""
+    """A piece of wall that is a door: coursed blocks filling the passage from side to side with
+    only a hairline round them. No frame, or it would not be secret. It turns on its left edge
+    (x = -0.465); the origin is the middle of the foot."""
     W, H, D = 0.93, 2.07, 0.15
-    his, lows = [], []
-    for sx in (-1, 1):                                                   # rough-cut jambs and head
-        size, loc = (0.07, D + 0.03, H), (sx * (W / 2 - 0.035), 0.0, H / 2)
-        his.append(block(size, loc, 40 + sx, edge=0.03, bev=0.01, amp=1.5))
-        l = low_box(size, loc, chamfer=0.008)
-        C.part_id(l, 0)
-        lows.append(l)
-    size, loc = (W - 0.14, D + 0.03, 0.08), (0, 0, H - 0.04)
-    his.append(block(size, loc, 44, edge=0.03, bev=0.01, amp=1.5))
-    l = low_box(size, loc, chamfer=0.008)
-    C.part_id(l, 0)
-    lows.append(l)
-    dh, dl = _courses(W - 0.14 - 0.03, H - 0.08 - 0.02, D - 0.03, 7, y=-0.01, part=1)
-    hi = C.join(his + dh, 'hi-door')
-    chip(hi, [((0.2, -0.08, 1.2), 0.07, 0.016), ((-0.3, -0.08, 0.4), 0.06, 0.014)], 3)
+    dh, dl = _courses(W - 0.008, H - 0.008, D, 7, y=0.0, part=0)
+    hi = C.join(dh, 'hi-door')
+    chip(hi, [((0.2, -0.075, 1.2), 0.07, 0.016), ((-0.3, -0.075, 0.4), 0.06, 0.014), ((0.4, -0.075, 1.9), 0.06, 0.016)], 3)
     hi.data.materials.append(stone_mat(name + '-stone', BASALT, bump=3.0, seed=13.0, moss=0.6, dirt=0.3, cracks=1.0, lichen=0.4))
-    low = C.join(lows + dl, name)
-    C.finish_prop(name, [hi], low, uv='smart', cage=0.03, ray=0.06, ao=0.92, ao_dist=0.2, sharp=40, fix=False,
-                  parts={'frame': (0, (0, 0, 0)), 'door': (1, (-(W - 0.17) / 2, -0.01, 0.0))})
+    low = C.join(dl, name)
+    C.finish_prop(name, [hi], low, uv='smart', cage=0.03, ray=0.06, ao=0.92, ao_dist=0.2, sharp=40, fix=False)
 
 
 def pull(name='shortcut-lever'):
@@ -124,8 +112,8 @@ def pull(name='shortcut-lever'):
     for o in eye:
         C.apply_tf(o)
     C.part_id(eye[1], 0)
-    links = chain((0, -0.012, 0.325), 4, R=0.018, r=0.005)
-    ring = [C.torus('ring', 0.05, 0.008, (0, -0.012, 0.325 - 4 * 0.036 - 0.052), (R(90), 0, 0), major=mj, minor=mn) for mj, mn in ((48, 12), (12, 4))]
+    links = chain((0, -0.012, 0.325), 3, R=0.024, r=0.0068)
+    ring = [C.torus('ring', 0.075, 0.012, (0, -0.012, 0.325 - 3 * 0.048 - 0.078), (R(90), 0, 0), major=mj, minor=mn) for mj, mn in ((48, 12), (16, 4))]
     for o in ring:
         C.apply_tf(o)
     hi_fe = C.join([eye[0], ring[0]] + [l[0] for l in links], 'hi-iron')
@@ -155,14 +143,13 @@ def sliding_slab(name='sliding-slab'):
     stone((W, D + 0.03, 0.16), (0, 0, H - 0.08), 53, 0)
     stone((W - 0.22, 0.05, 0.03), (0, 0, 0.015), 54, 0)                           # worn sill
     sw, sh_ = W - 0.19, H - 0.2
-    stone((sw, 0.09, sh_), (0, 0.0, 0.03 + sh_ / 2), 60, 1, amp=0.8)               # the slab
-    stone((sw - 0.16, 0.012, 0.06), (0, -0.05, 1.5), 61, 1)                        # raised bands
-    stone((sw - 0.16, 0.012, 0.06), (0, -0.05, 0.6), 62, 1)
+    stone((sw, 0.09, sh_), (0, 0.0, 0.03 + sh_ / 2), 60, 1, amp=2.2)               # the slab: one rough monolith
     hi = C.join(his, 'hi-stone')
-    chip(hi, [((sw / 2, -0.045, 0.9), 0.08, 0.018), ((-sw / 2, -0.045, 0.3), 0.07, 0.016), ((0.1, -0.045, 1.85), 0.05, 0.012)], 5)
+    chip(hi, [((sw / 2, -0.045, 0.9), 0.1, 0.02), ((-sw / 2, -0.045, 0.3), 0.09, 0.02), ((0.1, -0.045, 1.85), 0.07, 0.016), ((-0.15, -0.045, 1.2), 0.12, 0.012),
+              ((0.2, -0.045, 0.5), 0.1, 0.01)], 5)
     hi.data.materials.append(stone_mat(name + '-stone', LIME, bump=3.0, seed=21.0, moss=0.4, dirt=0.35, cracks=1.1, lichen=0.4))
-    ring = [C.torus('ring', 0.055, 0.009, (0, -0.058, 1.0), (R(90), 0, 0), major=mj, minor=mn) for mj, mn in ((48, 12), (12, 4))]
-    stp = [C.sweep('staple', [(0, -0.04, 1.06), (0, -0.07, 1.06)], 0.012, sd) for sd in (12, 5)]
+    ring = [C.torus('ring', 0.06, 0.01, (0.24, -0.06, 0.85), (R(90), 0, 0), major=mj, minor=mn) for mj, mn in ((48, 12), (16, 4))]      # a drag ring low at one side
+    stp = [C.sweep('staple', [(0.24, -0.04, 0.915), (0.24, -0.075, 0.915)], 0.013, sd) for sd in (12, 5)]
     for o in ring:
         C.apply_tf(o)
     fe = C.join([ring[0], stp[0]], 'hi-iron')

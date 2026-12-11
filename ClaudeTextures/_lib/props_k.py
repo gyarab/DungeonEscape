@@ -53,10 +53,11 @@ def spiral_rail(name='spiral-handrail'):
     m = Metal(name, seed=81, paint=PLANT_GREY, chips=0.9, rust=0.9, grime=0.0, size=1.3)
     th, h, r = math.pi / 6, 0.19, 0.46
     pts = [(r * math.cos(a), r * math.sin(a), 0.9 + h * a / th) for a in np.linspace(0, th, 7)]
-    m.rod(pts, 0.014, lo=6, sides=16)
-    a = th / 2
-    m.rod([(r * math.cos(a), r * math.sin(a), 0.9 + h / 2 - 0.012), (0.5 * math.cos(a), 0.5 * math.sin(a), 0.9 + h / 2 - 0.03)], 0.008, lo=4, layer='steel')
-    m.plate((0.008, 0.05, 0.07), (0.498 * math.cos(a), 0.498 * math.sin(a), 0.9 + h / 2 - 0.03), (0, 0, a), layer='steel')
+    m.rod(pts, 0.014, lo=6, sides=16, layer='steel')                         # forged bar, no paint left on it
+    for a in (th * 0.12, th * 0.88):                                           # a cleat at each end
+        zz = 0.9 + h * a / th
+        m.rod([(r * math.cos(a), r * math.sin(a), zz - 0.012), (0.5 * math.cos(a), 0.5 * math.sin(a), zz - 0.03)], 0.009, lo=4, layer='steel')
+        m.plate((0.008, 0.05, 0.07), (0.498 * math.cos(a), 0.498 * math.sin(a), zz - 0.03), (0, 0, a), layer='steel')
     m.finish(cage=0.006, ray=0.016, ao_dist=0.08)
 
 
@@ -83,7 +84,7 @@ def bell(name='tower-bell'):
     C.displace(bz, 0.0008, 40, 3)
     C.smooth(bz, 60)
     bz.data.materials.append(brass_mat(name + '-bronze', 9.0, 0.4, tarnish=0.5, verdigris=1.2, tone=(0.85, 0.62, 0.42)))
-    bl = C.lathe('lo-bell', path[::2] + [path[-1]] if len(path) % 2 == 0 else path[::2], 16)
+    bl = C.lathe('lo-bell', path[::2] + [path[-1]] if len(path) % 2 == 0 else path[::2], 24)
     C.fix_normals(bl)
     j.low_obj(bl, part=0)
     j.board((0.74, 0.13, 0.15), (0, 0, 0.615), part=0)                      # headstock
@@ -100,7 +101,7 @@ def bell(name='tower-bell'):
     C.smooth(ch, 60)
     ch.data.materials.append(steel_mat(name + '-iron', 5.0, 0.8))
     j.low_obj(C.join([cl[1], ball[1]], 'lo-clapper'), part=1)
-    j.finish(extra_hi=[bz, ch], parts={'bell': (0, (0, 0, 0.6)), 'clapper': (1, (0, 0, 0.43))}, cage=0.01, ray=0.025)
+    j.finish(extra_hi=[bz, ch], parts={'bell': (0, (0, 0, 0.6)), 'clapper': (1, (0, 0, 0.43))}, cage=0.016, ray=0.035)
 
 
 def bell_rope(name='bell-rope'):
@@ -111,18 +112,28 @@ def bell_rope(name='bell-rope'):
     j.board((1.0, 0.13, 0.13), (0, 0, 1.935))
     j.plate((0.12, 0.15, 0.012), (0, 0, 1.865))
     top = 1.86
-    pts = [(0, 0, top), (0.004, 0, 1.5), (0.0, 0.003, 1.32), (0.0, 0, 1.0), (0.006, 0, 0.7), (0.0, 0, 0.42)]
-    rad = lambda u: 0.012 + 0.016 * math.exp(-((u - 0.5) / 0.1) ** 4)       # the sally swells where the hands go
+    pts = [(0, 0, top), (0.012, 0.004, 1.5), (-0.006, 0.01, 1.32), (0.01, -0.004, 1.0), (0.03, 0.006, 0.7), (0.012, 0, 0.42)]
+    rad = lambda u: 0.012 + 0.002 * math.sin(140 * u)                        # laid rope: the strands show as a wave in the outline
     rp = [C.sweep('rope', [tuple(p) for p in __import__('props_d').spline(np.array(pts, float), n)], rad, sd) for n, sd in ((60, 14), (9, 6))]
-    knot = [C.uvsphere('knot', 0.03, (0, 0, 0.42), (1, 1, 1.3), segs=sg, rings=rg) for sg, rg in ((16, 10), (6, 4))]
+    knot = [C.uvsphere('knot', 0.03, (0.012, 0, 0.42), (1, 1, 1.3), segs=sg, rings=rg) for sg, rg in ((16, 10), (6, 4))]
     for o in knot:
         C.apply_tf(o)
     rh = C.join([rp[0], knot[0]], 'hi-rope')
     C.displace(rh, 0.0012, 120, 3)
     C.smooth(rh, 60)
     rh.data.materials.append(rope_mat(name + '-rope'))
-    j.low_obj(C.join([rp[1], knot[1]], 'lo-rope'), part=1)
-    j.finish(extra_hi=[rh], parts={'beam': (0, (0, 0, 0)), 'rope': (1, (0, 0, top))}, cage=0.008, ray=0.02)
+    sal = [C.sweep('sally', [(0.004, 0.004, 1.28), (0.006, 0.0, 1.14), (0.012, -0.003, 1.0)], lambda u: 0.012 + 0.02 * math.sin(math.pi * u) ** 0.6, sd) for sd in (16, 6)]
+    C.mod(sal[0], 'SUBSURF', levels=2)
+    C.displace(sal[0], 0.004, 160, 5)                                       # the woollen grip, fuzzy
+    C.smooth(sal[0], 80)
+    nbs = C.NB(name + '-sally')
+    cs = nbs.co(1)
+    stripe = nbs.mr(nbs.wave(cs, 14, 0.5, 'Z'), 0.45, 0.55, 0, 1)
+    nbs_col = nbs.mix(stripe, (0.03, 0.004, 0.003), (0.05, 0.045, 0.035))
+    nbs_col = nbs.mix(nbs.mr(nbs.noise(cs, 20, 4, 0.6), 0.45, 0.7, 0, 0.7), nbs_col, (0.006, 0.005, 0.004))
+    sal[0].data.materials.append(nbs.finish(nbs_col, 0.98, nbs.math('MULTIPLY', nbs.noise(cs, 300, 3, 0.6), 0.002), bump=2.0))
+    j.low_obj(C.join([rp[1], knot[1], sal[1]], 'lo-rope'), part=1)
+    j.finish(extra_hi=[rh, sal[0]], parts={'beam': (0, (0, 0, 0)), 'rope': (1, (0, 0, top))}, cage=0.008, ray=0.02)
 
 
 def caged_ladder(name='ladder-caged'):
@@ -130,12 +141,13 @@ def caged_ladder(name='ladder-caged'):
     and five straps behind the climber, cleats to the wall."""
     m = Metal(name, seed=83, paint=PLANT_GREY, chips=0.9, rust=0.9, grime=0.0, size=1.4)
     for sx in (-1, 1):
-        m.plate((0.012, 0.05, 1.0), (sx * 0.2, 0, 0.5), bev=0.002)
-        m.plate((0.012, 0.12, 0.04), (sx * 0.2, 0.08, 0.3), bev=0.002)
-        m.plate((0.06, 0.008, 0.07), (sx * 0.2, 0.136, 0.3), layer='steel')
+        m.plate((0.022, 0.06, 1.0), (sx * 0.2, 0, 0.5), bev=0.003)
+        for cz in (0.25, 0.75):                                               # stand-offs to the wall
+            m.plate((0.022, 0.12, 0.05), (sx * 0.2, 0.08, cz), bev=0.002)
+            m.plate((0.07, 0.008, 0.08), (sx * 0.2, 0.136, cz), layer='steel')
     for k in range(4):
         z = 0.125 + 0.25 * k
-        m.rod([(-0.21, 0, z), (0.21, 0, z)], 0.011, lo=6, layer='steel')
+        m.rod([(-0.21, 0, z), (0.21, 0, z)], 0.017, lo=6, layer='steel')
     hoop = [(0.2 * math.cos(t) * 1.0, -0.36 * math.sin(t), 0.75) for t in np.linspace(0, math.pi, 13)]
     m.rod(hoop, 0.012, lo=4, flat=2.2)
     for t in np.linspace(0.35, math.pi - 0.35, 5):
@@ -160,7 +172,8 @@ def hanging_metal(name='hanging-metal'):
         b.location = (0.0, 0.0, 0.17)
         C.apply_tf(b)
         if hi_:
-            C.displace(b, 0.004, 14, 5)
+            C.displace(b, 0.006, 14, 5, axis=(1, 0, 0))        # dented sideways: along the normals the thin wall would cross itself
+            C.displace(b, 0.004, 17, 6, axis=(0, 1, 0))
             C.smooth(b, 60)
             m.hi['paint'].append(b)
         else:

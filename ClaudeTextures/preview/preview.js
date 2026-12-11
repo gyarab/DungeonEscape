@@ -14,7 +14,7 @@ const placement={
   wall:[.997,2.12,.075,Math.PI/2],floor:[.997,.045,.997],
   'crypt-wall':[.997,2.12,.075,Math.PI/2],'crypt-floor':[.997,.045,.997],
   'service-concrete':[.997,2.12,.075,Math.PI/2],'service-tile':[.997,.045,.997],
-  'crypt-wall-b':[.997,2.12,.075,Math.PI/2],'crypt-wall-c':[.997,2.12,.075,Math.PI/2],'cave-wall':[.997,2.12,.11,Math.PI/2],'cistern-wall':[.997,2.12,.075,Math.PI/2],'crypt-ceiling':[.997,.045,.997],'castle-ceiling':[.997,.045,.997],
+  'cistern-wall-b':[.997,2.12,.075,Math.PI/2],'tower-wall-b':[.997,2.12,.075,Math.PI/2],'crypt-wall-b':[.997,2.12,.075,Math.PI/2],'crypt-wall-c':[.997,2.12,.075,Math.PI/2],'cave-wall':[.997,2.12,.11,Math.PI/2],'cistern-wall':[.997,2.12,.075,Math.PI/2],'crypt-ceiling':[.997,.045,.997],'castle-ceiling':[.997,.045,.997],
   'cave-floor':[.997,.05,.997],'cave-ceiling':[.997,.053,.997],'cistern-floor':[.997,.045,.997],   // not in the game's table yet: same fit as the other panels
   'castle-table':[.68,.74,.57],'castle-chair':[.49,.94,.49],'castle-candle':[.075,.25,.075],
   'castle-bottle':[.085,.24,.085],'crypt-barrel':[.58,.82,.58],'crypt-basket':[.44,.38,.46],
@@ -31,22 +31,22 @@ const placement={
   'service-lamp':[.58,.068,.22],'service-fuse':[.036,.172,.034],'service-sign':[.56,.164,.004],
   'service-camera':[.262,.231,.146],'service-terminal':[.44,.581,.274],'service-shutter':[.93,2.07,.15],
   'service-shutter-box':[.18,.285,.12],'service-vent':[.5,.3,.13],
-  'key-bronze':[.274,.093,.029],'stone-throw':[.095,.055,.07],'map-fragment':[.19,.145,.06],'door-wedge':[.17,.045,.055],
-  'door-wedge-snapped':[.209,.045,.16],'noise-decoy':[.115,.112,.09],lantern:[.152,.331,.12],'oil-flask':[.1,.158,.063],
+  'key-bronze':[.274,.093,.029],'stone-throw':[.095,.055,.07],'map-fragment':[.19,.145,.06],'door-wedge':[.15,.055,.06],
+  'door-wedge-snapped':[.195,.055,.176],'noise-decoy':[.115,.112,.09],lantern:[.152,.331,.12],'oil-flask':[.1,.158,.063],
   'ladder-wood':[.47,1.0,.032],'ladder-iron':[.44,1.0,.153],'trap-plate':[.64,.053,.64],
-  'door-wood':[.93,2.07,.15],portcullis:[.93,2.07,.15],'gate-chain':[.05,.533,.05],'gate-pulley':[.224,.279,.1],
+  'door-wood':[.93,2.07,.15],portcullis:[.93,2.07,.15],'gate-chain':[.058,.547,.058],'gate-pulley':[.224,.279,.1],
   'gate-lever':[.366,.437,.09],'stone-arch':[.95,2.07,.2],
-  'cave-outcrop':[.576,.95,.403],'cave-rubble':[.851,.107,.639],'secret-door':[.93,2.07,.18],'shortcut-lever':[.2,.419,.13],
+  'cave-outcrop':[.619,.92,.388],'cave-rubble':[.851,.107,.639],'secret-door':[.916,2.056,.15],'shortcut-lever':[.2,.474,.13],
   'sliding-slab':[.93,2.07,.23],'route-plaque':[.42,.3,.045],
   'walkway-straight':[1.0,.4,.8],'walkway-corner':[.8,.4,.8],'walkway-end':[1.01,.4,.8],'walkway-railing':[1.0,.965,.029],'stone-steps':[.8,.4,.6],
   'cistern-pump':[.64,.925,.46],'water-gauge':[.16,.9,.059],'intake-grate':[.5,.5,.03],'drain-outlet':[.44,.44,.25],'sluice-gate':[.93,2.052,.284],
   'cistern-arch':[.95,2.07,.2],
   'spiral-step':[.6,.19,.372],'spiral-handrail':[.105,.212,.248],'tower-bell':[.87,.685,.54],'bell-rope':[1.0,1.618,.13],
-  'field-log':[.502,1.031,.382],'archive-vault':[.701,.43,.48],'maintenance-cage':[.81,2.124,.888],'escape-hatch':[.8,.07,.8],
-  'observation-grille':[.44,.22,.047],barricade:[.929,2.022,.1],'barricade-collapsed':[1.1,.2,.8],'archive-relay':[.26,.41,.1],
+  'field-log':[.502,1.031,.382],'archive-vault':[.701,.43,.48],'maintenance-cage':[.81,2.124,.888],'escape-hatch':[.8,.078,.8],
+  'observation-grille':[.44,.22,.047],barricade:[.929,2.022,.1],'barricade-collapsed':[1.1,.505,.889],'archive-relay':[.26,.41,.1],
   'paper-sketch':[.21,.29,.07],'paper-roster':[.21,.29,.07],'paper-survey':[.21,.29,.07],
-  'foundry-furnace':[.968,2.07,1.079],'foundry-lift':[1.05,2.07,.79],puddle:[.962,.004,.651],'inspection-mirror':[.102,.242,.061],
-  'transfer-gate':[.93,2.07,.14],bootprints:[.301,.001,.455],'foundry-grating':[.997,.045,.997],
+  'foundry-furnace':[.968,2.07,1.079],'foundry-lift':[1.05,2.07,.79],puddle:[.701,.004,.503],'inspection-mirror':[.102,.242,.061],
+  'transfer-gate':[.93,2.07,.14],bootprints:[.294,.001,.554],'foundry-grating':[.997,.045,.997],
   worker:[.62,1.72,.46],
   'ladder-caged':[.46,1.0,.526],'hanging-metal':[.262,.66,.247],'belfry-arch':[.95,2.07,.2],'tower-wall':[.997,2.12,.075,Math.PI/2]
 };
@@ -64,7 +64,7 @@ const lighting=[
 const wallMounts=new Set(['under-ornament','crypt-torch']);
 const burning=new Set(['crypt-torch']);   // models with an emissive map and a flame
 const glowing=new Set(['potion-speed','potion-invisible','crypt-bonfire','hunter','lurker','service-lamp','service-terminal','service-shutter-box','lantern','archive-relay','foundry-furnace']);   // models with a plain emissive map
-const isWallName=n=>['wall','crypt-wall','crypt-wall-b','crypt-wall-c','service-concrete','cave-wall','cistern-wall','tower-wall'].includes(n);
+const isWallName=n=>['wall','crypt-wall','crypt-wall-b','crypt-wall-c','service-concrete','cave-wall','cistern-wall','cistern-wall-b','tower-wall','tower-wall-b'].includes(n);
 const isFloorName=n=>['floor','crypt-floor','service-tile','crypt-ceiling','castle-ceiling','cave-floor','cave-ceiling','cistern-floor','foundry-grating'].includes(n);
 const loader=new OBJLoader(), textures=new T.TextureLoader();
 const bust='?t='+(q.get('t')??Date.now());  // always fetch freshly baked files

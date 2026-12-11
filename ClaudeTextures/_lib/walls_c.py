@@ -71,20 +71,15 @@ def castle_ceiling():
 
 
 def _rock(size, seed, relief, ledge=0.012, tilt=0.06):
-    """Bedded rock face: big swells, the beds stepping out as ledges, joints, grit. Tiles."""
+    """Fractured rock face: irregular blocks, each broken on its own tilted plane and standing
+    more or less proud, hairline fractures between them, big swells behind. Tiles both ways.
+    (ledge and tilt are kept for the callers; contour-line bedding read as wood grain.)"""
     X, Y = W.coords(size)
-    sh = X.shape
-    fb = _fb(sh, size)
-    H = relief * fb(2.7, 1, 9, seed) * 0.5 + relief * 0.1 * fb(2.3, 4, 40, seed + 1)
-    s = Y + tilt * np.sin(2 * np.pi * X / size[0] + 1.0) + 0.05 * fb(2.4, 1.5, 10, seed + 2)
-    bed = np.mod(s / 0.13 + 0.15 * fb(2.2, 2, 14, seed + 3), 1.0)
-    H += ledge * 1.8 * (bed ** 3.0) + ledge * 0.3 * np.mod(s / 0.031 + 0.2 * fb(2.0, 6, 30, seed + 4), 1.0)
-    part = np.exp(-(np.minimum(bed, 1 - bed) / 0.02) ** 2)                            # parting between beds
-    n = fb(2.4, 1.5, 50, seed + 5)
-    joint = np.exp(-(n / 0.012) ** 2) * C.sstep(0.4, 1.4, fb(2.2, 1.5, 9, seed + 6))
-    H -= 0.006 * joint + 0.003 * part
-    H += 0.0004 * fb(1.0, 80, 600, seed + 7)
-    return X, Y, H, fb, joint, part
+    fb = _fb(X.shape, size)
+    f = W.flagstones(size, seed, n=max(6, int(round(9 * size[0] * size[1]))), mortar=0.002, relief=relief * 0.7, bevel=(0.004, 0.016), wobble=0.007,
+                     slope=6.0 * relief, tooling=0.0, relax=1, pairs=3)
+    H = f['H'] + relief * 0.3 * fb(2.7, 1, 7, seed) + 0.0004 * fb(1.0, 80, 600, seed + 7)
+    return X, Y, H, fb, 1 - f['prof'], f['crack']
 
 
 def cave_wall():
@@ -97,10 +92,10 @@ def cave_wall():
     band = C.sstep(0.3, 1.5, fb(2.2, 1, 6, 22, (1, 5)))[..., None]                    # browner beds
     col = col * (1 - 0.5 * band) + np.array((0.013, 0.0105, 0.0085)) * 0.5 * band
     col *= (1 - 0.65 * joint - 0.75 * part)[..., None]
-    seep = C.sstep(0.7, 1.9, fb(2.0, 4, 24, 23, (1, 11)) + 1.2 * joint)
+    seep = C.sstep(0.7, 1.9, fb(2.0, 4, 24, 23, (1, 11)) + 0.4 * joint)
     rust = (seep * C.sstep(0.2, 1.4, fb(2.2, 2, 14, 24)))[..., None]
     col = col * (1 - 0.6 * rust) + np.array((0.018, 0.008, 0.0035)) * 0.6 * rust
-    lime = (C.sstep(1.3, 2.2, fb(2.0, 5, 50, 25) + joint) * C.sstep(0.9, 1.4, Y))[..., None]
+    lime = (C.sstep(1.3, 2.2, fb(2.0, 5, 50, 25) + 0.3 * joint) * C.sstep(0.9, 1.4, Y))[..., None]     # 0.3: the full joint mask paints flat pale polygons
     col = col * (1 - 0.5 * lime) + np.array((0.04, 0.04, 0.037)) * 0.5 * lime
     wet = np.clip(seep * 0.9 + C.sstep(0.5, 0.0, Y + 0.1 * mott), 0, 1)
     col *= (1 - 0.45 * wet)[..., None]
@@ -140,12 +135,12 @@ def _cave_flat(name, seed, ceiling):
     W.build_floor(name, H - H.min(), col, rough, size)
 
 
-def cistern_wall():
+def _cistern(wseed=None):
     """Cistern wall: the dungeon's stone under water for years. Below the tide line it is black-
     green and slick; a pale crust marks where the water stood; above it runs rust and moss."""
     size = (1.0, 2.12)
     pal = [(0.02, 0.023, 0.022), (0.03, 0.031, 0.028), (0.024, 0.028, 0.027), (0.034, 0.032, 0.027), (0.018, 0.021, 0.022)]
-    H, col, rough = W.stone_wall(size, 91, pal, (0.009, 0.009, 0.0085), moss=1.0, soot=0.3, damp=1.0,
+    H, col, rough = W.stone_wall(size, 91, pal, (0.009, 0.009, 0.0085), moss=1.0, soot=0.3, damp=1.0, wseed=wseed,
                                  course=(0.16, 0.28), length=(0.24, 0.48), mortar=0.004, relief=0.013, bevel=(0.003, 0.009), wobble=0.003)
     X, Y = W.coords(size)
     fb = _fb(H.shape, size)
@@ -159,7 +154,7 @@ def cistern_wall():
     col = col * (1 - 0.55 * run) + np.array((0.02, 0.009, 0.004)) * 0.55 * run
     rough = np.clip(rough * (1 - under[..., 0]) + (0.18 + 0.1 * fb(1.4, 20, 200, 5)) * under[..., 0] + 0.2 * crust[..., 0], 0.1, 1)
     H = H + 0.0015 * crust[..., 0]
-    W.build_wall('cistern-wall', H, col, rough, size)
+    return H, col, rough, size
 
 
 def cistern_floor():
@@ -182,23 +177,23 @@ def cistern_floor():
     W.build_floor('cistern-floor', H - H.min(), col, rough, size)
 
 
-def tower_wall():
+def _tower(wseed=None):
     """Bell tower wall: big pale ashlar, weathered and lichened, with a square putlog hole
     left by the builders' scaffold."""
     size = (1.0, 2.12)
     pal = [(0.03, 0.029, 0.026), (0.042, 0.039, 0.033), (0.035, 0.035, 0.033), (0.047, 0.042, 0.034), (0.026, 0.027, 0.026)]
-    H, col, rough = W.stone_wall(size, 101, pal, (0.014, 0.013, 0.011), moss=0.55, soot=0.25, damp=0.45,
+    H, col, rough = W.stone_wall(size, 101, pal, (0.014, 0.013, 0.011), moss=0.55, soot=0.25, damp=0.45, wseed=wseed,
                                  course=(0.2, 0.32), length=(0.3, 0.62), mortar=0.004, relief=0.012, bevel=(0.003, 0.009), wobble=0.003)
     X, Y = W.coords(size)
     fb = _fb(H.shape, size)
     hole = np.zeros(H.shape)
-    for hx in (0.27,):                                       # one to a panel: more reads as a row of pegs
+    for hx in ((0.27,) if wseed is None else ()):            # one hole, and only on the first panel: more reads as a row of pegs
         hole = np.maximum(hole, C.sstep(0.036, 0.03, np.maximum(wrapd(X - hx, size[0]), np.abs(Y - 1.38))))
     H = H - 0.012 * hole
     col = col * (1 - 0.93 * hole[..., None])
     lich = (C.sstep(1.1, 1.7, fb(2.2, 4, 60, 2)) * C.sstep(0.6, 1.2, Y))[..., None]            # grey-yellow lichen higher up
     col = col * (1 - 0.6 * lich) + np.array((0.04, 0.041, 0.027)) * 0.6 * lich
-    W.build_wall('tower-wall', H - H.min(), col, rough, size)
+    return H - H.min(), col, rough, size
 
 
 def foundry_grating():
@@ -222,9 +217,22 @@ def foundry_grating():
     W.build_floor('foundry-grating', H, col, rough, size)
 
 
-BUILD = {'foundry-grating': foundry_grating, 'tower-wall': tower_wall, 'crypt-ceiling': crypt_ceiling, 'castle-ceiling': castle_ceiling, 'cave-wall': cave_wall,
+def _panel(name, make, wseed=None):
+    """Build a wall panel; with wseed, a variant with the same stones but other weathering, equal
+    to the original within 4 cm of its edges so the two can stand side by side."""
+    H, col, rough, size = make()
+    if wseed is not None:
+        H1, c1, r1, _ = make(wseed)
+        X, Y = W.coords(size)
+        w = C.sstep(0.04, 0.16, np.minimum(X, size[0] - X))
+        H, col, rough = H * (1 - w) + H1 * w, col * (1 - w[..., None]) + c1 * w[..., None], rough * (1 - w) + r1 * w
+    W.build_wall(name, H, col, rough, size)
+
+
+BUILD = {'foundry-grating': foundry_grating, 'tower-wall': lambda: _panel('tower-wall', _tower), 'tower-wall-b': lambda: _panel('tower-wall-b', _tower, 311),
+         'cistern-wall-b': lambda: _panel('cistern-wall-b', _cistern, 313), 'crypt-ceiling': crypt_ceiling, 'castle-ceiling': castle_ceiling, 'cave-wall': cave_wall,
          'cave-floor': lambda: _cave_flat('cave-floor', 75, False), 'cave-ceiling': lambda: _cave_flat('cave-ceiling', 79, True),
-         'cistern-wall': cistern_wall, 'cistern-floor': cistern_floor}
+         'cistern-wall': lambda: _panel('cistern-wall', _cistern), 'cistern-floor': cistern_floor}
 
 if __name__ == '__main__':
     for nm in C.arg():

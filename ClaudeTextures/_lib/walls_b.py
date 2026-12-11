@@ -40,7 +40,7 @@ def concrete():
     n = fb(2.4, 1.5, 50, 6)
     crack = np.exp(-(n / 0.01) ** 2) * C.sstep(0.6, 1.5, fb(2.2, 1.5, 9, 7))
     H -= 0.0016 * crack
-    spall = C.sstep(1.75, 2.2, fb(2.4, 2.5, 30, 8) + 0.6 * crack)
+    spall = C.sstep(2.05, 2.45, fb(2.4, 2.5, 30, 8) + 0.6 * crack)
     H -= spall * (0.004 + 0.0012 * fb(1.0, 60, 400, 9))                 # broken away to the aggregate
     holes = [(0.25, 0.57), (0.75, 0.57), (0.25, 1.55), (0.75, 1.55)]
     hole = np.zeros(sh)
@@ -65,13 +65,13 @@ def concrete():
     peel = C.sstep(0.35, 0.75, fb(2.3, 3, 26, 16) + 0.45 * fb(1.4, 20, 160, 17) + 1.1 * crack + 1.4 * spall + 0.9 * C.sstep(0.3, 0.0, Y) + 0.5 * fin - 0.85)
     paint = C.sstep(top + 0.002, top - 0.002, Y) * (1 - peel)
     band = C.sstep(top - 0.045, top - 0.041, Y)
-    green = np.array((0.0085, 0.0135, 0.0105)) * (0.85 + 0.2 * fb(2.0, 3, 60, 18))[..., None]
+    green = np.array((0.0075, 0.0145, 0.0105)) * (0.94 + 0.08 * fb(2.0, 3, 60, 18))[..., None]            # even, like paint
     pc = green * (1 - band[..., None]) + np.array((0.0022, 0.0028, 0.0026)) * band[..., None]
-    pc *= (1 - 0.4 * C.sstep(0.6, 1.8, fb(2.0, 5, 30, 19, (1, 12))))[..., None]         # dirty runs on the paint
+    pc *= (1 - 0.22 * C.sstep(1.0, 2.0, fb(2.0, 5, 30, 19, (1, 12))))[..., None]        # a few dirty runs on the paint
     col = col * (1 - paint[..., None]) + pc * paint[..., None]
     edge = np.clip(paint - C.blur(paint, 0.004, size), 0, 1) * 4      # the curled edge of each flake
     H += 0.0005 * paint + 0.0012 * np.clip(edge, 0, 1)
-    rough = rough * (1 - paint) + (0.5 + 0.12 * fb(1.5, 20, 200, 20)) * paint
+    rough = rough * (1 - paint) + (0.42 + 0.08 * fb(1.5, 20, 200, 20)) * paint
     # stains
     rust = np.clip(weep * (0.6 + 0.5 * C.sstep(-1, 1, fb(2.0, 6, 60, 21))), 0, 1)[..., None]
     col = col * (1 - 0.8 * rust) + np.array((0.02, 0.008, 0.003)) * 0.8 * rust

@@ -24,7 +24,7 @@ def paper_mat(name, tone, ink, lines='rule', seed=0.0):
         mark = nb.math('MAXIMUM', mark, nb.math('MULTIPLY', nb.mr(nb.noise(nb.co((30, 1, 240), loc=(seed, 0, 0)), 1.0, 3, 0.6), 0.56, 0.62, 0, 1),
                                                nb.mr(nb.noise(co, 9, 2, 0.5), 0.45, 0.55, 0, 1)))                  # lines of writing, unreadable
     elif lines == 'plan':                                   # a surveyor's plan: runs of wall at right angles, broken where doors are
-        wa, wb = nb.wave(co, 11, 0.0, 'X'), nb.wave(co, 8, 0.0, 'Z')
+        wa, wb = nb.wave(co, 6.5, 0.0, 'X'), nb.wave(co, 4.5, 0.0, 'Z')
         ka, kb = nb.noise(nb.co((2, 1, 30), loc=(seed, 0, 0)), 1.0, 2, 0.5), nb.noise(nb.co((30, 1, 2), loc=(0, 0, seed)), 1.0, 2, 0.5)
         mark = nb.math('MAXIMUM', nb.math('MULTIPLY', nb.mr(wa, 0.975, 0.995, 0, 1), nb.mr(ka, 0.45, 0.5, 0, 1)),
                        nb.math('MULTIPLY', nb.mr(wb, 0.975, 0.995, 0, 1), nb.mr(kb, 0.45, 0.5, 0, 1)))
@@ -32,7 +32,7 @@ def paper_mat(name, tone, ink, lines='rule', seed=0.0):
         mark = nb.math('MAXIMUM', mark, nb.math('MULTIPLY', dots, nb.mr(nb.noise(co, 6, 2, 0.5), 0.55, 0.6, 0, 1)))
     else:                                                   # a drawing in charcoal: long loose strokes
         sw = nb.vadd(co, nb.scale(nb.noise(co, 5, 3, 0.5, col=True), 0.2))
-        mark = nb.math('MULTIPLY', nb.mr(nb.voronoi(sw, 16, 'DISTANCE_TO_EDGE'), 0.0, 0.035, 1, 0), nb.mr(nb.noise(co, 4, 2, 0.5), 0.42, 0.5, 0, 1))
+        mark = nb.math('MULTIPLY', nb.mr(nb.voronoi(sw, 13, 'DISTANCE_TO_EDGE'), 0.0, 0.06, 1, 0), nb.mr(nb.noise(co, 4, 2, 0.5), 0.36, 0.44, 0, 1))
         mark = nb.math('MAXIMUM', mark, nb.math('MULTIPLY', nb.mr(nb.wave(sw, 22, 2.0, 'X'), 0.93, 0.99, 0, 1), nb.mr(nb.noise(co, 7, 2, 0.5), 0.55, 0.6, 0, 1)))
     col = nb.mix(nb.math('MULTIPLY', nb.math('MULTIPLY', mark, nb.mr(nb.noise(co, 14, 3, 0.5), 0.3, 0.6, 0.3, 1)), 0.9), col, ink)
     col = nb.mix(nb.mr(nb.noise(nb.co(1, loc=(3, 1, seed)), 7, 3, 0.5), 0.55, 0.7, 0, 0.6), col, tuple(c * 0.25 for c in tone))     # stains
@@ -160,7 +160,7 @@ def cage(name='maintenance-cage'):
 def hatch(name='escape-hatch'):
     """Escape hatch for the floor: an angle-iron curb and a chequer-plate lid with a ring, hinged
     along the back. The lid is a separate part."""
-    m = Metal(name, seed=95, paint=PLANT_GREY, chips=0.9, rust=0.9, grime=0.0, size=1.5)
+    m = Metal(name, seed=95, paint=(0.0035, 0.0035, 0.004), chips=0.95, rust=0.95, grime=0.0, size=1.6)
     S = 0.8
     for (sx, sy, w, d) in ((0, 1, S, 0.05), (0, -1, S, 0.05), (1, 0, 0.05, S), (-1, 0, 0.05, S)):
         m.plate((w, d, 0.05), (sx * (S / 2 - 0.025), sy * (S / 2 - 0.025), 0.025), bev=0.003)
@@ -169,8 +169,9 @@ def hatch(name='escape-hatch'):
         for k in range(9):
             m.plate((0.035, 0.008, 0.004), (-0.28 + 0.07 * i, -0.28 + 0.07 * k, 0.057), (0, 0, R(45 if (i + k) % 2 else -45)), part=1, lo=False, bev=0.001)
     for x in (-0.22, 0.22):
-        m.rod([(x - 0.05, S / 2 - 0.05, 0.058), (x + 0.05, S / 2 - 0.05, 0.058)], 0.012, lo=5, layer='steel')
-    ring = [C.torus('ring', 0.045, 0.007, (0, -0.22, 0.062), major=mj, minor=mn) for mj, mn in ((40, 10), (10, 4))]
+        m.rod([(x - 0.07, S / 2 - 0.05, 0.06), (x + 0.07, S / 2 - 0.05, 0.06)], 0.018, lo=6, layer='steel')
+        m.plate((0.1, 0.1, 0.008), (x, S / 2 - 0.1, 0.06), part=1, lo=False, layer='steel')
+    ring = [C.torus('ring', 0.045, 0.0055, (0, -0.22, 0.061), major=mj, minor=mn) for mj, mn in ((40, 10), (20, 4))]
     m.add(ring[0], ring[1], part=1, layer='steel')
     m.finish(cage=0.008, ray=0.02, ao_dist=0.1, parts={'curb': (0, (0, 0, 0)), 'lid': (1, (0, S / 2 - 0.05, 0.058))})
 
@@ -210,11 +211,11 @@ def barricade(name='barricade'):
 def barricade_down(name='barricade-collapsed'):
     """The same barricade after something came through: planks and props in a heap, clear to
     walk over."""
-    j = Joinery(name, seed=31, wood=GREY)
-    for (size, loc, rot) in (((0.9, 0.16, 0.028), (0.0, -0.1, 0.02), (0, 0, R(12))), ((0.86, 0.13, 0.028), (0.05, 0.12, 0.05), (R(6), R(4), R(-28))),
-                             ((0.92, 0.18, 0.028), (-0.04, 0.02, 0.085), (R(-5), R(7), R(48))), ((0.6, 0.12, 0.028), (0.2, -0.18, 0.1), (R(10), R(-12), R(-70))),
+    j = Joinery(name, seed=31, wood=OAK)
+    for (size, loc, rot) in (((0.9, 0.16, 0.028), (0.0, -0.1, 0.02), (0, 0, R(12))), ((0.86, 0.13, 0.028), (0.05, 0.12, 0.09), (R(14), R(9), R(-28))),
+                             ((0.92, 0.18, 0.028), (-0.04, 0.02, 0.17), (R(-12), R(16), R(48))), ((0.6, 0.12, 0.028), (0.2, -0.18, 0.2), (R(24), R(-30), R(-70))),
                              ((0.45, 0.15, 0.028), (-0.25, 0.2, 0.03), (0, 0, R(80))), ((1.1, 0.08, 0.07), (-0.05, 0.25, 0.045), (0, R(3), R(-8))),
-                             ((0.7, 0.08, 0.07), (0.1, -0.02, 0.15), (R(4), R(-14), R(22)))):
+                             ((0.7, 0.08, 0.07), (0.1, -0.02, 0.27), (R(8), R(-32), R(22))), ((0.5, 0.14, 0.028), (-0.18, -0.12, 0.26), (R(-30), R(38), R(-15)))):       # heaped, some still propped on others
         j.board(size, loc, rot)
     j.finish()
 
@@ -248,9 +249,9 @@ def relay(name='archive-relay'):
 
 BUILD = {'field-log': field_log, 'archive-vault': vault, 'maintenance-cage': cage, 'escape-hatch': hatch, 'observation-grille': grille,
          'barricade': barricade, 'barricade-collapsed': barricade_down, 'archive-relay': relay,
-         'paper-sketch': lambda: paper('paper-sketch', (0.05, 0.039, 0.022), (0.004, 0.0025, 0.0015), 'sketch', 1.0),
+         'paper-sketch': lambda: paper('paper-sketch', (0.04, 0.031, 0.017), (0.0015, 0.001, 0.0006), 'sketch', 1.0),
          'paper-roster': lambda: paper('paper-roster', (0.06, 0.056, 0.045), (0.003, 0.003, 0.006), 'rule', 2.0),
-         'paper-survey': lambda: paper('paper-survey', (0.006, 0.012, 0.028), (0.06, 0.07, 0.075), 'plan', 3.0)}
+         'paper-survey': lambda: paper('paper-survey', (0.0035, 0.009, 0.03), (0.075, 0.085, 0.09), 'plan', 3.0)}
 
 if __name__ == '__main__':
     for nm in C.arg():

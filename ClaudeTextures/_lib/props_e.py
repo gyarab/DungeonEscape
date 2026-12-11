@@ -175,7 +175,8 @@ class Metal:
             elif layer == 'brass':
                 m = brass_mat(self.name + '-brass', self.seed, 0.7)
             elif layer == 'dark':
-                m = flat_mat(self.name + '-dark', (0.0008, 0.0008, 0.0008), 1.0)
+                m = flat_mat(self.name + '-dark', (0.0008, 0.0008, 0.0008), 0.1)     # glossy on purpose: under the game's head-on light a matt
+                # black reflects as much as the walls and looks tan; a polished black is black but for one small glint
             elif layer == 'mirror':          # silvered glass, as near a mirror as the game's material goes
                 m = flat_mat(self.name + '-mirror', (0.03, 0.036, 0.04), 0.06)
             elif layer == 'glow':            # frosted glass with a lamp behind it: fly-specked, dirtier toward the edges
@@ -406,7 +407,7 @@ def gold_key(name='key', bronze=False):
     C.displace(hi, 0.0004, 70, 2)
     C.smooth(hi, 60)
     hi.data.materials.append(brass_mat(name + '-gold', 3.0, 0.6, edge=0.0011, tarnish=0.9) if not bronze else
-                             brass_mat(name + '-bronze', 7.0, 0.5, edge=0.0011, tarnish=0.9, verdigris=0.9, tone=(1.0, 0.62, 0.42)))
+                             brass_mat(name + '-bronze', 7.0, 0.45, edge=0.0011, tarnish=0.95, verdigris=1.1, tone=(0.62, 0.5, 0.36)))    # brown, not pink
     C.finish_prop(name, [hi], low, uv='smart', cage=0.003, ray=0.008, ao=0.9, ao_dist=0.03, sharp=50, fix=False)
 
 

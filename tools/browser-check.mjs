@@ -2,7 +2,7 @@
 // Headless browser check (QA-007): launches Chrome with the preview server, runs a script of
 // page actions, collects console errors and saves screenshots. No dependencies: it speaks the
 // DevTools protocol over Node's built-in WebSocket.
-//   node tools/browser-check.mjs [--steps=steps.json] [--out=shots] [--size=1280x720] [--touch] [--dpr=1]
+//   node tools/browser-check.mjs [--steps=steps.json] [--out=shots] [--size=1280x720] [--touch] [--dpr=1] [--url=https://...]
 // Steps: {wait:ms} {eval:js, print:label} {key:code, hold:ms} {shot:name}
 //   {tap:[x,y]} a finger tap   {drag:[x1,y1,x2,y2], ms:600, hold:ms} a finger drag (held at the end for hold ms)
 import { spawn } from 'node:child_process';
@@ -49,7 +49,7 @@ try {
   await send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: Number(args.dpr ?? 1), mobile: Boolean(args.touch) });
   if (args.touch) await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
   if (args.blockStorage) await send('Page.addScriptToEvaluateOnNewDocument', { source: "Object.defineProperty(window,'localStorage',{get(){throw new Error('blocked')}});" });
-  await send('Page.navigate', { url: `http://127.0.0.1:${port}/${args.query ?? ''}` });
+  await send('Page.navigate', { url: args.url ?? `http://127.0.0.1:${port}/${args.query ?? ''}` });   // --url checks a deployed copy
   for (const s of steps) {
     if (s.wait) await sleep(s.wait);
     if (s.eval) {

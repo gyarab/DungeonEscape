@@ -6,6 +6,8 @@ Plain HTML, CSS and JavaScript modules with a vendored copy of three.js. No buil
 
 ## Play
 
+**Online: https://balatrobot.com/** (any modern browser, desktop or phone).
+
 The quickest way:
 
 - **Windows:** double-click `play.cmd`. **Linux/macOS:** `bash playLinux.sh`. Both clone or update the game, start the local server and open the browser.
@@ -29,6 +31,10 @@ node tools/serve.mjs --host=192.168.1.20 --port=8080
 ```
 
 Then open `http://192.168.1.20:8080/` on the other device. Binding to every interface needs `--host=0.0.0.0 --yes`. Allow Node through the firewall on private networks only.
+
+### Publishing to balatrobot.com
+
+`bash tools/deploy.sh` copies only the runtime files into `.deploy/` and deploys them with Cloudflare's `wrangler` as the Worker `dungeon-escape` (configured in `wrangler.jsonc`), which is attached to `balatrobot.com`. It needs a one-time `npx wrangler login`. The `/excel` and `/kocofotky` pages on the same domain are separate Workers and are not touched.
 
 ### Static hosting
 

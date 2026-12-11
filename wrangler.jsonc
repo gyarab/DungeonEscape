@@ -1,0 +1,11 @@
+// Cloudflare deployment of the game (static files only). Deploy with: bash tools/deploy.sh
+// The Worker serves the runtime files copied into .deploy/; it is attached to balatrobot.com.
+{
+  "name": "dungeon-escape",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "assets": {
+    "directory": "./.deploy",
+    "not_found_handling": "404-page"
+  }
+}

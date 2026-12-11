@@ -24,3 +24,7 @@ _local-art/
 /ClaudeTextures/tomb/tomb.blend
 /ClaudeTextures/under-altar/under-altar.blend
 # END generated
+
+# Cloudflare deployment build (tools/deploy.sh)
+.deploy/
+.wrangler/

@@ -371,3 +371,65 @@ registerFeatures('foundry', sim => {
 
 // generated dungeons in the campaign or workshop get notes and relays too
 registerFeatures('dungeon', sim => common(sim, {}));
+
+// ---------------- Service Wing rescue (BFL-006) ----------------
+// The survivor follows or waits on command, cannot squeeze through the narrow cut-through or
+// climb ladders, limps loudly, and is lost if a creature reaches them.
+import { featureFactory } from './features.js';
+registerFeatures('rescue', sim => {
+  const base = featureFactory('service')(sim);
+  const L = sim.level;
+  const start = sim.level.meta.survivorCell;
+  const c0 = L.center(start);
+  const sv = sim.survivor = { x: c0.x, z: c0.z, f: c0.f, cell: start, found: false, follow: false, path: [], limpT: 0, yaw: 0 };
+  const SPEED = 1.45;
+  const repath = () => {
+    const goal = sim.player.cell;
+    const path = astar(L, sv.cell, goal, { agent: { kind: 'survivor' } });
+    sv.path = path ? path.slice(1, -1) : [];
+  };
+  let repathT = 0;
+  return Object.assign({}, base, {
+    interaction(here, front) {
+      const near = Math.hypot(sv.x - sim.player.x, sv.z - sim.player.z) < 1.6 && sv.f === sim.player.f;
+      if (near) return sv.follow ? { label: 'Signal the survivor to wait here', run: () => this.signal(false) } : { label: sv.found ? 'Signal the survivor to follow you' : 'Help the wounded survivor up', run: () => this.signal(true) };
+      return base.interaction(here, front);
+    },
+    signal(follow) {
+      sv.found = true; sv.follow = follow; sim.flags.survivorFollowing = follow; sim.flags.survivorFound = true;
+      sim.emitSound('ui_select', sim.player, { source: 'player', caption: follow ? '"I\'m with you. Go slow."' : '"I\'ll wait. Don\'t be long."' });
+      if (follow) repath();
+    },
+    exitBlocked() {
+      if (!sv.found || Math.hypot(sv.x - sim.player.x, sv.z - sim.player.z) > 2.5 || sv.f !== sim.player.f) { sim.message('Bring the survivor with you to the exit'); return true; }
+      return base.exitBlocked?.() ?? false;
+    },
+    update(dt) {
+      base.update(dt);
+      if (sv.follow) {
+        repathT -= dt;
+        if (repathT <= 0) { repathT = 0.6; repath(); }
+        const next = sv.path[0];
+        if (next != null && Math.hypot(sv.x - sim.player.x, sv.z - sim.player.z) > 1.3) {
+          const t = L.center(next);
+          const dx = t.x - sv.x, dz = t.z - sv.z, d = Math.hypot(dx, dz);
+          const step = Math.min(d, SPEED * dt);
+          if (d > 1e-3) { sv.x += dx / d * step; sv.z += dz / d * step; sv.yaw = Math.atan2(-dx, -dz); }
+          if (d < 0.08) { sv.cell = next; sv.f = t.f; sv.path.shift(); }
+          // the limp is loud enough to draw the creature
+          sv.limpT -= dt;
+          if (sv.limpT <= 0) { sv.limpT = 1.1; sim.emitSound('step_walk_steel', sv, { volume: 0.9, caption: null }); sim.noise(sv.cell, 7, 'limp', { strength: 5, label: "the survivor's limp" }); }
+        }
+      }
+      // a creature reaching the survivor ends the mission unless the explorer stands with them
+      for (const cr of sim.creatures) {
+        if (sim.outcome || cr.f !== sv.f || !cr.awake) continue;
+        if (Math.hypot(cr.x - sv.x, cr.z - sv.z) < 0.75) {
+          const guarded = Math.hypot(sim.player.x - sv.x, sim.player.z - sv.z) < 1.2;
+          if (guarded) { cr.startRetreat?.(sim); sim.caption('You shove the survivor behind you — it backs off, for now'); }
+          else { sim.flags.survivorLost = true; sim.capture(cr, 'reached the survivor'); }
+        }
+      }
+    },
+  });
+});

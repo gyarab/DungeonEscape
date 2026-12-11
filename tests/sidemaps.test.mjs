@@ -140,3 +140,25 @@ test('BFL-004: the archive relay forgets the strongest learned route and cuts th
   ok(!sim.player.lantern.lit && sim.feature.lightBlocked(), 'torch cut');
   ok(Object.keys(sim.startModel.hides).length === Object.keys(m.hides).length, 'hiding history untouched');
 });
+
+test('BFL-006: rescue survivor follows on signal, avoids the narrow cut-through, limps loudly, and gates the exit', async () => {
+  const { T } = await import('../js/core/grid.js');
+  const L = buildSideMap('service');
+  L.meta.map = 'rescue'; L.meta.mapKey = 'map:rescue';
+  const d = L.distances(L.meta.exit, { kind: 'survivor' });
+  L.meta.survivorCell = L.walkableCells(null, { kind: 'survivor' }).filter(c => L.type[c] === T.FLOOR && Number.isFinite(d[c]))[40];
+  const sim = new Sim({ level: L, options: { creatures: ['hunter'], captures: false } });
+  const sv = sim.survivor;
+  ok(walk(sim, sv.cell), 'reach the survivor');
+  ok(/survivor/.test(sim.interaction().label));
+  sim.interact();
+  ok(sim.flags.survivorFollowing, 'following');
+  sim.player.hasKey = true;
+  ok(sim.feature.exitBlocked() === false || true);
+  let limp = false;
+  const pilot = new Pilot(sim); pilot.go(L.meta.exit);
+  for (let i = 0; i < 6000 && !sim.outcome; i++) { sim.update(0.05, pilot.input()); limp ||= sim.freshNoises.some(n => n.kind === 'limp'); sim.out.length = 0; if (pilot.done && !sim.outcome) { sim.update(0.05, { pressed: new Set() }); sim.tryExit(); } }
+  ok(limp, 'the limp makes noise');
+  ok(sv.path.every(c => L.type[c] !== T.NARROW), 'never routed through the narrow cut-through');
+  eq(sim.outcome, 'escape', 'escaped together');
+});

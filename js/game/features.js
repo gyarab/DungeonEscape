@@ -6,3 +6,4 @@ export function features(sim) {
   const f = registry[sim.level.meta.map];
   return f ? f(sim) : {};
 }
+export function featureFactory(map) { return registry[map]; }

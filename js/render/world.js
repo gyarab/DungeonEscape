@@ -88,6 +88,14 @@ export class World {
     await this.buildMechanisms(level);
     await this.buildEntities(sim);
     this.creatureViews = await Promise.all(sim.creatures.map(c => CreatureView.create(c, this.root)));
+    this.survivorView = null;
+    if (sim.survivor) {
+      const m = await loadModel('worker');
+      const g = new THREE.Group();
+      if (m) g.add(new THREE.Mesh(m.whole, m.material));
+      else { const b = new THREE.Mesh(new THREE.CapsuleGeometry(0.2, 1.1, 4, 8), plain(0x6a5a40)); b.position.y = 0.75; g.add(b); }
+      this.root.add(g); this.survivorView = g;
+    }
     this.torch = await TorchView.create(this, sim);
     this.decals = new Decals(this.root, level);
     this.decals.scratches(level, sim.model.checked ?? {});
@@ -600,6 +608,12 @@ export class World {
     }
     // creatures
     this.creatureViews.forEach((cv, i) => cv?.update(dt, sim.creatures[i], sim, near));
+    if (this.survivorView && sim.survivor) {
+      const sv = sim.survivor, g = this.survivorView;
+      g.visible = near.has(sv.f);
+      g.position.set(sv.x, sv.f * FLOOR_H + (sv.found ? 0 : -0.0), sv.z); g.rotation.y = sv.yaw;
+      g.rotation.z = sv.found ? Math.sin(this.time * 5) * 0.05 * (sv.follow ? 1 : 0) : 0;   // a limping sway
+    }
     // torch, decals, wall torches
     this.torch?.update(dt, sim, this);
     this.decals?.update(dt, sim, near);

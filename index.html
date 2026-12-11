@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Dungeon Escape</title>
+<meta name="description" content="A first-person escape game whose monster learns your habits.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="game" aria-label="3D view"></canvas>
+<div id="blackout" hidden></div>
+<div id="vignette"></div>
+
+<div id="hud" hidden>
+  <div id="objective"></div>
+  <div id="prompt" hidden></div>
+  <div id="bars">
+    <div class="bar"><span>Stamina</span><i id="stamina"></i></div>
+    <div class="bar oil"><span>Torch oil</span><i id="oil"></i></div>
+  </div>
+  <div id="inventory"></div>
+  <div id="effects"></div>
+  <div id="message" hidden></div>
+  <canvas id="minimap" width="360" height="360" hidden></canvas>
+  <div id="peeklabel" hidden></div>
+</div>
+<div id="captions" aria-live="polite"></div>
+<div id="hint" hidden></div>
+
+<div id="touch" hidden>
+  <div id="touch-move"><div id="stick" hidden><div id="knob"></div></div></div>
+  <div id="touch-buttons">
+    <button data-act="interact">Use</button><button data-act="lantern">Torch</button>
+    <button data-act="sprint">Run</button><button data-act="sneak">Sneak</button>
+    <button data-act="stone">Stone</button><button data-act="decoy">Decoy</button>
+    <button data-act="wedge">Wedge</button><button data-act="oil">Oil</button>
+    <button data-act="setLantern">Set torch</button><button data-act="potion1">Speed</button>
+    <button data-act="potion2">Invis</button><button data-act="mirror">Mirror</button>
+    <button data-act="map">Map</button>
+  </div>
+  <button id="touch-pause" data-act="pause" aria-label="Pause">II</button>
+</div>
+
+<div id="screen" class="screen"></div>
+<div id="guide" class="panel" hidden></div>
+<div id="fade" hidden><p id="fadetext"></p></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

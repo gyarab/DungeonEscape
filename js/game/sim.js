@@ -397,7 +397,9 @@ export class Sim {
       case 'stones': take('pickup_stones', 'Two throwing stones'); p.inv.stones += 2; break;
       case 'potionSpeed': take('pickup_potion', 'A speed potion (1)'); p.inv.potionSpeed++; break;
       case 'potionInvis': take('pickup_potion', 'An invisibility potion (2)'); p.inv.potionInvis++; break;
-      case 'mapReveal': take('pickup_map', 'A map fragment: nearby passages are marked'); this.revealAround(e.cell, 8); break;
+      case 'mapReveal':
+        if (this.options.noMap) { take('pickup_map', 'A torn map fragment, no use without a map'); break; }   // no-map mode
+        take('pickup_map', 'A map fragment: nearby passages are marked'); this.revealAround(e.cell, 8); break;
       case 'fuse': take('pickup_fuse', 'A fuse. Bring it to the breaker.'); p.inv.fuse = 1; break;
       case 'mirror': take('pickup_generic', 'An inspection mirror (V)'); p.inv.mirror = 1; break;
       case 'relic': take('pickup_generic', 'A vault relic'); this.flags.relic = e.relic; break;

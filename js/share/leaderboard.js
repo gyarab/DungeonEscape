@@ -56,7 +56,7 @@ export function boardFor(cfg) {
   if (!cfg) return null;
   if (cfg.kind === 'daily' && cfg.dailyKey) return `daily:${cfg.dailyKey}`;
   if (cfg.kind === 'everyone' && cfg.board) return cfg.board;
-  if (cfg.kind === 'side' && cfg.map && !cfg.site && (cfg.scope ?? 'main') === 'main' && !cfg.noMap) return `map:${cfg.map}`;
+  if (cfg.kind === 'side' && cfg.map && !cfg.site && (cfg.scope ?? 'main') === 'main') return `map:${cfg.map}`;
   return null;
 }
 

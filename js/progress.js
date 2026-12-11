@@ -5,7 +5,7 @@ import { emptyModel } from './ai/memory.js';
 
 export const DEFAULT_SETTINGS = {
   sensitivity: 1, volume: 0.8, brightness: 1, learningRate: 1, retention: 0.82, stalker: false,
-  captions: true, reducedMotion: false, loadout: ['decoy', 'wedge'], difficulty: 'dark', layout: 2,
+  captions: true, reducedMotion: false, loadout: ['decoy', 'wedge'], difficulty: 'dark', layout: 2, noMap: false,
 };
 
 export const progress = {

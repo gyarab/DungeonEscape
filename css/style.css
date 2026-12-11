@@ -131,3 +131,7 @@ table.board tr.mine td { color: var(--gold); }
 table.board caption { caption-side: bottom; text-align: left; color: var(--dim); font-size: 13px; padding-top: 6px; }
 .row.tabs button { padding: 6px 12px; font-size: 14px; }
 .leaderboard-post input { flex: 1; min-width: 10em; padding: 8px 10px; font: inherit; background: rgba(0,0,0,.35); color: inherit; border: 1px solid rgba(214,186,140,.4); border-radius: 4px; }
+
+/* no-map mode switch on the title menu (MODE-002) */
+.menu button.on { border-color: var(--gold); box-shadow: inset 0 0 0 1px rgba(214,170,90,.35); }
+.menu button.on small { color: #e8c98e; }

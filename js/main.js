@@ -95,6 +95,7 @@ class App {
       offer,
       el('div', { class: 'menu' },
         el('button', { class: 'primary', onclick: () => this.startStandard() }, 'Escape the dungeon', el('small', {}, `${diff.name} · attempt ${model.runs + 1} on this layout`)),
+        el('button', { class: s.noMap ? 'on' : '', onclick: () => { s.noMap = !s.noMap; progress.saveSettings(s); this.title(); } }, `No-map mode: ${s.noMap ? 'on' : 'off'}`, el('small', {}, s.noMap ? 'Every run is played from memory: the map (M) stays shut' : 'Switch on to play every run without the map')),
         el('button', { onclick: () => this.playSetup() }, 'Difficulty and loadout', el('small', {}, `${s.loadout.map(toolName).join(' + ')}`)),
         el('button', { onclick: () => m.everyone?.(this) }, 'The Dungeon Remembers Everyone', el('small', {}, 'One dungeon a week, one memory shared by every player')),
         el('button', { onclick: () => this.startDaily() }, 'Daily Challenge', el('small', {}, `${dailySeed().key} · Castle Crypt and Ashen Catacombs`)),
@@ -230,6 +231,7 @@ class App {
   }
 
   async startRun(cfg) {
+    cfg.noMap ??= Boolean(this.settings.noMap) && cfg.kind !== 'tutorial';   // no-map mode (MODE-002)
     await this.audio.unlock();
     this.fullscreen(false, true);
     this.run = cfg;
@@ -239,7 +241,7 @@ class App {
     const sim = new Sim({
       level, model: model ? JSON.parse(JSON.stringify(model)) : undefined,
       settings: { ...this.settings }, difficulty: cfg.difficulty ?? 'dark', loadout: cfg.loadout ?? this.settings.loadout,
-      options: { creatures: cfg.creatures ?? ['hunter'], pace: cfg.pace ?? 1, runIndex: model?.runs ?? 0, stalker: cfg.stalker ?? this.settings.stalker, captures: cfg.captures ?? true, ...(cfg.options ?? {}) },
+      options: { creatures: cfg.creatures ?? ['hunter'], pace: cfg.pace ?? 1, runIndex: model?.runs ?? 0, stalker: cfg.stalker ?? this.settings.stalker, captures: cfg.captures ?? true, noMap: cfg.noMap, ...(cfg.options ?? {}) },
     });
     this.sim = sim;
     this.hideScreen();
@@ -309,7 +311,10 @@ class App {
       if (this.state === 'playing') this.pause();
       else if (this.state === 'paused' && !$('#screen').hidden && $('#guide').hidden) this.resume();
       else if (!$('#guide').hidden) $('#guide').hidden = true;
-    } else if (a === 'map' && this.state === 'playing') { this.mapOpen = !this.mapOpen; $('#minimap').hidden = !this.mapOpen; }
+    } else if (a === 'map' && this.state === 'playing') {
+      if (this.run?.noMap) { this.toast('No-map mode: find your way from memory'); return; }
+      this.mapOpen = !this.mapOpen; $('#minimap').hidden = !this.mapOpen;
+    }
     else if (a === 'guide') {
       const g = $('#guide');
       if (g.hidden) { g.innerHTML = ''; g.append(el('h2', {}, 'Controls'), guideKeys(), el('p', { class: 'note' }, 'Press I again to close.')); g.hidden = false; }
@@ -405,6 +410,8 @@ class App {
   // touch HUD (UX-005): only items you carry, counts on the buttons, Use lights up when it does something
   updateTouch(sim, p, inter) {
     const inv = p.inv;
+    const mapBtn = document.querySelector('#touch-top [data-act="map"]');
+    if (mapBtn && mapBtn.hidden !== Boolean(this.run?.noMap)) mapBtn.hidden = Boolean(this.run?.noMap);   // no-map mode
     for (const b of document.querySelectorAll('#touch-items [data-item]')) {
       const n = inv[b.dataset.item] ?? 0;
       const show = !p.hidden && (n > 0 || (b.dataset.item === 'mirror' && Boolean(sim.flags.mirrorOut)));

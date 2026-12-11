@@ -16,6 +16,9 @@ export const TYPE_NAMES = Object.fromEntries(Object.entries(T).map(([k, v]) => [
 const DIRS = [[1, 0], [0, 1], [-1, 0], [0, -1]];
 export const DIR_NAMES = ['east', 'south', 'west', 'north'];
 
+// the escape key's name: most maps have the gold key, a map may name its own (the plant key)
+export const keyName = level => level?.meta?.def?.keyName ?? 'gold key';
+
 export class Level {
   constructor(w, h, floors, fill = T.WALL) {
     this.w = w; this.h = h; this.floors = floors;

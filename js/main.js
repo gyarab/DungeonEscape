@@ -1,5 +1,6 @@
 // Dungeon Escape: application shell. Menus, the run loop, HUD, captions, results.
 import { World } from './render/world.js';
+import { keyName } from './core/grid.js';
 import { Input } from './input.js';
 import { Audio } from './audio/audio.js';
 import { Sim, PLAYER } from './game/sim.js';
@@ -444,7 +445,7 @@ class App {
     $('#hud').hidden = false;
     if (hidden) $('#hint').hidden = true;
     for (const id of ['#objective', '#bars', '#inventory', '#effects', '#minimap']) $(id).style.visibility = hidden ? 'hidden' : '';
-    const obj = this.run.objective?.(sim) ?? (p.hasKey ? 'Return to the marked exit' : 'Find the gold key');
+    const obj = this.run.objective?.(sim) ?? (p.hasKey ? 'Return to the marked exit' : `Find the ${keyName(sim.level)}`);
     $('#objective').textContent = obj;
     const inter = sim.interaction();
     const prompt = $('#prompt');

@@ -150,7 +150,7 @@ export const SIDE_MAPS = {
     lift: { crankTime: 30 },
   },
   plant: {
-    name: 'Power Plant', theme: 'plant', surface: 'steel', creatures: ['hunter', 'keeper'],
+    name: 'Power Plant', keyName: 'plant key', theme: 'plant', surface: 'steel', creatures: ['hunter', 'keeper'],
     floorNames: ['Turbine Hall', 'Reactor Gallery'],
     floors: [
       [

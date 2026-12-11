@@ -1,5 +1,6 @@
 // Side maps menu (MAP-002..004, FND-001) and the two-attempt Bell Tower demo (BFL-001, FND-007).
 import { registerMode, modes } from '../modes.js';
+import { keyName } from '../core/grid.js';
 import { buildSideMap, SIDE_MAPS } from '../maps/sidemaps.js';
 import { progress } from '../progress.js';
 import { storage } from '../core/storage.js';
@@ -17,9 +18,9 @@ function objective(map) {
   return sim => {
     const f = sim.flags, p = sim.player;
     if (map === 'service' && !f.power) return p.inv.fuse ? 'Fit the fuse in the breaker' : 'Find a fuse for the breaker — or find the key in the dark';
-    if (map === 'cistern' && !p.hasKey && !f.drained) return 'Find the gold key (the pump drains a shorter way)';
+    if (map === 'cistern' && !p.hasKey && !f.drained) return `Find the ${keyName(sim.level)} (the pump drains a shorter way)`;
     if (map === 'foundry' && p.hasKey && (f.lift ?? 0) < 1) return `Wind the exit lift crank (${Math.round((f.lift ?? 0) * 100)}%)`;
-    return p.hasKey ? 'Return to the marked exit' : 'Find the gold key';
+    return p.hasKey ? 'Return to the marked exit' : `Find the ${keyName(sim.level)}`;
   };
 }
 

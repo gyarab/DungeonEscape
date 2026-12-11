@@ -393,7 +393,10 @@ registerFeatures('rescue', sim => {
   const L = sim.level;
   const start = sim.level.meta.survivorCell;
   const c0 = L.center(start);
-  const sv = sim.survivor = { x: c0.x, z: c0.z, f: c0.f, cell: start, found: false, follow: false, path: [], limpT: 0, yaw: 0 };
+  // slumped facing the open floor beside them (not a wall), until the explorer comes near
+  const open = L.neighbors(start).map(n => n.to ?? n).find(n => L.walkable(n) && L.xyf(n)[2] === c0.f);
+  const oc = open != null ? L.center(open) : null;
+  const sv = sim.survivor = { x: c0.x, z: c0.z, f: c0.f, cell: start, found: false, follow: false, path: [], limpT: 0, yaw: oc ? Math.atan2(-(oc.x - c0.x), -(oc.z - c0.z)) : 0 };
   const SPEED = 1.45;
   const repath = () => {
     const goal = sim.player.cell;
@@ -418,6 +421,11 @@ registerFeatures('rescue', sim => {
     },
     update(dt) {
       base.update(dt);
+      const pdx = sim.player.x - sv.x, pdz = sim.player.z - sv.z;
+      if (!sv.path.length && sim.player.f === sv.f && Math.hypot(pdx, pdz) < 4) {   // looks up at the explorer
+        const want = Math.atan2(-pdx, -pdz), d = ((want - sv.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+        sv.yaw += d * Math.min(1, dt * 4);
+      }
       if (sv.follow) {
         repathT -= dt;
         if (repathT <= 0) { repathT = 0.6; repath(); }

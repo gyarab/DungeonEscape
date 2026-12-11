@@ -1,6 +1,6 @@
 // The headless game simulation (CORE-001..005, AI-001..008). Runs in the browser and in Node:
 // no DOM, no three.js. The renderer and audio read its state and its event queue.
-import { T, FLOOR_H, TYPE_NAMES } from '../core/grid.js';
+import { T, FLOOR_H, TYPE_NAMES, keyName } from '../core/grid.js';
 import { streams } from '../core/rng.js';
 import { makeNoise } from '../core/noise.js';
 import { Creature, HURRY } from '../ai/creature.js';
@@ -371,7 +371,7 @@ export class Sim {
       const up = lvl.xyf(l.to)[2] > p.f;
       return { label: `${l.kind === 'ladder' ? 'Climb the ladder' : 'Take the stairs'} ${up ? 'up' : 'down'}`, run: () => this.startClimb(l) };
     }
-    if (lvl.type[here] === T.EXIT && !p.hasKey) return { label: 'The exit is locked: find the gold key', run: () => this.emitSound('ui_error', p, { source: 'ui' }) };
+    if (lvl.type[here] === T.EXIT && !p.hasKey) return { label: `The exit is locked: find the ${keyName(lvl)}`, run: () => this.emitSound('ui_error', p, { source: 'ui' }) };
     return null;
   }
   interact() { const i = this.interaction(); if (i) i.run(); }
@@ -390,7 +390,7 @@ export class Sim {
     const take = (sound, text) => { e.taken = true; this.emitSound(sound, p, { source: 'player' }); if (text) this.message(text); this.emit({ type: 'pickup', kind: e.kind, cell: e.cell }); };
     switch (e.kind) {
       case 'key':
-        take('pickup_escape_key', 'You have the gold key. Get back to the exit!');
+        take('pickup_escape_key', `You have the ${keyName(this.level)}. Get back to the exit!`);
         p.hasKey = true; this.onKey(); break;
       case 'bronzeKey': take('pickup_key', 'A bronze key. It opens a locked shortcut.'); p.hasBronze = true; break;
       case 'oil': take('pickup_oil', 'Lantern oil'); p.oil = Math.min(PLAYER.oilMax, p.oil + PLAYER.oilPickup); break;
@@ -440,7 +440,7 @@ export class Sim {
 
   tryExit() {
     const p = this.player;
-    if (!p.hasKey) { this.message('The exit is locked. Find the gold key.'); return; }
+    if (!p.hasKey) { this.message(`The exit is locked. Find the ${keyName(this.level)}.`); return; }
     if (this.feature.exitBlocked?.()) return;
     this.finish('escape', 'escaped');
   }

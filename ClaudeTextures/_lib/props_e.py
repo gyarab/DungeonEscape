@@ -101,7 +101,8 @@ class Metal:
     def __init__(self, name, seed=1, paint=PLANT_GREEN, chips=0.5, rust=0.5, grime=0.35, size=1.0, foot=0.0):
         self.name, self.seed, self.paint = name, seed, paint
         self.kw = dict(chips=chips, rust=rust, grime=grime, size=size, foot=foot)
-        self.hi = {k: [] for k in ('paint', 'steel', 'brass', 'dark', 'black', 'glow', 'white', 'mirror')}
+        self.hi = {k: [] for k in ('paint', 'paint2', 'paint3', 'steel', 'brass', 'dark', 'black', 'glow', 'white', 'mirror')}
+        self.paint2, self.paint3 = (0.075, 0.05, 0.004), (0.05, 0.006, 0.004)      # second and third enamel: safety yellow, signal red
         self.glow = (0.73, 0.95, 0.89)            # colour of anything on the 'glow' layer (lamp glass, pilot lights)
         self.lo = []
 
@@ -166,9 +167,9 @@ class Metal:
                 C.apply_tf(o)
             ob = C.join(obs, 'hi-' + layer)
             C.smooth(ob, 40)
-            if layer == 'paint':
-                nb = C.NB(self.name + '-paint')
-                col, r, h = paint_s(nb, self.paint, seed=self.seed, **self.kw)
+            if layer in ('paint', 'paint2', 'paint3'):
+                nb = C.NB(self.name + '-' + layer)
+                col, r, h = paint_s(nb, {'paint': self.paint, 'paint2': self.paint2, 'paint3': self.paint3}[layer], seed=self.seed, **self.kw)
                 m = nb.finish(col, r, h, bump=1.5)
             elif layer == 'steel':
                 m = steel_mat(self.name + '-steel', self.seed)

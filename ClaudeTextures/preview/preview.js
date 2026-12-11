@@ -14,7 +14,7 @@ const placement={
   wall:[.997,2.12,.075,Math.PI/2],floor:[.997,.045,.997],
   'crypt-wall':[.997,2.12,.075,Math.PI/2],'crypt-floor':[.997,.045,.997],
   'service-concrete':[.997,2.12,.075,Math.PI/2],'service-tile':[.997,.045,.997],
-  'cave-wall-b':[.997,2.12,.11,Math.PI/2],'wall-b':[.997,2.12,.075,Math.PI/2],'wall-c':[.997,2.12,.075,Math.PI/2],'service-concrete-b':[.997,2.12,.075,Math.PI/2],'service-concrete-c':[.997,2.12,.075,Math.PI/2],
+  'plant-wall':[.997,2.12,.075,Math.PI/2],'plant-wall-b':[.997,2.12,.075,Math.PI/2],'plant-floor':[.997,.045,.997],'cave-wall-b':[.997,2.12,.11,Math.PI/2],'wall-b':[.997,2.12,.075,Math.PI/2],'wall-c':[.997,2.12,.075,Math.PI/2],'service-concrete-b':[.997,2.12,.075,Math.PI/2],'service-concrete-c':[.997,2.12,.075,Math.PI/2],
   'cistern-wall-b':[.997,2.12,.075,Math.PI/2],'tower-wall-b':[.997,2.12,.075,Math.PI/2],'crypt-wall-b':[.997,2.12,.075,Math.PI/2],'crypt-wall-c':[.997,2.12,.075,Math.PI/2],'cave-wall':[.997,2.12,.11,Math.PI/2],'cistern-wall':[.997,2.12,.075,Math.PI/2],'crypt-ceiling':[.997,.045,.997],'castle-ceiling':[.997,.045,.997],
   'cave-floor':[.997,.05,.997],'cave-ceiling':[.997,.053,.997],'cistern-floor':[.997,.045,.997],   // not in the game's table yet: same fit as the other panels
   'castle-table':[.68,.74,.57],'castle-chair':[.49,.94,.49],'castle-candle':[.075,.25,.075],
@@ -49,10 +49,13 @@ const placement={
   'foundry-furnace':[.968,2.07,1.079],'foundry-lift':[1.05,2.07,.79],puddle:[.701,.004,.503],'inspection-mirror':[.102,.242,.061],
   'transfer-gate':[.93,2.07,.14],bootprints:[.294,.001,.554],'foundry-grating':[.997,.045,.997],
   worker:[.62,1.72,.46],
+  'plant-column':[.3,2.07,.3],'plant-truss':[1.029,.32,.074],'plant-rail':[1.0,1.016,.031],'plant-pipe':[.997,.28,.305],'plant-riser':[.27,2.07,.531],
+  'plant-vessel':[.406,.964,.479],'plant-tank':[.993,.613,.39],'plant-console':[.8,1.09,.47],'plant-generator':[.9,1.19,.65],'plant-reactor':[.86,2.07,.86],
+  'plant-warhead':[.992,.55,.47],'plant-drum':[.594,.876,.594],'plant-hazard-sign':[.3,.3,.005],'plant-striplight':[1.0,.07,.13],
   'ladder-caged':[.46,1.0,.526],'hanging-metal':[.262,.66,.247],'belfry-arch':[.95,2.07,.2],'tower-wall':[.997,2.12,.075,Math.PI/2]
 };
 const fixedAt={'service-pipe':1.82,'service-pipe-elbow':1.7,'service-pipe-bracket':1.8,'service-sign':1.62,'service-camera':1.78,
-  'service-terminal':.82,'service-shutter-box':1.1,'service-vent':1.55,'service-breaker':1.14,'gate-lever':.95,'shortcut-lever':.95,'route-plaque':1.35,'water-gauge':.6,'intake-grate':.3,'drain-outlet':.5,'hanging-metal':1.0,'observation-grille':1.4,'archive-relay':1.1};   // wall fixtures and the height of their underside
+  'service-terminal':.82,'service-shutter-box':1.1,'service-vent':1.55,'service-breaker':1.14,'gate-lever':.95,'shortcut-lever':.95,'route-plaque':1.35,'water-gauge':.6,'intake-grate':.3,'drain-outlet':.5,'hanging-metal':1.0,'observation-grille':1.4,'archive-relay':1.1,'plant-pipe':1.7,'plant-vessel':.75,'plant-hazard-sign':1.35};   // wall fixtures and the height of their underside
 // [fog, sky, ground, torch warmth, fog density] per play option and floor (js/render.js)
 const lighting=[
   [[0x151718,0xa6adb7,0x4d3e35,0xffbd89,.145],[0x142222,0x8dbbb3,0x293b3a,0xffac70,.18]],
@@ -64,9 +67,9 @@ const lighting=[
 ];
 const wallMounts=new Set(['under-ornament','crypt-torch']);
 const burning=new Set(['crypt-torch']);   // models with an emissive map and a flame
-const glowing=new Set(['potion-speed','potion-invisible','crypt-bonfire','hunter','lurker','service-lamp','service-terminal','service-shutter-box','lantern','archive-relay','foundry-furnace']);   // models with a plain emissive map
-const isWallName=n=>['cave-wall-b','wall-b','wall-c','service-concrete-b','service-concrete-c','wall','crypt-wall','crypt-wall-b','crypt-wall-c','service-concrete','cave-wall','cistern-wall','cistern-wall-b','tower-wall','tower-wall-b'].includes(n);
-const isFloorName=n=>['floor','crypt-floor','service-tile','crypt-ceiling','castle-ceiling','cave-floor','cave-ceiling','cistern-floor','foundry-grating'].includes(n);
+const glowing=new Set(['potion-speed','potion-invisible','crypt-bonfire','hunter','lurker','service-lamp','service-terminal','service-shutter-box','lantern','archive-relay','foundry-furnace','plant-console','plant-striplight']);   // models with a plain emissive map
+const isWallName=n=>['plant-wall','plant-wall-b','cave-wall-b','wall-b','wall-c','service-concrete-b','service-concrete-c','wall','crypt-wall','crypt-wall-b','crypt-wall-c','service-concrete','cave-wall','cistern-wall','cistern-wall-b','tower-wall','tower-wall-b'].includes(n);
+const isFloorName=n=>['floor','crypt-floor','service-tile','crypt-ceiling','castle-ceiling','cave-floor','cave-ceiling','cistern-floor','foundry-grating','plant-floor'].includes(n);
 const loader=new OBJLoader(), textures=new T.TextureLoader();
 const bust='?t='+(q.get('t')??Date.now());  // always fetch freshly baked files
 
@@ -185,7 +188,7 @@ async function build(){
   // dark shell so the hairline gaps between panels show rock-dark, not the fog colour
   scene.add(new T.Mesh(new T.BoxGeometry(40,40,40),new T.MeshBasicMaterial({color:0x0b0a09,side:T.BackSide,fog:false})));
   const floats=new Set(['key','service-key','key-bronze','stone-throw','map-fragment','door-wedge','noise-decoy','oil-flask','paper-sketch','paper-roster','paper-survey','inspection-mirror']);   // pickups: the game hangs them at y=1 in mid-cell and turns them
-  const kind=isWallName(name)?'wall':isFloorName(name)?'floor':wallMounts.has(name)||name in fixedAt?'mount':floats.has(name)||name==='service-fuse'||name==='gate-chain'?'float':name==='service-lamp'||name==='gate-pulley'||name==='tower-bell'?'ceil':'prop';
+  const kind=isWallName(name)?'wall':isFloorName(name)?'floor':wallMounts.has(name)||name in fixedAt?'mount':floats.has(name)||name==='service-fuse'||name==='gate-chain'?'float':name==='service-lamp'||name==='gate-pulley'||name==='tower-bell'||name==='plant-truss'||name==='plant-striplight'?'ceil':'prop';
   const attempt=async n=>{ try{ return await load(n); }catch(error){ console.warn('missing',n,error.message); return null; } };
   const subject=await load(name);
   const wall=kind==='wall'?subject:await attempt(q.get('wall')||'crypt-wall');

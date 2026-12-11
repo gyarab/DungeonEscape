@@ -152,6 +152,10 @@ agent against the references and fixed, but not yet seen by the user.
 | tower-wall-b, cistern-wall-b | walls_c | built, browser-checked mixed with their originals; review pending | 1762 each |
 | wall-b, wall-c, service-concrete-b, service-concrete-c | walls, walls_b | built, browser-checked mixed with their originals; review pending | 1762 each |
 | cave-wall-b | walls_c | built, browser-checked mixed with cave-wall; review pending | 1762 |
+| plant-wall, plant-wall-b, plant-floor | walls_b | built, browser-checked; review pending | 1762 / 1762 / 1154 |
+| plant-column, plant-truss, plant-rail, plant-striplight, plant-hazard-sign | props_n | built, browser-checked; review pending | 188 / 120 / 92 / 164 / 12 |
+| plant-pipe, plant-riser, plant-vessel, plant-tank | props_n | built, browser-checked; review pending | 152 / 524 / 476 / 588 |
+| plant-console, plant-generator, plant-reactor, plant-warhead, plant-drum | props_n | built, browser-checked; review pending | 440 / 354 / 528 / 696 / 288 |
 | hunter | monsters | user: "much better"; four reviews, fixes applied; jointed limbs (elbow, wrist, knee, ankle) | 18866 |
 | lurker | monsters | same; sack over the head, heavy slack body; jointed limbs | 19892 |
 
@@ -454,6 +458,24 @@ never both. Code: `seg_of()` and `split_parts()` in monsters.py (face attribute 
 hierarchy in three.js). Walk mode opens on the 1.7 m view: from 3.3 m the user took it for
 static. `node _lib/live.mjs <url>` checks a page in real time (three frames 0.6 s apart and any
 script errors); `shot.sh` runs on fake time and cannot show animation. Triangles with the joint cuts: hunter 18866, lurker 19892, worker 16820.
+
+Power plant set (2026-12-11). The user sent three references for the plant and said "continue on
+the powerplant": (1) a turbine hall in cool grey-blue steel and concrete: lattice trusses,
+H-columns, catwalks with rails, big lagged pipes with flanges, three pressure vessels in cages,
+a ribbed generator casing, control desks, strip lights; (2) an olive bomb with yellow bands, red
+marks and yellow-and-black trefoil signs; (3) a white reactor hall with a round vessel, a stair
+tower with yellow handrails, tanks on skids. They were given in the chat, not as files to keep.
+Palette taken from them (props_n.py): STEEL grey-blue, LAG white-grey, safety YELLOW, RED, OLIVE.
+Models (`_lib/props_n.py`, on `Metal`, which now has 'paint2' and 'paint3' layers for a second and
+third enamel): plant-column, plant-truss (1 m, under the ceiling), plant-rail (yellow), plant-pipe
+(1 m lagged main for a wall), plant-riser (parts pipe, wheel), plant-vessel (caged, wall),
+plant-tank (on a skid), plant-console (one pilot light emissive), plant-generator, plant-reactor
+(fills a cell, floor to ceiling), plant-warhead (on a cradle, 0.99 m long), plant-drum,
+plant-hazard-sign, plant-striplight (emissive tube). Helpers there: `turned()` (lathe along any
+axis), `capsule()`, `trefoil()` with `on_cyl()` to lay the hazard sign on a curved surface as a
+thin sheet that bakes onto it. Surfaces (walls_b): plant-wall and plant-wall-b (the concrete
+generator with a grey-blue dado under a yellow line), plant-floor (sealed screed, saw cuts on the
+tile edge). View: `&wall=plant-wall&mix=plant-wall-b&floorm=plant-floor`. No lettering anywhere.
 
 Gallery: `python3 _lib/gallery.py` writes `preview/gallery.html`, every model with its triangle
 count, parts and screenshots (open http://127.0.0.1:8137/ClaudeTextures/preview/gallery.html).

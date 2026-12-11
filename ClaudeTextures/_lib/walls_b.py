@@ -15,7 +15,7 @@ def wrapd(a, period):
     return np.minimum(a, period - a)
 
 
-def _concrete(wseed=None):
+def _concrete(wseed=None, base=(0.0125, 0.0128, 0.0128), paint_col=(0.0075, 0.0145, 0.0105), line=(0.0022, 0.0028, 0.0026), peel_bias=0.85):
     """Old poured concrete: the marks of the shuttering boards, fins where grout leaked between
     them, tie-rod holes weeping rust, air pockets and hairline cracks. The lower wall was painted
     in works green long ago and the paint is coming away in sheets."""
@@ -55,7 +55,7 @@ def _concrete(wseed=None):
     # colour
     mott = fb(2.0, 4, 200, 11)
     lift = rng.uniform(0.82, 1.15, nb // 3 + 1)[bi // 3]                # one pour a little darker than the next
-    col = np.array((0.0125, 0.0128, 0.0128)) * (lift * (0.9 + 0.12 * mott) * (1 + 0.05 * fb(0.8, 120, 500, 12)))[..., None]
+    col = np.array(base) * (lift * (0.9 + 0.12 * mott) * (1 + 0.05 * fb(0.8, 120, 500, 12)))[..., None]
     col *= (1 - 0.35 * pock - 0.55 * crack - 0.3 * fin * 0.5)[..., None]
     col = col * (1 - spall[..., None]) + np.array((0.02, 0.0185, 0.016)) * (0.7 + 0.5 * C.sstep(-1, 1, fb(1.0, 50, 300, 13)))[..., None] * spall[..., None]
     lime = C.sstep(0.9, 2.0, fb(2.2, 3, 40, 14) + crack * 1.5) * C.sstep(1.25, 1.6, Y)
@@ -63,11 +63,11 @@ def _concrete(wseed=None):
     rough = 0.93 + 0.04 * mott - 0.03 * lime
     # the dado: enamel to 1.16 m with a dark line on top, peeling
     top = 1.16 + 0.004 * fb(2.0, 2, 20, 15)
-    peel = C.sstep(0.35, 0.75, fb(2.3, 3, 26, 16) + 0.45 * fb(1.4, 20, 160, 17) + 1.1 * crack + 1.4 * spall + 0.9 * C.sstep(0.3, 0.0, Y) + 0.5 * fin - 0.85)
+    peel = C.sstep(0.35, 0.75, fb(2.3, 3, 26, 16) + 0.45 * fb(1.4, 20, 160, 17) + 1.1 * crack + 1.4 * spall + 0.9 * C.sstep(0.3, 0.0, Y) + 0.5 * fin - peel_bias)
     paint = C.sstep(top + 0.002, top - 0.002, Y) * (1 - peel)
     band = C.sstep(top - 0.045, top - 0.041, Y)
-    green = np.array((0.0075, 0.0145, 0.0105)) * (0.94 + 0.08 * fb(2.0, 3, 60, 18))[..., None]            # even, like paint
-    pc = green * (1 - band[..., None]) + np.array((0.0022, 0.0028, 0.0026)) * band[..., None]
+    green = np.array(paint_col) * (0.94 + 0.08 * fb(2.0, 3, 60, 18))[..., None]            # even, like paint
+    pc = green * (1 - band[..., None]) + np.array(line) * band[..., None]
     pc *= (1 - 0.22 * C.sstep(1.0, 2.0, fb(2.0, 5, 30, 19, (1, 12))))[..., None]        # a few dirty runs on the paint
     col = col * (1 - paint[..., None]) + pc * paint[..., None]
     edge = np.clip(paint - C.blur(paint, 0.004, size), 0, 1) * 4      # the curled edge of each flake
@@ -139,7 +139,41 @@ def tile():
     W.build_floor('service-tile', H - H.min(), col, np.clip(rough, 0.12, 1), size)
 
 
-BUILD = {'service-concrete': lambda: W.panel('service-concrete', _concrete), 'service-concrete-b': lambda: W.panel('service-concrete-b', _concrete, 400),
+def _plant(wseed=None):
+    """Plant wall: the same poured concrete, cooler and cleaner, with a grey-blue dado under a
+    safety-yellow line."""
+    return _concrete(wseed, base=(0.017, 0.0185, 0.02), paint_col=(0.0095, 0.013, 0.019), line=(0.075, 0.05, 0.004), peel_bias=1.0)
+
+
+def plant_floor():
+    """Plant floor: a sealed grey screed, power-floated smooth, crazed and stained, with dark tyre
+    and trolley tracks, oil spots and a saw-cut joint round each metre square."""
+    size = (1.0, 1.0)
+    X, Y = W.coords(size)
+    sh = X.shape
+    fb = lambda beta, k0, k1, seed, stretch=(1, 1): C.fbm(sh, size, beta, k0, k1, stretch=stretch, seed=seed)
+    H = 0.0006 * fb(2.6, 1, 8, 1) + 0.00012 * fb(1.0, 90, 600, 2)
+    cut = np.maximum(C.sstep(0.0035, 0.0015, wrapd(X, 1.0)), C.sstep(0.0035, 0.0015, wrapd(Y, 1.0)))         # saw cuts on the tile edge
+    H -= 0.003 * cut
+    n = fb(2.4, 2, 60, 3)
+    craze = np.exp(-(n / 0.008) ** 2) * C.sstep(0.2, 1.3, fb(2.2, 2, 10, 4))
+    H -= 0.0006 * craze
+    pit = C.sstep(2.4, 3.1, fb(1.7, 30, 240, 5))
+    H -= 0.0015 * pit
+    mott = fb(2.0, 4, 200, 6)
+    col = np.array((0.0125, 0.0135, 0.015)) * ((0.88 + 0.14 * mott) * (1 + 0.04 * fb(0.8, 120, 500, 7)))[..., None]
+    track = C.sstep(0.4, 1.6, fb(2.2, 1, 5, 8, (6, 1)))[..., None]                                             # where trolleys run, along the passage
+    col *= 1 - 0.4 * track
+    oil = C.sstep(1.9, 2.8, fb(2.4, 3, 30, 9))
+    col = col * (1 - 0.6 * oil[..., None]) + np.array((0.003, 0.003, 0.0028)) * 0.6 * oil[..., None]
+    col *= (1 - 0.5 * craze - 0.6 * pit - 0.85 * cut)[..., None]
+    seal = C.sstep(-0.6, 1.0, fb(2.4, 1.5, 12, 10))                                                            # worn sealer: shiny where it survives
+    rough = np.clip(0.78 - 0.22 * seal + 0.15 * track[..., 0] - 0.3 * oil + 0.2 * cut, 0.35, 1)
+    W.build_floor('plant-floor', H - H.min(), col, rough, size)
+
+
+BUILD = {'plant-wall': lambda: W.panel('plant-wall', _plant), 'plant-wall-b': lambda: W.panel('plant-wall-b', _plant, 400), 'plant-floor': plant_floor,
+         'service-concrete': lambda: W.panel('service-concrete', _concrete), 'service-concrete-b': lambda: W.panel('service-concrete-b', _concrete, 400),
          'service-concrete-c': lambda: W.panel('service-concrete-c', _concrete, 800), 'service-tile': tile}
 
 if __name__ == '__main__':

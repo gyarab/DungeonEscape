@@ -32,32 +32,32 @@ const near = (s, cell, r = 0.75) => { const c = s.level.center(cell); return Mat
 // stands, and when it is done. st is per-step scratch state.
 export const STEPS = [
   { title: 'Move and look', key: 'Walk with W A S D and look with the mouse (click the view first). Walk to the glowing light.', touch: 'Touch the left side and drag to walk; drag anywhere else to look around. Walk to the glowing light.',
-    target: L => at(L, 7, 1), done: (s, st, L) => near(s, at(L, 7, 1)) },
+    target: L => at(L, 7, 1), done: (s, ev) => ev.walked },
   { title: 'Your torch', key: 'Press F to put your torch out, then F again to light it. Darkness hides you from the creatures, but you see much less.', touch: 'Tap Torch to put it out, then tap it again to light it. Darkness hides you from the creatures, but you see much less.', act: 'lantern',
-    done: (s, st) => { st.off ||= !s.player.lantern.lit; return st.off && s.player.lantern.lit; } },
+    done: (s, ev) => ev.torch },
   { title: 'Sneak', key: 'Hold C while you walk. Sneaking is slow but almost silent: creatures hear running from far away.', touch: 'Tap Sneak, then walk. Sneaking is slow but almost silent: creatures hear running from far away. Tap Sneak again to stop.', act: 'sneak',
-    done: (s, st, L, dt) => { if (s.player.sneaking && s.player.moving) st.t = (st.t ?? 0) + dt; return st.t > 1.5; } },
+    done: (s, ev) => ev.sneakT > 1.5 },
   { title: 'Run', key: 'Hold Shift while moving to run. Fast and loud, and it uses stamina (the green bar).', touch: 'Push the stick far out, or tap Run, to run. Fast and loud, and it uses stamina (the green bar).', act: 'sprint',
-    done: s => s.player.stamina < 75 },
+    done: (s, ev) => ev.ran },
   { title: 'Doors', key: 'Doors open as you walk into them. Go through the door at the corner.', touch: 'Doors open as you walk into them. Go through the door at the corner.',
-    target: L => at(L, 8, 3), done: (s, st, L) => near(s, at(L, 8, 3)) },
+    target: L => at(L, 8, 3), done: (s, ev) => ev.door },
   { title: 'Door wedge', key: 'Standing by the door, press R to wedge it shut behind you. A creature has to break a wedged door, and it makes noise doing it.', touch: 'Standing by the door, tap Wedge to jam it shut behind you. A creature has to break a wedged door, and it makes noise doing it.', act: 'wedge',
     target: L => at(L, 8, 2), done: s => (s.stats.items.wedge ?? 0) > 0 },
   { title: 'Pick up stones', key: 'Walk over the stones by the light to pick them up.', touch: 'Walk over the stones by the light to pick them up.',
-    target: L => at(L, 11, 1), done: (s, st) => { st.start ??= s.player.inv.stones; return s.player.inv.stones > st.start; } },
+    target: L => at(L, 11, 1), done: (s, ev) => ev.stones },
   { title: 'Throw a stone', key: 'Press Q to throw a stone. Where it lands, the noise pulls creatures away from you.', touch: 'Tap Stone to throw one. Where it lands, the noise pulls creatures away from you.', act: 'stone',
     done: s => (s.stats.items.stone ?? 0) > 0 },
   { title: 'The map', key: 'Press M to open the map of the tiles you have explored, then M again to close it.', touch: 'Tap Map to open the map of the tiles you have explored, then tap it again to close it.', act: 'map',
-    done: (s, st) => { const open = Boolean(window.app?.mapOpen); st.opened ||= open; return st.opened && !open; } },
+    done: (s, ev) => ev.map },
   { title: 'Wind-up decoy', key: 'Press G to set down the wind-up decoy. Its ticking draws creatures to it while you slip away.', touch: 'Tap Decoy to set it down. Its ticking draws creatures to it while you slip away.', act: 'decoy',
     done: s => (s.stats.items.decoy ?? 0) > 0 },
   { title: 'Hide', key: 'Go to the wardrobe by the light, face it and press E to hide inside. Press E again to step out.', touch: 'Go to the wardrobe by the light, face it and tap Use to hide inside. Tap Leave to step out.', act: 'interact',
-    target: L => at(L, 6, 5), done: (s, st) => { st.hid ||= Boolean(s.player.hidden); return st.hid && !s.player.hidden; } },
+    target: L => at(L, 6, 5), done: (s, ev) => ev.hide },
   { title: 'The gold key', key: 'Take the gold key by the light. Taking it wakes the creature, so be ready.', touch: 'Take the gold key by the light. Taking it wakes the creature, so be ready.',
     target: L => L.meta.keyCell, done: s => s.player.hasKey },
   { title: 'It is coming', key: 'The Hunter is awake and hunting you. Get back to the wardrobe and hide (E) until it gives up. It cannot catch you here.', touch: 'The Hunter is awake and hunting you. Get back to the wardrobe and hide (Use) until it gives up. It cannot catch you here.', act: 'interact',
     target: L => at(L, 6, 5),
-    done: (s, st, L, dt) => {
+    done: (s, ev, L, dt, st) => {
       if (!s.player.hidden) return false;
       st.t = (st.t ?? 0) + dt;
       const close = s.creatures.some(c => c.f === s.player.f && Math.hypot(c.x - s.player.x, c.z - s.player.z) < 5);
@@ -67,6 +67,20 @@ export const STEPS = [
   { title: 'Escape', key: 'It lost you. Step out (E) and get back to the exit where you started. In a real run, it would remember which way you went.', touch: 'It lost you. Step out (Leave) and get back to the exit where you started. In a real run, it would remember which way you went.',
     target: L => L.meta.exit, done: s => s.outcome === 'escape' },
 ];
+
+// Watches the whole run, whatever step is showing, so a step done early (the door before it was
+// asked for, the stones on the way to the key) still counts when its turn comes.
+export function track(s, ev, L, dt) {
+  const p = s.player;
+  ev.walked ||= near(s, at(L, 7, 1)) || s.stats.distance > 9;
+  ev.off ||= !p.lantern.lit; ev.torch ||= ev.off && p.lantern.lit;
+  if (p.sneaking && p.moving) ev.sneakT = (ev.sneakT ?? 0) + dt;
+  ev.ran ||= p.stamina < 75;
+  ev.door ||= p.cell === at(L, 8, 2) || near(s, at(L, 8, 3));
+  ev.stones ||= s.entities.some(e => e.kind === 'stones' && e.taken);
+  const open = Boolean(globalThis.window?.app?.mapOpen); ev.mapOpened ||= open; ev.map ||= ev.mapOpened && !open;
+  ev.hid ||= Boolean(p.hidden); ev.hide ||= ev.hid && !p.hidden;
+}
 
 const css = `
 #tut { position:fixed; top:calc(10px + env(safe-area-inset-top,0px)); left:50%; transform:translateX(-50%); z-index:9; width:min(560px, 92vw); background:rgba(14,10,8,.86); border:1px solid rgba(214,186,140,.45); border-radius:8px; padding:10px 16px 12px; box-shadow:0 6px 24px rgba(0,0,0,.5); pointer-events:none; transition:border-color .3s, background .3s; }
@@ -86,7 +100,7 @@ body.tutorial #objective { display:none; }
 function practiceConfig() {
   const level = buildSideMap('practice', { def: PRACTICE });
   level.meta.map = 'practice'; level.meta.mapKey = 'practice';
-  const st = { i: 0, flags: {}, doneT: 0, shownBeacon: undefined };
+  const st = { i: 0, flags: {}, doneT: 0, shownBeacon: undefined, ev: {} };
   let panel = null;
   const touch = () => Boolean(window.app?.touchMode);
   const show = app => {
@@ -120,13 +134,15 @@ function practiceConfig() {
       if (!panel) return;
       app.world.pulseBeacon(performance.now() / 1000);
       panel.style.visibility = sim.player.hidden && st.i !== 10 && st.i !== 12 ? 'hidden' : '';
+      track(sim, st.ev, sim.level, dt);   // every frame, also while a tick is showing
       if (st.doneT > 0) { st.doneT -= dt; if (st.doneT <= 0) advance(app); return; }
-      if (STEPS[st.i].done(sim, st.flags, sim.level, dt)) {
+      if (STEPS[st.i].done(sim, st.ev, sim.level, dt, st.flags)) {
         panel.classList.add('done');
         panel.querySelector('.tut-bar i').style.width = `${((st.i + 1) / STEPS.length) * 100}%`;
         app.audio.play('ui_select', { source: 'ui' });
-        st.doneT = 0.9;
+        st.doneT = (st.flags.age ?? 0) > 0.3 ? 0.9 : 0.45;   // already done before it came up: tick it off quickly
       }
+      st.flags.age = (st.flags.age ?? 0) + dt;
     },
     pauseExtra: app => [
       app.ui.el('button', { onclick: () => { advance(app); app.resume(); } }, 'Skip this tutorial step', app.ui.el('small', {}, STEPS[st.i].title)),

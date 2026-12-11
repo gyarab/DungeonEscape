@@ -1,0 +1,4 @@
+{
+  "enabled": false,
+  "reason": "GitHub answered 'Git LFS is disabled for this repository' for gyarab/DungeonEscape on 2026-12-11. Source files over 95 MB stay out of this repository (they remain backed up in the owner's own library repository) until an organization owner enables LFS; then set enabled to true and rerun tools/lfs-track.mjs."
+}

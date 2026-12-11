@@ -8,6 +8,7 @@ import { readStatus } from './lib/progress.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const LIMIT = 95 * 1024 * 1024;
 const status = readStatus(root);
+const config = JSON.parse(fs.readFileSync(path.join(root, 'tools', 'lfs-config.json'), 'utf8'));
 const tracked = [], held = [];
 function walk(dir) {
   if (!fs.existsSync(dir)) return;
@@ -18,7 +19,7 @@ function walk(dir) {
       const rel = path.relative(root, p).split(path.sep).join('/');
       const model = rel.split('/')[1];
       const s = status.get(model);
-      (rel.startsWith('ClaudeTextures/') && !(s && s.finished) ? held : tracked).push(rel);
+      (!config.enabled || (rel.startsWith('ClaudeTextures/') && !(s && s.finished)) ? held : tracked).push(rel);
     }
   }
 }
@@ -34,4 +35,5 @@ function rewrite(file, lines) {
 }
 rewrite(path.join(root, '.gitattributes'), tracked.sort().map(f => `${f} filter=lfs diff=lfs merge=lfs -text`));
 rewrite(path.join(root, '.gitignore'), held.sort().map(f => `/${f}`));
+if (!config.enabled) console.log('LFS disabled: ' + config.reason);
 console.log(`LFS: ${tracked.length} tracked, ${held.length} held back until finished`);

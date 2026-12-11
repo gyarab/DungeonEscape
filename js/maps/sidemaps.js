@@ -21,7 +21,7 @@ export const SIDE_MAPS = {
       '#.###.#####.#.####.##.#',
       '#.#f#.#...#...#..#..#.#',
       '#.#.#.#.#.#####.##.##.#',
-      '#...#...#..b..#.......#',
+      '#...B...#..b..#.......#',
       '###.#####.###.#.#####.#',
       '#c..#...Z...#.....#.n.#',
       '#.#.#.#.#.#.####.##.#.#',
@@ -71,7 +71,7 @@ export const SIDE_MAPS = {
         '#.#.#.##.#.#.# ',
         '#...#...S#...# ',
         '###.###.##.#.# ',
-        '#.....#....#.# ',
+        '#.....B....#.# ',
         '#.###.####.#.# ',
         '#..h....w.....#',
         '###############',
@@ -119,7 +119,7 @@ export const SIDE_MAPS = {
         '#.~~~~.g.#.####...#..##',
         '#.......S#......#.#.S.#',
         '###.######.###.##.#.#.#',
-        '#.....~~~....#.....#..#',
+        '#n....~~~....#.....#..#',
         '#.###.~~~.##.#####.#.##',
         '#..G#.......h#..K..m..#',
         '#######################',
@@ -127,9 +127,9 @@ export const SIDE_MAPS = {
       [
         '#######################',
         '#      ######         #',
-        '#      #....#         #',
+        '#      #...v#         #',
         '#      #.##.#         #',
-        '#      #.##.#         #',
+        '#      #r##.#         #',
         '#      #....=======   #',
         '#       S##.#     =.S #',
         '#         #.#     =.. #',
@@ -139,7 +139,7 @@ export const SIDE_MAPS = {
         '#######################',
       ],
     ],
-    notes: [],
+    notes: ['Foundry shift card: "Thirty seconds on the crank and the lift locks. Let go and it falls — they all hear that. Dry your boots on the grates or it follows your prints. The archivist kept the last relic up in the gallery."'],
     grille: { look: [12, 8], yaw: 0 },
     lift: { crankTime: 30 },
   },
@@ -206,6 +206,11 @@ export function buildSideMap(id, opts = {}) {
 // vaults, dropped barricades and opened shortcuts.
 export function applySiteState(level, site) {
   for (const c of site.opened ?? []) level.open[c] = 1;
-  for (const c of site.barricades ?? []) { level.type[c] = T.FLOOR; level.open[c] = 1; level.marks.set(c, { ...(level.marks.get(c) ?? {}), remains: 'barricade' }); }
+  for (const c of site.barricades ?? []) level.open[c] = 1;     // stays a gap, drawn as remains
   level.meta.site = site;
+  level.meta.remains = [...(site.barricades ?? []).map(cell => ({ cell, kind: 'barricade' })), ...(site.wedges ?? []).map(cell => ({ cell, kind: 'wedge' })), ...(site.vaults ?? []).map(cell => ({ cell, kind: 'vault' }))];
+}
+export function mergeSite(site = {}, ch = {}) {
+  const u = (a, b) => [...new Set([...(a ?? []), ...(b ?? [])])];
+  return { opened: u(site.opened, ch.opened), barricades: u(site.barricades, ch.barricades), wedges: u(site.wedges, ch.wedges), vaults: u(site.vaults, ch.vaults), relaySpent: Boolean(site.relaySpent || ch.relaySpent) };
 }

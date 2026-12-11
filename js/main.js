@@ -14,6 +14,7 @@ import { Report } from './ui/report.js';
 import './modes/side.js';
 import './modes/replay.js';
 import './modes/share.js';
+import './modes/campaign.js';
 
 const $ = s => document.querySelector(s);
 const el = (tag, attrs = {}, ...kids) => {
@@ -453,6 +454,7 @@ class App {
     this.lastResults = res;
     this.lastLevel = sim.level;
     if (res.outcome === 'escape') this.recordEscape(res);
+    if (cfg.scope !== 'challenge' && cfg.scope !== 'tutorial') modes.recordEvidence?.(res, sim, cfg);
     cfg.onEnd?.(res, sim, this, trained);
     if (cfg.customEnd) return;
     const show = () => { $('#fade').hidden = true; this.endRunCleanup(false); this.report.show(res, sim, cfg); };

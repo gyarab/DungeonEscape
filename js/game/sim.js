@@ -41,7 +41,7 @@ export class Sim {
     this.powerDark = Boolean(level.meta.dark);
     this.rec = new Recorder();
     this.stats = { distance: 0, spotted: 0, items: {}, distractions: 0, distractionKinds: {}, sprintTime: 0, lockerChecks: [], ambushHolds: [], contacts: 0, loudSteps: 0, hideSurvived: false };
-    this.flags = {};
+    this.flags = { litEver: !(options.lanternUnlit || level.meta.lanternUnlit) };
     this.marks = [];          // claw marks: {cell, kind:'old'|'fresh', t}
     this.prints = [];         // footprint trail (FND-002)
     this.thrown = [];         // stones in flight
@@ -316,6 +316,7 @@ export class Sim {
     if (p.oil <= 0) { this.message('No oil left'); this.emitSound('ui_error', p, { source: 'ui' }); return false; }
     if (this.feature.lightBlocked?.()) { this.message('The relay surge has cut your light'); return false; }
     l.lit = true;
+    this.flags.litEver = true;
     this.emit({ type: 'lantern', lit: true, held: true });
     this.emitSound('lantern_on', p, { source: 'player' });
     return true;
@@ -360,6 +361,7 @@ export class Sim {
     if (lvl.type[front] === T.LOCKED && lvl.open[front] !== 1) {
       return p.hasBronze ? { label: 'Unlock the door with the bronze key', run: () => this.unlock(front) } : { label: 'Locked: it needs a bronze key', run: () => this.emitSound('ui_error', p, { source: 'ui' }) };
     }
+    if (lvl.type[front] === T.BARRICADE && lvl.open[front] !== 1) return { label: 'Kick down the barricade (loud: makes a new gap)', run: () => this.dropBarricade(front) };
     const lever = this.entities.find(e => e.kind === 'lever' && !e.taken && (e.cell === here || e.cell === front));
     if (lever) return { label: 'Pull the lever', run: () => this.pullLever(lever) };
     if (lvl.type[here] === T.GATE && !this.armedGates.has(here) && lvl.open[here] === 1) return { label: 'Arm the gate trap', run: () => this.armGate(here) };
@@ -373,6 +375,15 @@ export class Sim {
     return null;
   }
   interact() { const i = this.interaction(); if (i) i.run(); }
+  // BFL-003: a dropped barricade becomes a permanent passage for player and creature alike
+  dropBarricade(cell) {
+    this.level.open[cell] = 1;
+    this.emitSound('wedge_break', this.level.center(cell), { caption: 'The barricade crashes down' });
+    this.noise(cell, 14, 'barricade', { strength: 9, label: 'the barricade falling' });
+    (this.flags.barricades ??= []).push(cell);
+    this.emit({ type: 'open', cell });
+    this.feature.onOpen?.(cell, 'barricade');
+  }
 
   pickup(e) {
     const p = this.player;
@@ -495,6 +506,7 @@ export class Sim {
         this.wedges.delete(next);
         cr.pause = wedge; cr.pauseReason = 'forcing a wedged door';
         this.emitSound('wedge_break', lvl.center(next), { caption: 'Wood splinters: the wedge gives way' });
+        (this.flags.brokenWedges ??= []).push(next);
         this.noise(next, 8, 'a wedge breaking', { strength: 6, by: cr.id });
         this.feature.onWedgeBroken?.(next);
         this.openDoor(next, 'creature');
@@ -974,6 +986,12 @@ export class Sim {
   }
 
   // Results for the report (REP-001)
+  // what this run changed at the site, for campaign persistence (BFL-003)
+  siteChanges() {
+    const L = this.level, opened = [];
+    for (let id = 0; id < L.size; id++) if ([T.LOCKED, T.SECRET, T.SHUTTER].includes(L.type[id]) && L.open[id] === 1) opened.push(id);
+    return { opened, barricades: this.flags.barricades ?? [], wedges: this.flags.brokenWedges ?? [], vaults: this.flags.vaultForced != null ? [this.flags.vaultForced] : [] };
+  }
   results() {
     const score = scoreTrail(this.startModel, this.level, this.rec.trail, this.keyTaken ? this.keyTime : Infinity, 4);
     const traffic = {};
@@ -986,7 +1004,7 @@ export class Sim {
       decisions: score.decisions, traffic, predicted, ambushHolds: this.stats.ambushHolds, lockerChecks: this.stats.lockerChecks,
       sprinted: this.stats.sprintTime > 0.3, unseen: this.stats.spotted === 0, captor: this.captor,
       usedLadder: Boolean(this.flags.usedLadder), hideSurvived: this.stats.hideSurvived, flags: { ...this.flags },
-      keyTime: this.keyTaken ? this.keyTime : null, loudSteps: this.stats.loudSteps,
+      keyTime: this.keyTaken ? this.keyTime : null, loudSteps: this.stats.loudSteps, siteChanges: this.siteChanges(),
     };
   }
 }

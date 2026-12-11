@@ -418,9 +418,14 @@ export class World {
           const c = new THREE.Mesh(new THREE.BoxGeometry(0.95, 2.05, 0.06), proceduralMaterial('metal', 0x5a5f58)); c.position.y = 1.02; holder.add(c); view.curtain = c;
         }
       } else if (t === T.BARRICADE) {
-        const wood = proceduralMaterial('planks', 0x3a281a, { seed: 4 });
-        for (let i = 0; i < 4; i++) { const plank = new THREE.Mesh(new THREE.BoxGeometry(1, 0.16, 0.06), wood); plank.position.set(0, 0.4 + i * 0.42, 0); plank.rotation.z = (i % 2 ? 0.25 : -0.2); holder.add(plank); }
-        view.planks = holder.children.slice();
+        const intact = await loadModel('barricade'), fallen = await loadModel('barricade-collapsed');
+        if (intact) { const m = new THREE.Mesh(intact.whole, intact.material); holder.add(m); view.planks = [m]; }
+        else {
+          const wood = proceduralMaterial('planks', 0x3a281a, { seed: 4 });
+          for (let i = 0; i < 4; i++) { const plank = new THREE.Mesh(new THREE.BoxGeometry(1, 0.16, 0.06), wood); plank.position.set(0, 0.4 + i * 0.42, 0); plank.rotation.z = (i % 2 ? 0.25 : -0.2); holder.add(plank); }
+          view.planks = holder.children.slice();
+        }
+        if (fallen) { const m = new THREE.Mesh(fallen.whole, fallen.material); holder.add(m); view.remains = m; m.visible = level.open[id] === 1; }
       } else if (t === T.GATE) {
         const model = await loadModel('portcullis');
         const plate = await loadModel('trap-plate');
@@ -487,6 +492,15 @@ export class World {
       }
       else if (FIXTURES[e.kind]) obj = await this.buildFixture(e, x, y, f);
       if (obj) { group.add(obj); this.entityViews.set(e.id, obj); }
+    }
+    // remains left at a campaign site by earlier visits (BFL-003)
+    const snapped = (this.level.meta.remains ?? []).some(r => r.kind === 'wedge') ? await loadModel('door-wedge-snapped') : null;
+    for (const r of this.level.meta.remains ?? []) {
+      if (r.kind !== 'wedge' || !snapped) continue;
+      const [x, y, f] = this.level.xyf(r.cell);
+      const m = new THREE.Mesh(snapped.whole, snapped.material);
+      m.position.set(x + 0.32, 0.01, y + 0.62); m.rotation.y = (x * 7 + y * 3) % 6;
+      this.floors[f].add(m);
     }
   }
 
@@ -564,7 +578,7 @@ export class World {
       if (v.leaf) v.leaf.rotation.y = -v.anim * 1.7;
       if (v.slab) { v.slab.position.y = WALL_H / 2 - v.anim * (WALL_H - 0.02); v.slab.visible = v.anim < 0.98; }
       if (v.curtain) v.curtain.position.y = (v.curtainRest ??= v.curtain.position.y) + v.anim * 1.8;
-      if (v.planks) for (const pl of v.planks) pl.visible = target === 0;
+      if (v.planks) { for (const pl of v.planks) pl.visible = target === 0; if (v.remains) v.remains.visible = target !== 0; }
       if (v.gate) v.gate.position.y = v.gateRest + (sim.level.open[id] === 1 ? 1.9 : 0) * 1 - (sim.level.open[id] === 1 ? 0 : 0);
       if (v.light) v.light.intensity = sim.player.hasKey ? 4 + Math.sin(this.time * 3) * 0.6 : 2.2;
       if (sim.level.type[id] === T.RUBBLE && !v.rubble) this.addRubble(id, v);

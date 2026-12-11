@@ -74,3 +74,9 @@ table.board td, table.board th { border-bottom:1px solid var(--line); padding:4p
 .clip canvas { width:100%; height:auto; background:#000; }
 .scrub { width:100%; }
 @media (pointer: coarse) { #captions { bottom:200px; } #bars { bottom:auto; top:44px; } #inventory { bottom:auto; top:120px; } }
+.card { background:rgba(255,255,255,.05); border:1px solid var(--line); border-radius:4px; padding:8px 14px; margin:10px 0; }
+.habits { display:grid; gap:4px; }
+.habit { display:flex; align-items:center; gap:10px; font-size:14px; }
+.habit span { width:200px; color:var(--dim); }
+.habit i { display:block; height:8px; background:#c8783a; border-radius:3px; }
+.menu button[disabled] { opacity:.45; cursor:not-allowed; }

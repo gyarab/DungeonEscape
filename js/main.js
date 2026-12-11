@@ -232,8 +232,10 @@ class App {
     this.sim = sim;
     this.hideScreen();
     $('#fade').hidden = false; $('#fadetext').textContent = 'Lighting the torch…';
+    this.building = true;
     try { await this.world.build(level, sim); }
     catch (e) { console.error(e); this.toast('3D view failed: ' + e.message); }
+    this.building = false;
     $('#fade').hidden = true;
     this.input.yaw = sim.player.yaw; this.input.pitch = 0;
     this.captions = []; $('#captions').innerHTML = '';
@@ -337,7 +339,7 @@ class App {
     if (this.state === 'playing' || this.state === 'paused' || this.state === 'ending') {
       const hidden = Boolean(sim.player.hidden);
       $('#blackout').hidden = !hidden;
-      if (!hidden) this.world.update(this.state === 'playing' ? dt : 0, sim);
+      if (!hidden && !this.building) this.world.update(this.state === 'playing' ? dt : 0, sim);
       this.run?.afterRender?.(sim, this, dt);
     }
   }

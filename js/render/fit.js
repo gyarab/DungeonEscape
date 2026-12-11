@@ -22,8 +22,8 @@ export const PLACEMENT = {
 };
 // Models fitted exactly into their box (stretched); the rest keep their proportions.
 export const EXACT = n => isWall(n) || isFloor(n) || n === 'hunter' || n === 'lurker' || n.endsWith('wardrobe') || n === 'service-locker' || n === 'skeleton';
-export const isWall = n => n === 'wall' || n === 'crypt-wall' || n === 'service-concrete';
-export const isFloor = n => n === 'floor' || n === 'crypt-floor' || n === 'service-tile';
+export const isWall = n => /(^|-)wall(-[a-z])?$/.test(n) || n === 'service-concrete';
+export const isFloor = n => /(^|-)(floor|ceiling)$/.test(n) || n === 'service-tile' || n === 'foundry-grating';
 export const GLOWING = new Set(['potion-speed', 'potion-invisible', 'crypt-bonfire', 'hunter', 'lurker', 'service-lamp', 'service-terminal', 'service-shutter-box']);
 export const BURNING = new Set(['crypt-torch']);
 

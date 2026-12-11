@@ -123,9 +123,19 @@ export class World {
     const floorModel = await loadModel(theme.floor);
     const wallGeo = wallModel?.whole ?? new THREE.BoxGeometry(0.997, WALL_H, 0.075);
     const wallMat = wallModel?.material ?? mats.wall;
+    // the owner's mixable wall variants (-b, -c) share the panel slot
+    const variants = [];
+    if (wallModel) for (const suffix of ['-b', '-c']) if (hasModel(theme.wall + suffix)) { const v = await loadModel(theme.wall + suffix); if (v) variants.push(v); }
+    const ceilModel = theme.ceilingModel && hasModel(theme.ceilingModel) ? await loadModel(theme.ceilingModel) : null;
     const floorGeo = floorModel?.whole ?? (() => { const g = new THREE.BoxGeometry(0.997, 0.045, 0.997); g.translate(0, -0.0325, 0); return g; })();
     const floorMat = floorModel?.material ?? mats.floor;
-    const ceilGeo = new THREE.PlaneGeometry(1.02, 1.02); ceilGeo.rotateX(Math.PI / 2);
+    let ceilGeo = new THREE.PlaneGeometry(1.02, 1.02); ceilGeo.rotateX(Math.PI / 2);
+    let ceilMat = mats.ceiling;
+    if (ceilModel) {
+      // a ceiling tile is modelled face up: turn it over so its face hangs down at the ceiling
+      ceilGeo = ceilModel.whole.clone(); ceilGeo.rotateX(Math.PI); ceilGeo.computeBoundingBox(); ceilGeo.translate(0, -ceilGeo.boundingBox.min.y, 0);
+      ceilMat = ceilModel.material;
+    }
     const blockGeo = new THREE.BoxGeometry(0.84, WALL_H, 0.84);
     const blockMat = plain(0x2a2622);
     const chunks = new Map();
@@ -149,7 +159,7 @@ export class World {
         if (t === T.WATER) ch.water.push([x, y]);
         else ch.floors.push(m.compose(p.set(x + 0.5, 0, y + 0.5), q.identity(), s.set(1.03, 1, 1.03)).clone());
       }
-      if (!shaftBottom.has(id)) ch.ceils.push(m.compose(p.set(x + 0.5, WALL_H, y + 0.5), q.identity(), s.set(1, 1, 1)).clone());
+      if (!shaftBottom.has(id)) ch.ceils.push(m.compose(p.set(x + 0.5, WALL_H - 0.004, y + 0.5), q.identity(), s.set(1.09, 1, 1.09)).clone());   // overlaps the wall tops: no seam
       for (const d of DIRS) {
         const nx = x + d.dx, ny = y + d.dz;
         const n = level.inside(nx, ny, f) ? level.id(nx, ny, f) : -1;
@@ -177,12 +187,16 @@ export class World {
     const waterMat = new THREE.MeshStandardMaterial({ color: 0x0d1d1c, roughness: 0.08, metalness: 0, transparent: true, opacity: 0.86 });
     const bedMat = plain(0x1b2220);
     for (const ch of chunks.values()) {
-      for (const [list, geo, mat] of [[ch.walls, wallGeo, wallMat], [ch.floors, floorGeo, floorMat], [ch.ceils, ceilGeo, mats.ceiling], [ch.blocks, blockGeo, blockMat]]) {
+      // spread wall panels over the base model and its variants by a stable hash of position
+      const wallSets = [[[], wallGeo, wallMat], ...variants.map(v => [[], v.whole, v.material])];
+      for (const mx of ch.walls) { const e = mx.elements; const h = Math.abs(Math.floor(e[12] * 7.31 + e[14] * 3.17 + e[13])) % (variants.length * 2 + 2); wallSets[h < 2 ? 0 : 1 + ((h - 2) >> 1)][0].push(mx); }
+      for (const [list, geo, mat] of [...wallSets, [ch.floors, floorGeo, floorMat], [ch.ceils, ceilGeo, ceilMat], [ch.blocks, blockGeo, blockMat]]) {
         if (!list.length) continue;
         const im = new THREE.InstancedMesh(geo, mat, list.length);
         list.forEach((mx, i) => im.setMatrixAt(i, mx));
         im.computeBoundingSphere();
         if (list === ch.ceils) im.userData.ceiling = true;
+        if (geo === ceilGeo) im.userData.ceiling = true;
         group.add(im);
       }
       if (ch.water.length) {
@@ -608,7 +622,7 @@ export class World {
       for (const d of g.userData.doors) d.rotation.y = d.userData.sign * -g.userData.open * 1.2;
     }
     // creatures
-    this.creatureViews.forEach((cv, i) => cv?.update(dt, sim.creatures[i], sim, near));
+    this.creatureViews.forEach((cv, i) => { if (sim.creatures[i]) cv?.update(dt, sim.creatures[i], sim, near); });
     if (this.survivorView && sim.survivor) {
       const sv = sim.survivor, g = this.survivorView;
       g.visible = near.has(sv.f);

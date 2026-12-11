@@ -1,0 +1,198 @@
+Sound review notes (round 4)
+(The pasted notes also repeated every round-3 verdict for the 55 already approved sounds unchanged; only the redone sounds are kept here.
+"overall" lines and the door t5/t6 and pump t3 take notes were carried over from round 3 by the page and are stale.)
+
+step_water: best = not chosen
+  overall: i dont even know what this is
+  step_water_t1 (title): not usable
+  step_water_t2 (tags): not usable
+  step_water_t3 (description): not usable
+  step_water_t4 (title): not usable
+  step_water_t5 (tags): not usable
+  step_water_t6 (description): not usable
+
+lantern_refill: best = lantern_refill_t6
+  overall: i dont even know what this is
+  lantern_refill_t1 (title): not usable
+  lantern_refill_t2 (tags): not usable
+  lantern_refill_t3 (description): not usable
+  lantern_refill_t4 (title): not usable
+  lantern_refill_t5 (tags): not usable
+  lantern_refill_t6 (description): not usable
+
+pickup_generic: best = not chosen
+  overall: i dont even know what this is
+  pickup_generic_t1 (title): not usable
+  pickup_generic_t2 (tags): not usable
+  pickup_generic_t3 (description): not usable
+  pickup_generic_t4 (title): not usable
+  pickup_generic_t5 (tags): not usable
+  pickup_generic_t6 (description): not usable
+
+pickup_oil: best = pickup_oil_t4
+  overall: i dont even know what this is
+  pickup_oil_t1 (title): not usable
+  pickup_oil_t2 (tags): not usable
+  pickup_oil_t3 (description): not usable
+  pickup_oil_t4 (title): usable
+  pickup_oil_t5 (tags): not usable
+  pickup_oil_t6 (description): not usable
+
+pickup_stones: best = not chosen
+  overall: i dont even know what this is
+  pickup_stones_t1 (title): not usable
+  pickup_stones_t2 (tags): not usable
+  pickup_stones_t3 (description): not usable
+  pickup_stones_t4 (tags): not usable
+  pickup_stones_t5 (description): not usable
+  pickup_stones_t6 (title): not usable
+
+pickup_map: best = pickup_map_t1
+  overall: i dont even know what this is
+  pickup_map_t1 (tags): usable
+  pickup_map_t2 (description): not usable
+  pickup_map_t3 (tags): not usable
+  pickup_map_t4 (description): not usable
+  pickup_map_t5 (title): not usable
+
+pickup_potion: best = pickup_potion_t4
+  overall: this sounds more like picking coins
+  pickup_potion_t1 (title): not usable
+  pickup_potion_t2 (tags): not usable
+  pickup_potion_t3 (description): not usable
+  pickup_potion_t4 (title): usable
+  pickup_potion_t5 (tags): not usable
+  pickup_potion_t6 (description): not usable
+
+pickup_escape_key: best = not chosen
+  overall: this sounds more like picking coins
+  pickup_escape_key_t1 (title): not usable
+  pickup_escape_key_t2 (tags): not usable
+  pickup_escape_key_t3 (description): not usable
+  pickup_escape_key_t4 (your key, two notes (+5 st)): not usable
+  pickup_escape_key_t5 (your key, two notes (+5 st)): not usable
+  pickup_escape_key_t6 (your key, two notes (+7 st)): not usable
+
+potion_speed: best = potion_speed_t6
+  overall: i dont even know what this is
+  potion_speed_t1 (cork + gulp + speed): not usable
+  potion_speed_t2 (cork + gulp + speed): not usable
+  potion_speed_t3 (cork + gulp + speed): not usable
+  potion_speed_t4 (cork + gulp + speed): not usable
+  potion_speed_t5 (cork + gulp + speed): usable
+  potion_speed_t6 (cork + gulp + speed): usable
+
+potion_invisibility: best = potion_invisibility_t2
+  overall: i dont even know what this is
+  potion_invisibility_t1 (cork + gulp + invis): not usable
+  potion_invisibility_t2 (cork + gulp + invis): usable
+  potion_invisibility_t3 (cork + gulp + invis): not usable
+  potion_invisibility_t4 (cork + gulp + invis): usable
+  potion_invisibility_t5 (cork + gulp + invis): not usable
+  potion_invisibility_t6 (cork + gulp + invis): not usable
+
+stamina_breath: best = stamina_breath_t2
+  overall: i dont even know what this is
+  stamina_breath_t1 (title): usable
+  stamina_breath_t2 (tags): usable
+  stamina_breath_t3 (description): not usable
+  stamina_breath_t4 (title): usable
+  stamina_breath_t5 (tags): usable
+  stamina_breath_t6 (description): not usable
+
+monster_wake: best = monster_wake_t2
+  overall: i dont even know what this is
+  monster_wake_t1 (title): not usable
+  monster_wake_t2 (tags): usable
+  monster_wake_t3 (description): not usable
+
+monster_ambush_breath: best = monster_ambush_breath_t3
+  overall: i dont even know what this is
+  monster_ambush_breath_t1 (title): not usable
+  monster_ambush_breath_t2 (tags): not usable
+  monster_ambush_breath_t3 (description): usable
+
+stalker_retreat: best = stalker_retreat_t5
+  overall: sounds like opening something
+  stalker_retreat_t1 (title): not usable
+  stalker_retreat_t2 (tags): not usable
+  stalker_retreat_t3 (description): not usable
+  stalker_retreat_t4 (your creature steps): usable
+  stalker_retreat_t5 (your creature steps): usable
+  stalker_retreat_t6 (your creature steps): not usable
+
+capture: best = capture_t2
+  overall: i dont even know what this is
+  capture_t1 (title): not usable
+  capture_t2 (tags): usable
+  capture_t3 (description): usable
+  capture_t4 (whoosh + hit + your snarl): not usable
+  capture_t5 (whoosh + hit + your snarl): not usable
+  capture_t6 (whoosh + hit + your snarl): not usable
+  capture_t7 (whoosh + hit + your snarl): not usable
+
+door_wood: best = door_wood_t5
+  door_wood_t1 (latch + creak (new seeds)): usable
+  door_wood_t2 (latch + creak (new seeds)): usable
+  door_wood_t3 (latch + slow creak): usable
+  door_wood_t4 (latch + slow creak): usable
+  door_wood_t5 (latch + creak + stop): usable — much better then rest but still not quite right
+  door_wood_t6 (latch + creak + stop): usable — much better then rest but still not quite right
+
+gate_drop: best = gate_drop_t4
+  overall: i dont even know what this is
+  gate_drop_t1 (title): usable
+  gate_drop_t2 (tags): usable
+  gate_drop_t3 (description): usable
+  gate_drop_t4 (title): usable
+
+cave_collapse: best = cave_collapse_t5
+  overall: sounds like cardboard cave
+  cave_collapse_t1 (title): not usable
+  cave_collapse_t2 (tags): usable
+  cave_collapse_t3 (description): not usable
+  cave_collapse_t5 (tags): usable
+
+shutter_raise: best = shutter_raise_t2
+  overall: i dont even know what this is
+  shutter_raise_t1 (title): not usable
+  shutter_raise_t2 (tags): usable
+  shutter_raise_t3 (description): not usable
+  shutter_raise_t4 (title): usable
+
+pump_start: best = pump_start_t1
+  pump_start_t1 (title): usable
+  pump_start_t3 (title): not usable — not quite but its the best from these three
+
+sluice_open: best = sluice_open_t4
+  overall: i dont even know what this is
+  sluice_open_t1 (title): not usable
+  sluice_open_t2 (tags): not usable
+  sluice_open_t3 (description): not usable
+  sluice_open_t4 (title): usable
+
+tower_loose_metal: best = tower_loose_metal_t6
+  overall: i dont even know what this is
+  tower_loose_metal_t1 (title): not usable
+  tower_loose_metal_t2 (tags): not usable
+  tower_loose_metal_t3 (description): not usable
+  tower_loose_metal_t6 (description): usable
+
+tower_bell_deeper: best = tower_bell_deeper_t3
+  tower_bell_deeper_t1 (−2 semitones): usable
+  tower_bell_deeper_t2 (−3 semitones): usable
+  tower_bell_deeper_t3 (−5 semitones): usable
+
+ambience_cistern: best = ambience_cistern_t1
+  overall: sounds like someone pissing
+  ambience_cistern_t1 (title): usable
+  ambience_cistern_t2 (description): usable
+  ambience_cistern_t3 (title): usable
+
+escape_success: best = escape_success_t2
+  overall: i dont even know what this is
+  escape_success_t1 (title): not usable
+  escape_success_t2 (tags): usable
+  escape_success_t3 (description): not usable
+  escape_success_t4 (your bell +7 st): not usable
+  escape_success_t5 (your bell +12 st): not usable

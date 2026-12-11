@@ -1,0 +1,66 @@
+{
+  "model": "small-sfx",
+  "steps": 8,
+  "sounds": [
+    {
+      "id": "monster_growl",
+      "purpose": "Creature growl, mono at the creature's position (checklist: monster_wake reference)",
+      "kind": "oneshot",
+      "channels": 1,
+      "gen_seconds": 2.0,
+      "takes": 12,
+      "length": [
+        0.5,
+        1.6
+      ],
+      "lufs": -19,
+      "prompts": [
+        "TrackType: SFX, a large brown bear growling low and threatening, close-up animal recording, dry, outdoors, no reverb tail",
+        "TrackType: SFX, a lion's deep low growl rumbling in its chest, close-up animal recording, dry",
+        "TrackType: SFX, an aggressive large dog snarling and growling deep in its throat, close-up animal recording, dry",
+        "TrackType: SFX, a wild boar grunting and growling aggressively, close-up animal recording, dry",
+        "TrackType: SFX, a man making a deep guttural throat growl for a creature voice, vocal sound effect, close-miked, dry studio",
+        "TrackType: SFX, creature growl, horror sound design, deep low-pitched guttural growl with a breathy rasp at the end, close-miked, dry"
+      ],
+      "seeds": [
+        4301,
+        4302,
+        4303,
+        4304,
+        4305,
+        4306,
+        4307,
+        4308,
+        4309,
+        4310,
+        4311,
+        4312,
+        4313,
+        4314,
+        4315,
+        4316,
+        4317,
+        4318,
+        4319,
+        4320,
+        4321,
+        4322,
+        4323,
+        4324
+      ],
+      "per_prompt": 2,
+      "pitch_variants": [
+        0,
+        -4
+      ],
+      "prompt_names": [
+        "bear",
+        "lion",
+        "large dog",
+        "boar",
+        "human throat",
+        "designed creature"
+      ]
+    }
+  ]
+}

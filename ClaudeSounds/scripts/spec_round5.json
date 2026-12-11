@@ -1,0 +1,541 @@
+{
+ "model": "small-sfx",
+ "steps": 8,
+ "sounds": [
+  {
+   "id": "splash",
+   "part": true,
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "prompts": [
+    "TrackType: SFX, Small Water Splash",
+    "TrackType: SFX, splash, water, puddle, small splash, wet, foley",
+    "TrackType: SFX, a boot stamping into a shallow puddle, one short wet splash, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    22000,
+    22001,
+    22002,
+    22003,
+    22004,
+    22005,
+    22006,
+    22007,
+    22008,
+    22009,
+    22010,
+    22011
+   ],
+   "purpose": "component",
+   "length": [
+    0,
+    1.0
+   ],
+   "lufs": -24
+  },
+  {
+   "id": "step_water",
+   "group": "Player and equipment",
+   "purpose": "Wading step in the Flooded Cistern (rounds 1 and 2 did not sound like water)",
+   "kind": "oneshot",
+   "channels": 1,
+   "set": true,
+   "variations": 5,
+   "length": [
+    0.2,
+    0.55
+   ],
+   "lufs": -23,
+   "cadence": 0.75,
+   "prompts": [
+    "TrackType: SFX, Footstep In Puddle Splash",
+    "TrackType: SFX, footstep, puddle, splash, water, wet, boot, single step, foley"
+   ],
+   "prompt_names": [
+    "title",
+    "tags"
+   ],
+   "gen_seconds": 1.0,
+   "seeds": [
+    22050,
+    22051,
+    22052,
+    22053,
+    22054,
+    22055,
+    22056,
+    22057,
+    22058,
+    22059
+   ],
+   "composes": [
+    {
+     "mode": "sequence",
+     "count": 5,
+     "name": "your damp step + splash",
+     "label": "Built from your approved step_walk_damp take 1, with a generated water splash on each step",
+     "parts": [
+      {
+       "files": [
+        "wav/step_walk_damp/step_walk_damp_t1_v1.wav",
+        "wav/step_walk_damp/step_walk_damp_t1_v2.wav",
+        "wav/step_walk_damp/step_walk_damp_t1_v3.wav",
+        "wav/step_walk_damp/step_walk_damp_t1_v4.wav",
+        "wav/step_walk_damp/step_walk_damp_t1_v5.wav"
+       ],
+       "max": 0.3,
+       "gain_db": -2,
+       "role": "approved step_walk_damp t1"
+      },
+      {
+       "from": "splash",
+       "at": 0.02,
+       "max": 0.45,
+       "gain_db": -1
+      }
+     ]
+    },
+    {
+     "mode": "sequence",
+     "count": 5,
+     "name": "your damp step + louder splash",
+     "label": "Your approved step_walk_damp take 1 under a louder, longer generated splash (deeper water)",
+     "parts": [
+      {
+       "files": [
+        "wav/step_walk_damp/step_walk_damp_t1_v1.wav",
+        "wav/step_walk_damp/step_walk_damp_t1_v2.wav",
+        "wav/step_walk_damp/step_walk_damp_t1_v3.wav",
+        "wav/step_walk_damp/step_walk_damp_t1_v4.wav",
+        "wav/step_walk_damp/step_walk_damp_t1_v5.wav"
+       ],
+       "offset": 2,
+       "max": 0.3,
+       "gain_db": -5,
+       "role": "approved step_walk_damp t1"
+      },
+      {
+       "from": "splash",
+       "offset": 5,
+       "at": 0.0,
+       "max": 0.5,
+       "gain_db": 0
+      }
+     ]
+    }
+   ],
+   "takes": 4
+  },
+  {
+   "id": "glug",
+   "part": true,
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "prompts": [
+    "TrackType: SFX, Liquid Glug Pour Short",
+    "TrackType: SFX, glug, pour, liquid, bottle, gurgle, oil, foley",
+    "TrackType: SFX, a short pour of oil from a small flask, two quick glugs, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    22100,
+    22101,
+    22102,
+    22103,
+    22104,
+    22105
+   ],
+   "purpose": "component",
+   "length": [
+    0,
+    1.0
+   ],
+   "lufs": -24
+  },
+  {
+   "id": "lantern_refill",
+   "group": "Player and equipment",
+   "purpose": "Use spare oil: flask handling, then a short pour into the lantern",
+   "kind": "oneshot",
+   "channels": 1,
+   "length": [
+    0.5,
+    1.4
+   ],
+   "lufs": -25,
+   "prompts": [
+    "TrackType: SFX, Pouring Oil From Small Bottle",
+    "TrackType: SFX, pouring, oil, small bottle, pour, trickle, glug, foley"
+   ],
+   "prompt_names": [
+    "title",
+    "tags"
+   ],
+   "gen_seconds": 2.0,
+   "seeds": [
+    22150,
+    22151,
+    22152,
+    22153
+   ],
+   "per_prompt": 1,
+   "composes": [
+    {
+     "mode": "sequence",
+     "count": 3,
+     "name": "your oil bottle + pour",
+     "label": "Your approved pickup_oil take 4 (bottle and slosh), then a generated short pour",
+     "parts": [
+      {
+       "files": [
+        "wav/pickup_oil/pickup_oil_t4.wav"
+       ],
+       "max": 0.5,
+       "gain_db": -2,
+       "role": "approved pickup_oil t4"
+      },
+      {
+       "from": "glug",
+       "gap": 0.05,
+       "max": 0.7,
+       "gain_db": -2
+      }
+     ]
+    },
+    {
+     "mode": "sequence",
+     "count": 1,
+     "name": "your oil bottle + your drain, +5 st",
+     "label": "Your approved pickup_oil take 4, then the start of your approved cistern_drain take 1 pitched up 5 semitones as the pour",
+     "parts": [
+      {
+       "files": [
+        "wav/pickup_oil/pickup_oil_t4.wav"
+       ],
+       "max": 0.5,
+       "gain_db": -2,
+       "role": "approved pickup_oil t4"
+      },
+      {
+       "files": [
+        "wav/cistern_drain/cistern_drain_t1.wav"
+       ],
+       "gap": 0.05,
+       "max": 0.6,
+       "gain_db": -6,
+       "filter": "asetrate=44100*1.33484,aresample=44100,afade=t=out:st=0.4:d=0.2",
+       "role": "approved cistern_drain t1 +5 st"
+      }
+     ]
+    },
+    {
+     "mode": "sequence",
+     "count": 1,
+     "name": "your oil bottle + your drain, +8 st",
+     "label": "Same, with the drain pitched up 8 semitones (smaller, thinner pour)",
+     "parts": [
+      {
+       "files": [
+        "wav/pickup_oil/pickup_oil_t4.wav"
+       ],
+       "max": 0.5,
+       "gain_db": -2,
+       "role": "approved pickup_oil t4"
+      },
+      {
+       "files": [
+        "wav/cistern_drain/cistern_drain_t1.wav"
+       ],
+       "gap": 0.05,
+       "max": 0.6,
+       "gain_db": -7,
+       "filter": "asetrate=44100*1.58740,aresample=44100,afade=t=out:st=0.4:d=0.2",
+       "role": "approved cistern_drain t1 +8 st"
+      }
+     ]
+    }
+   ],
+   "label_takes": {
+    "Your approved pickup_oil take 4 (bottle and slosh), then a generated short pour": 3,
+    "Your approved pickup_oil take 4, then the start of your approved cistern_drain take 1 pitched up 5 semitones as the pour": 1,
+    "Same, with the drain pitched up 8 semitones (smaller, thinner pour)": 1
+   },
+   "takes": 7
+  },
+  {
+   "id": "pickup_generic",
+   "group": "Player and equipment",
+   "purpose": "Generic pickup fallback: a soft, neutral handling sound",
+   "kind": "oneshot",
+   "channels": 1,
+   "length": [
+    0.15,
+    0.6
+   ],
+   "lufs": -26,
+   "prompts": [
+    "TrackType: SFX, Cloth Bag Pick Up",
+    "TrackType: SFX, cloth, fabric, rustle, grab, pouch, handling, short, foley",
+    "TrackType: SFX, a hand grabbing a small cloth bundle, one soft fabric rustle, close-miked, dry, dead room, foley"
+   ],
+   "prompt_names": [
+    "title",
+    "tags",
+    "description"
+   ],
+   "gen_seconds": 1.0,
+   "seeds": [
+    22200,
+    22201,
+    22202,
+    22203,
+    22204,
+    22205
+   ],
+   "per_prompt": 1,
+   "composes": [
+    {
+     "mode": "sequence",
+     "count": 1,
+     "name": "your map pickup, softer",
+     "label": "Your approved pickup_map take 1, low-passed so it reads as a soft generic handling sound",
+     "parts": [
+      {
+       "files": [
+        "wav/pickup_map/pickup_map_t1.wav"
+       ],
+       "max": 0.6,
+       "gain_db": -1,
+       "filter": "lowpass=f=2500",
+       "role": "approved pickup_map t1"
+      }
+     ]
+    },
+    {
+     "mode": "sequence",
+     "count": 1,
+     "name": "your fuse click + map rustle",
+     "label": "Your approved pickup_fuse take 3 click with a quiet layer of your pickup_map take 1",
+     "parts": [
+      {
+       "files": [
+        "wav/pickup_fuse/pickup_fuse_t3.wav"
+       ],
+       "max": 0.3,
+       "gain_db": -1,
+       "role": "approved pickup_fuse t3"
+      },
+      {
+       "files": [
+        "wav/pickup_map/pickup_map_t1.wav"
+       ],
+       "at": 0.02,
+       "max": 0.45,
+       "gain_db": -9,
+       "filter": "lowpass=f=3500",
+       "role": "approved pickup_map t1"
+      }
+     ]
+    },
+    {
+     "mode": "sequence",
+     "count": 1,
+     "name": "your potion pickup, duller",
+     "label": "Your approved pickup_potion take 4, low-passed and quieter",
+     "parts": [
+      {
+       "files": [
+        "wav/pickup_potion/pickup_potion_t4.wav"
+       ],
+       "max": 0.5,
+       "gain_db": -3,
+       "filter": "lowpass=f=2000",
+       "role": "approved pickup_potion t4"
+      }
+     ]
+    }
+   ],
+   "label_takes": {
+    "Your approved pickup_map take 1, low-passed so it reads as a soft generic handling sound": 1,
+    "Your approved pickup_fuse take 3 click with a quiet layer of your pickup_map take 1": 1,
+    "Your approved pickup_potion take 4, low-passed and quieter": 1
+   },
+   "takes": 6
+  },
+  {
+   "id": "pickup_stones",
+   "group": "Player and equipment",
+   "purpose": "Pick up stones: a couple of pebbles clacking in a hand",
+   "kind": "oneshot",
+   "channels": 1,
+   "length": [
+    0.15,
+    0.6
+   ],
+   "lufs": -25,
+   "prompts": [
+    "TrackType: SFX, Rocks Clacking Together",
+    "TrackType: SFX, pebbles in hand, stones clicking, rock clack, handful, small stones, foley",
+    "TrackType: SFX, two small stones knocked together in a hand, a quick clack clack, close-miked, dry, dead room, foley"
+   ],
+   "prompt_names": [
+    "title",
+    "tags",
+    "description"
+   ],
+   "gen_seconds": 1.0,
+   "seeds": [
+    22250,
+    22251,
+    22252,
+    22253,
+    22254,
+    22255
+   ],
+   "per_prompt": 1,
+   "composes": [
+    {
+     "mode": "sequence",
+     "count": 3,
+     "name": "two of your stone hits",
+     "label": "Two of your approved stone_impact take 3 variations, 70 ms apart, high-passed so they read as small stones in a hand",
+     "parts": [
+      {
+       "files": [
+        "wav/stone_impact/stone_impact_t3_v1.wav",
+        "wav/stone_impact/stone_impact_t3_v2.wav",
+        "wav/stone_impact/stone_impact_t3_v3.wav",
+        "wav/stone_impact/stone_impact_t3_v4.wav",
+        "wav/stone_impact/stone_impact_t3_v5.wav"
+       ],
+       "max": 0.25,
+       "gain_db": -2,
+       "filter": "highpass=f=350",
+       "role": "approved stone_impact t3"
+      },
+      {
+       "files": [
+        "wav/stone_impact/stone_impact_t3_v1.wav",
+        "wav/stone_impact/stone_impact_t3_v2.wav",
+        "wav/stone_impact/stone_impact_t3_v3.wav",
+        "wav/stone_impact/stone_impact_t3_v4.wav",
+        "wav/stone_impact/stone_impact_t3_v5.wav"
+       ],
+       "offset": 2,
+       "at": 0.07,
+       "max": 0.25,
+       "gain_db": -6,
+       "filter": "highpass=f=350",
+       "role": "approved stone_impact t3"
+      }
+     ]
+    }
+   ],
+   "label_takes": {
+    "Two of your approved stone_impact take 3 variations, 70 ms apart, high-passed so they read as small stones in a hand": 3
+   },
+   "takes": 6
+  },
+  {
+   "id": "pickup_escape_key",
+   "group": "Player and equipment",
+   "purpose": "Take the escape key: heavier and more important than an ordinary key",
+   "kind": "oneshot",
+   "channels": 1,
+   "length": [
+    0.2,
+    0.8
+   ],
+   "lufs": -22,
+   "prompts": [
+    "TrackType: SFX, Heavy Iron Key Pick Up",
+    "TrackType: SFX, large key, iron, heavy, metal clank, pick up, stone table, foley",
+    "TrackType: SFX, lifting a heavy old iron key off a stone table, a low metal scrape and a dull clank, close-miked, dry, dead room, foley"
+   ],
+   "prompt_names": [
+    "title",
+    "tags",
+    "description"
+   ],
+   "gen_seconds": 1.0,
+   "seeds": [
+    22300,
+    22301,
+    22302,
+    22303,
+    22304,
+    22305
+   ],
+   "per_prompt": 1,
+   "composes": [
+    {
+     "mode": "sequence",
+     "count": 1,
+     "name": "your key \u22124 st",
+     "label": "Your approved pickup_key take 2 pitched down 4 semitones, so it sounds bigger and heavier",
+     "parts": [
+      {
+       "files": [
+        "wav/pickup_key/pickup_key_t2.wav"
+       ],
+       "max": 0.7,
+       "gain_db": -1,
+       "filter": "asetrate=44100*0.79370,aresample=44100",
+       "role": "approved pickup_key t2 -4 st"
+      }
+     ]
+    },
+    {
+     "mode": "sequence",
+     "count": 1,
+     "name": "your key \u22127 st",
+     "label": "Your approved pickup_key take 2 pitched down 7 semitones, so it sounds bigger and heavier",
+     "parts": [
+      {
+       "files": [
+        "wav/pickup_key/pickup_key_t2.wav"
+       ],
+       "max": 0.7,
+       "gain_db": -1,
+       "filter": "asetrate=44100*0.66742,aresample=44100",
+       "role": "approved pickup_key t2 -7 st"
+      }
+     ]
+    },
+    {
+     "mode": "sequence",
+     "count": 1,
+     "name": "your key \u22125 st + lantern handle",
+     "label": "Your approved pickup_key take 2 down 5 semitones over the metal clink of your lantern_up take 3",
+     "parts": [
+      {
+       "files": [
+        "wav/lantern_up/lantern_up_t3.wav"
+       ],
+       "max": 0.4,
+       "gain_db": -8,
+       "role": "approved lantern_up t3"
+      },
+      {
+       "files": [
+        "wav/pickup_key/pickup_key_t2.wav"
+       ],
+       "at": 0.03,
+       "max": 0.7,
+       "gain_db": -1,
+       "filter": "asetrate=44100*0.74915,aresample=44100",
+       "role": "approved pickup_key t2 -5 st"
+      }
+     ]
+    }
+   ],
+   "label_takes": {
+    "Your approved pickup_key take 2 pitched down 4 semitones, so it sounds bigger and heavier": 1,
+    "Your approved pickup_key take 2 pitched down 7 semitones, so it sounds bigger and heavier": 1,
+    "Your approved pickup_key take 2 down 5 semitones over the metal clink of your lantern_up take 3": 1
+   },
+   "takes": 6
+  }
+ ]
+}

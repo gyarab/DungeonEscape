@@ -1,0 +1,2292 @@
+{
+ "model": "small-sfx",
+ "steps": 8,
+ "sounds": [
+  {
+   "id": "step_sprint_stone",
+   "group": "Player and equipment",
+   "purpose": "Sprint step on stone (checklist: step_sprint_stone)",
+   "kind": "steps",
+   "channels": 1,
+   "gen_seconds": 6,
+   "takes": 3,
+   "length": [
+    0.1,
+    0.25
+   ],
+   "lufs": -24,
+   "prompts": [
+    "TrackType: SFX, footsteps, a man running fast in heavy leather boots on a dry stone flagstone floor, hard heavy heel impacts with gear and clothing movement, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    6000,
+    6001,
+    6002,
+    6003,
+    6004,
+    6005
+   ],
+   "variations": 5,
+   "min_gap": 0.2,
+   "cadence": 0.33
+  },
+  {
+   "id": "step_sneak_stone",
+   "group": "Player and equipment",
+   "purpose": "Sneak step on stone (checklist: step_sneak_stone)",
+   "kind": "steps",
+   "channels": 1,
+   "gen_seconds": 8,
+   "takes": 3,
+   "length": [
+    0.1,
+    0.25
+   ],
+   "lufs": -33,
+   "prompts": [
+    "TrackType: SFX, footsteps, a person sneaking very slowly and softly on a dry stone flagstone floor, gentle toe placement with a little sand grit, quiet, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    6050,
+    6051,
+    6052,
+    6053,
+    6054,
+    6055
+   ],
+   "variations": 5,
+   "min_gap": 0.4,
+   "onset_floor": 28,
+   "cadence": 0.85
+  },
+  {
+   "id": "step_walk_damp",
+   "group": "Player and equipment",
+   "purpose": "Regular step on damp (checklist: step_walk_stone, damp/steel set)",
+   "kind": "steps",
+   "channels": 1,
+   "gen_seconds": 7,
+   "takes": 3,
+   "length": [
+    0.1,
+    0.25
+   ],
+   "lufs": -27,
+   "prompts": [
+    "TrackType: SFX, footsteps, a man slowly walking in heavy leather boots on a wet damp stone floor with thin puddles, short firm heel strikes, a slight wet slap, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    6100,
+    6101,
+    6102,
+    6103,
+    6104,
+    6105
+   ],
+   "variations": 5,
+   "cadence": 0.52
+  },
+  {
+   "id": "step_sprint_damp",
+   "group": "Player and equipment",
+   "purpose": "Sprint step on damp (checklist: step_sprint_stone)",
+   "kind": "steps",
+   "channels": 1,
+   "gen_seconds": 6,
+   "takes": 3,
+   "length": [
+    0.1,
+    0.25
+   ],
+   "lufs": -24,
+   "prompts": [
+    "TrackType: SFX, footsteps, a man running fast in heavy leather boots on a wet damp stone floor with thin puddles, hard heavy heel impacts with gear and clothing movement, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    6150,
+    6151,
+    6152,
+    6153,
+    6154,
+    6155
+   ],
+   "variations": 5,
+   "min_gap": 0.2,
+   "cadence": 0.33
+  },
+  {
+   "id": "step_sneak_damp",
+   "group": "Player and equipment",
+   "purpose": "Sneak step on damp (checklist: step_sneak_stone)",
+   "kind": "steps",
+   "channels": 1,
+   "gen_seconds": 8,
+   "takes": 3,
+   "length": [
+    0.1,
+    0.25
+   ],
+   "lufs": -33,
+   "prompts": [
+    "TrackType: SFX, footsteps, a person sneaking very slowly and softly on a wet damp stone floor with thin puddles, gentle toe placement with a little sand grit, quiet, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    6200,
+    6201,
+    6202,
+    6203,
+    6204,
+    6205
+   ],
+   "variations": 5,
+   "min_gap": 0.4,
+   "onset_floor": 28,
+   "cadence": 0.85
+  },
+  {
+   "id": "step_walk_steel",
+   "group": "Player and equipment",
+   "purpose": "Regular step on steel (checklist: step_walk_stone, damp/steel set)",
+   "kind": "steps",
+   "channels": 1,
+   "gen_seconds": 7,
+   "takes": 3,
+   "length": [
+    0.1,
+    0.25
+   ],
+   "lufs": -27,
+   "prompts": [
+    "TrackType: SFX, footsteps, a man slowly walking in heavy leather boots on a steel grating catwalk in an old power plant, short firm heel strikes, a short metallic clank, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    6250,
+    6251,
+    6252,
+    6253,
+    6254,
+    6255
+   ],
+   "variations": 5,
+   "cadence": 0.52
+  },
+  {
+   "id": "step_sprint_steel",
+   "group": "Player and equipment",
+   "purpose": "Sprint step on steel (checklist: step_sprint_stone)",
+   "kind": "steps",
+   "channels": 1,
+   "gen_seconds": 6,
+   "takes": 3,
+   "length": [
+    0.1,
+    0.25
+   ],
+   "lufs": -24,
+   "prompts": [
+    "TrackType: SFX, footsteps, a man running fast in heavy leather boots on a steel grating catwalk in an old power plant, hard heavy heel impacts with gear and clothing movement, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    6300,
+    6301,
+    6302,
+    6303,
+    6304,
+    6305
+   ],
+   "variations": 5,
+   "min_gap": 0.2,
+   "cadence": 0.33
+  },
+  {
+   "id": "step_sneak_steel",
+   "group": "Player and equipment",
+   "purpose": "Sneak step on steel (checklist: step_sneak_stone)",
+   "kind": "steps",
+   "channels": 1,
+   "gen_seconds": 8,
+   "takes": 3,
+   "length": [
+    0.1,
+    0.25
+   ],
+   "lufs": -33,
+   "prompts": [
+    "TrackType: SFX, footsteps, a person sneaking very slowly and softly on a steel grating catwalk in an old power plant, gentle toe placement with a little sand grit, quiet, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    6350,
+    6351,
+    6352,
+    6353,
+    6354,
+    6355
+   ],
+   "variations": 5,
+   "min_gap": 0.4,
+   "onset_floor": 28,
+   "cadence": 0.85
+  },
+  {
+   "id": "step_water",
+   "group": "Player and equipment",
+   "purpose": "Wading step in the Flooded Cistern",
+   "kind": "steps",
+   "channels": 1,
+   "gen_seconds": 7,
+   "takes": 3,
+   "length": [
+    0.2,
+    0.45
+   ],
+   "lufs": -23,
+   "prompts": [
+    "TrackType: SFX, footsteps, a man wading slowly through shallow ankle-deep water, each step a clear splash with a short trickle, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    6400,
+    6401,
+    6402,
+    6403,
+    6404,
+    6405
+   ],
+   "variations": 5,
+   "min_gap": 0.45,
+   "tail_db": 60,
+   "fade_out": 0.12,
+   "cadence": 0.75
+  },
+  {
+   "id": "climb_ladder",
+   "group": "Player and equipment",
+   "purpose": "Climbing the ladder between floors (~0.9 s)",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 2.0,
+   "takes": 3,
+   "length": [
+    0.6,
+    1.1
+   ],
+   "lufs": -24,
+   "prompts": [
+    "TrackType: SFX, climbing a loose rusty iron ladder, boots and hands on metal rungs, three or four rattling rung clanks, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    6450,
+    6451,
+    6452,
+    6453,
+    6454
+   ]
+  },
+  {
+   "id": "climb_tower",
+   "group": "Player and equipment",
+   "purpose": "Climbing the spiral stone stairs of the Bell Tower (~1.35 s)",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 2.0,
+   "takes": 3,
+   "length": [
+    0.9,
+    1.6
+   ],
+   "lufs": -25,
+   "prompts": [
+    "TrackType: SFX, boots climbing spiral stone stairs, four quick scraping footsteps going up, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    6500,
+    6501,
+    6502,
+    6503,
+    6504
+   ]
+  },
+  {
+   "id": "lantern_on",
+   "group": "Player and equipment",
+   "purpose": "Switch the lantern on",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "takes": 3,
+   "length": [
+    0.1,
+    0.6
+   ],
+   "lufs": -26,
+   "prompts": [
+    "TrackType: SFX, an old oil lantern being lit, a small metal click and a soft whoosh as the flame catches, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    6550,
+    6551,
+    6552,
+    6553,
+    6554
+   ]
+  },
+  {
+   "id": "lantern_off",
+   "group": "Player and equipment",
+   "purpose": "Switch the lantern off",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "takes": 3,
+   "length": [
+    0.1,
+    0.5
+   ],
+   "lufs": -27,
+   "prompts": [
+    "TrackType: SFX, an oil lantern being turned off, a small metal click and the flame snuffed with a soft puff, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    6600,
+    6601,
+    6602,
+    6603,
+    6604
+   ]
+  },
+  {
+   "id": "lantern_sputter",
+   "group": "Player and equipment",
+   "purpose": "Low oil: soft, infrequent sputter",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "takes": 3,
+   "length": [
+    0.15,
+    0.6
+   ],
+   "lufs": -31,
+   "prompts": [
+    "TrackType: SFX, a small oil lamp flame sputtering and flickering softly as it runs out of oil, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    6650,
+    6651,
+    6652,
+    6653,
+    6654
+   ]
+  },
+  {
+   "id": "lantern_down",
+   "group": "Player and equipment",
+   "purpose": "Set the lantern down (L)",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "takes": 3,
+   "length": [
+    0.15,
+    0.4
+   ],
+   "lufs": -25,
+   "prompts": [
+    "TrackType: SFX, setting a metal and glass oil lantern down on a stone floor, a small glass and metal clink with a little weight, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    6700,
+    6701,
+    6702,
+    6703,
+    6704
+   ]
+  },
+  {
+   "id": "lantern_up",
+   "group": "Player and equipment",
+   "purpose": "Pick the lantern back up (L)",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "takes": 3,
+   "length": [
+    0.15,
+    0.4
+   ],
+   "lufs": -26,
+   "prompts": [
+    "TrackType: SFX, picking up a metal oil lantern from a stone floor by its wire handle, a brief metallic handle rattle, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    6750,
+    6751,
+    6752,
+    6753,
+    6754
+   ]
+  },
+  {
+   "id": "lantern_refill",
+   "group": "Player and equipment",
+   "purpose": "Use spare oil (K)",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 2.0,
+   "takes": 3,
+   "length": [
+    0.5,
+    1.1
+   ],
+   "lufs": -25,
+   "prompts": [
+    "TrackType: SFX, unscrewing a small metal flask cap and pouring a little oil into a lantern, short liquid pour, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    6800,
+    6801,
+    6802,
+    6803,
+    6804
+   ]
+  },
+  {
+   "id": "stone_throw",
+   "group": "Player and equipment",
+   "purpose": "Release a thrown stone",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "takes": 3,
+   "length": [
+    0.1,
+    0.4
+   ],
+   "lufs": -31,
+   "prompts": [
+    "TrackType: SFX, a quick arm throw, a cloth sleeve swish as a person tosses a small stone, quiet, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    6850,
+    6851,
+    6852,
+    6853,
+    6854
+   ]
+  },
+  {
+   "id": "stone_impact",
+   "group": "Player and equipment",
+   "purpose": "Thrown stone lands (spatialized at the landing tile)",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "takes": 3,
+   "length": [
+    0.2,
+    0.65
+   ],
+   "lufs": -22,
+   "prompts": [
+    "TrackType: SFX, a small stone landing on a stone floor, a sharp click and one or two small bounces, close-miked, dry, dead room, foley",
+    "TrackType: SFX, a pebble thrown onto flagstones, a hard click then a short rattle as it skitters, close-miked, dry, dead room, foley",
+    "TrackType: SFX, a small rock dropped on a stone floor, a crisp impact and a light ricochet, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    6900,
+    6901,
+    6902,
+    6903,
+    6904,
+    6905,
+    6906,
+    6907,
+    6908,
+    6909,
+    6910,
+    6911,
+    6912,
+    6913,
+    6914,
+    6915,
+    6916,
+    6917
+   ],
+   "set": true,
+   "variations": 5,
+   "prompt_names": [
+    "click and bounces",
+    "click and skitter",
+    "impact and ricochet"
+   ],
+   "cadence": 0.9
+  },
+  {
+   "id": "decoy_start",
+   "group": "Player and equipment",
+   "purpose": "Wind-up decoy released",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "takes": 3,
+   "length": [
+    0.3,
+    0.9
+   ],
+   "lufs": -26,
+   "prompts": [
+    "TrackType: SFX, winding up a small clockwork toy with a metal key, a quick ratchet, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    6950,
+    6951,
+    6952,
+    6953,
+    6954
+   ]
+  },
+  {
+   "id": "decoy_tick",
+   "group": "Player and equipment",
+   "purpose": "Decoy ticking, cut as single one-shots so the game keeps its timing",
+   "kind": "steps",
+   "channels": 1,
+   "gen_seconds": 4.0,
+   "takes": 3,
+   "length": [
+    0.03,
+    0.12
+   ],
+   "lufs": -26,
+   "prompts": [
+    "TrackType: SFX, a small clockwork mechanism ticking steadily, crisp dry mechanical ticks, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    7000,
+    7001,
+    7002,
+    7003,
+    7004,
+    7005
+   ],
+   "variations": 5,
+   "min_gap": 0.12,
+   "onset_floor": 18,
+   "fade_out": 0.02,
+   "highpass": 80,
+   "cadence": 0.25
+  },
+  {
+   "id": "decoy_stop",
+   "group": "Player and equipment",
+   "purpose": "Decoy winds down",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 2.0,
+   "takes": 3,
+   "length": [
+    0.4,
+    1.5
+   ],
+   "lufs": -26,
+   "prompts": [
+    "TrackType: SFX, a clockwork toy winding down, the ticking slows and stops with a final click, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    7050,
+    7051,
+    7052,
+    7053,
+    7054
+   ]
+  },
+  {
+   "id": "wedge_place",
+   "group": "Player and equipment",
+   "purpose": "Wedge an open doorway",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "takes": 3,
+   "length": [
+    0.15,
+    0.5
+   ],
+   "lufs": -24,
+   "prompts": [
+    "TrackType: SFX, a small wooden wedge tapped into a door gap, one short wooden knock, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    7100,
+    7101,
+    7102,
+    7103,
+    7104
+   ]
+  },
+  {
+   "id": "wedge_break",
+   "group": "Player and equipment",
+   "purpose": "A creature forces through a wedged door",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "takes": 3,
+   "length": [
+    0.25,
+    0.8
+   ],
+   "lufs": -19,
+   "prompts": [
+    "TrackType: SFX, a wooden wedge splitting and cracking loudly as a heavy door is forced open, then a dull thud, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    7150,
+    7151,
+    7152,
+    7153,
+    7154
+   ]
+  },
+  {
+   "id": "pickup_generic",
+   "group": "Player and equipment",
+   "purpose": "Generic pickup fallback",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "takes": 3,
+   "length": [
+    0.15,
+    0.45
+   ],
+   "lufs": -26,
+   "prompts": [
+    "TrackType: SFX, a small object picked up from a stone floor, a brief soft handling sound, picked up by hand, brief, quick decay, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    7200,
+    7201,
+    7202,
+    7203,
+    7204
+   ]
+  },
+  {
+   "id": "pickup_oil",
+   "group": "Player and equipment",
+   "purpose": "Pick up oil",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "takes": 3,
+   "length": [
+    0.15,
+    0.45
+   ],
+   "lufs": -24,
+   "prompts": [
+    "TrackType: SFX, a small glass flask of oil picked up by hand, one brief glass clink with a little liquid slosh,, quick decay, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    7250,
+    7251,
+    7252,
+    7253,
+    7254
+   ]
+  },
+  {
+   "id": "pickup_stones",
+   "group": "Player and equipment",
+   "purpose": "Pick up stones",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "takes": 3,
+   "length": [
+    0.15,
+    0.45
+   ],
+   "lufs": -24,
+   "prompts": [
+    "TrackType: SFX, a handful of small stones scooped up, stones briefly shifting and clicking together, picked up by hand, brief, quick decay, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    7300,
+    7301,
+    7302,
+    7303,
+    7304
+   ]
+  },
+  {
+   "id": "pickup_map",
+   "group": "Player and equipment",
+   "purpose": "Pick up the map",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "takes": 3,
+   "length": [
+    0.15,
+    0.45
+   ],
+   "lufs": -24,
+   "prompts": [
+    "TrackType: SFX, an old folded paper map picked up, a crisp short paper rustle, picked up by hand, brief, quick decay, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    7350,
+    7351,
+    7352,
+    7353,
+    7354
+   ]
+  },
+  {
+   "id": "pickup_fuse",
+   "group": "Player and equipment",
+   "purpose": "Pick up the fuse",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "takes": 3,
+   "length": [
+    0.15,
+    0.45
+   ],
+   "lufs": -24,
+   "prompts": [
+    "TrackType: SFX, a ceramic electrical fuse picked up by hand, one small hard ceramic click,, quick decay, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    7400,
+    7401,
+    7402,
+    7403,
+    7404
+   ]
+  },
+  {
+   "id": "pickup_potion",
+   "group": "Player and equipment",
+   "purpose": "Pick up a potion",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "takes": 3,
+   "length": [
+    0.15,
+    0.45
+   ],
+   "lufs": -24,
+   "prompts": [
+    "TrackType: SFX, a small glass vial picked up by hand, one brief bright glass clink with a tiny liquid slosh,, quick decay, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    7450,
+    7451,
+    7452,
+    7453,
+    7454
+   ]
+  },
+  {
+   "id": "pickup_escape_key",
+   "group": "Player and equipment",
+   "purpose": "Take the escape key (the wake growl follows)",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "takes": 3,
+   "length": [
+    0.2,
+    0.5
+   ],
+   "lufs": -22,
+   "prompts": [
+    "TrackType: SFX, a heavy old iron key picked up by hand, one clear two-note metallic jingle,, quick decay, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    7500,
+    7501,
+    7502,
+    7503,
+    7504
+   ]
+  },
+  {
+   "id": "potion_drink",
+   "part": true,
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.4,
+   "prompts": [
+    "TrackType: SFX, pulling a cork from a small glass bottle with a pop, then one gulp swallow, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    7550,
+    7551,
+    7552,
+    7553,
+    7554
+   ],
+   "purpose": "component",
+   "length": [
+    0,
+    1.4
+   ],
+   "lufs": -24
+  },
+  {
+   "id": "potion_tail_speed",
+   "part": true,
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "prompts": [
+    "TrackType: SFX, a sharp quick rising inhale breath, energized, close-miked, dry"
+   ],
+   "seeds": [
+    7600,
+    7601,
+    7602,
+    7603,
+    7604
+   ],
+   "purpose": "component",
+   "length": [
+    0,
+    0.8
+   ],
+   "lufs": -24
+  },
+  {
+   "id": "potion_tail_invis",
+   "part": true,
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.4,
+   "prompts": [
+    "TrackType: SFX, a faint airy shimmering whoosh fading out, soft and diffuse, sound effect"
+   ],
+   "seeds": [
+    7650,
+    7651,
+    7652,
+    7653,
+    7654
+   ],
+   "purpose": "component",
+   "length": [
+    0,
+    1.2
+   ],
+   "lufs": -24
+  },
+  {
+   "id": "potion_speed",
+   "group": "Player and equipment",
+   "purpose": "Drink a speed potion: cork pop and swallow, then a rising breath",
+   "kind": "oneshot",
+   "channels": 1,
+   "takes": 3,
+   "length": [
+    0.45,
+    1.2
+   ],
+   "lufs": -22,
+   "cut_db": [
+    40,
+    55
+   ],
+   "compose": {
+    "mode": "sequence",
+    "count": 5,
+    "name": "cork + swallow + tail",
+    "label": "Layered: cork pop and swallow, then rising breath (separate generations joined with ffmpeg)",
+    "parts": [
+     {
+      "from": "potion_drink",
+      "max": 0.8,
+      "gain_db": -1
+     },
+     {
+      "from": "potion_tail_speed",
+      "gap": -0.05,
+      "max": 0.5,
+      "gain_db": -4
+     }
+    ]
+   }
+  },
+  {
+   "id": "potion_invisibility",
+   "group": "Player and equipment",
+   "purpose": "Drink a invisibility potion: cork pop and swallow, then a faint diffuse shimmer",
+   "kind": "oneshot",
+   "channels": 1,
+   "takes": 3,
+   "length": [
+    0.45,
+    1.2
+   ],
+   "lufs": -22,
+   "cut_db": [
+    40,
+    55
+   ],
+   "compose": {
+    "mode": "sequence",
+    "count": 5,
+    "name": "cork + swallow + tail",
+    "label": "Layered: cork pop and swallow, then shimmer (separate generations joined with ffmpeg)",
+    "parts": [
+     {
+      "from": "potion_drink",
+      "max": 0.8,
+      "gain_db": -1
+     },
+     {
+      "from": "potion_tail_invis",
+      "gap": -0.05,
+      "max": 0.5,
+      "gain_db": -8
+     }
+    ]
+   }
+  },
+  {
+   "id": "stamina_breath",
+   "group": "Player and equipment",
+   "purpose": "Low stamina: three quiet short breaths",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 3.0,
+   "takes": 3,
+   "length": [
+    0.9,
+    2.5
+   ],
+   "lufs": -29,
+   "prompts": [
+    "TrackType: SFX, a tired person taking three quiet short breaths after running, close-miked, dry, no heartbeat"
+   ],
+   "seeds": [
+    7700,
+    7701,
+    7702,
+    7703,
+    7704
+   ]
+  },
+  {
+   "id": "hunter_step",
+   "group": "Creatures and hiding",
+   "purpose": "Hunter footstep (fast, hard, dry claw scrape)",
+   "kind": "steps",
+   "channels": 1,
+   "gen_seconds": 6,
+   "takes": 3,
+   "length": [
+    0.12,
+    0.3
+   ],
+   "lufs": -24,
+   "prompts": [
+    "TrackType: SFX, footsteps of a fast heavy clawed creature running on a stone floor, hard footfalls with a dry claw scrape, horror creature sound design, close-miked, dry"
+   ],
+   "seeds": [
+    7750,
+    7751,
+    7752,
+    7753,
+    7754,
+    7755
+   ],
+   "variations": 5,
+   "min_gap": 0.18,
+   "cadence": 0.3
+  },
+  {
+   "id": "lurker_step",
+   "group": "Creatures and hiding",
+   "purpose": "Lurker footstep (slow, weighty, damp drag)",
+   "kind": "steps",
+   "channels": 1,
+   "gen_seconds": 9,
+   "takes": 3,
+   "length": [
+    0.18,
+    0.4
+   ],
+   "lufs": -24,
+   "prompts": [
+    "TrackType: SFX, slow heavy footsteps of a large wet creature on stone, weighty impacts with a damp dragging scrape after each step, horror creature sound design, close-miked, dry"
+   ],
+   "seeds": [
+    7800,
+    7801,
+    7802,
+    7803,
+    7804,
+    7805
+   ],
+   "variations": 5,
+   "min_gap": 0.5,
+   "tail_db": 40,
+   "fade_out": 0.12,
+   "cadence": 0.95
+  },
+  {
+   "id": "ceiling_rattle",
+   "part": true,
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "prompts": [
+    "TrackType: SFX, a little dust and grit rattling down from old wooden floorboards above, a brief tiny debris trickle, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    7850,
+    7851,
+    7852,
+    7853,
+    7854,
+    7855,
+    7856,
+    7857
+   ],
+   "purpose": "component",
+   "length": [
+    0,
+    1.0
+   ],
+   "lufs": -24
+  },
+  {
+   "id": "monster_step_above",
+   "group": "Creatures and hiding",
+   "purpose": "Creature walking on the floor above (Bell Tower): muffled step with a short ceiling rattle",
+   "kind": "derived",
+   "from": "hunter_step",
+   "channels": 1,
+   "takes": 3,
+   "length": [
+    0.1,
+    0.6
+   ],
+   "lufs": -30,
+   "filter": "lowpass=f=1500,highpass=f=70",
+   "layer": "ceiling_rattle",
+   "layer_gain_db": -10,
+   "layer_seconds": 0.35,
+   "layer_delay": 0.03,
+   "cadence": 0.45
+  },
+  {
+   "id": "monster_step_below",
+   "group": "Creatures and hiding",
+   "purpose": "Creature walking on the floor below: softer, filtered impact",
+   "kind": "derived",
+   "from": "hunter_step",
+   "channels": 1,
+   "takes": 3,
+   "length": [
+    0.1,
+    0.4
+   ],
+   "lufs": -32,
+   "filter": "lowpass=f=420,lowpass=f=420,highpass=f=40",
+   "cadence": 0.45
+  },
+  {
+   "id": "monster_wake",
+   "group": "Creatures and hiding",
+   "purpose": "Monster wakes: gut growl beginning low, ending in a rasp",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.4,
+   "takes": 3,
+   "length": [
+    0.6,
+    1.3
+   ],
+   "lufs": -19,
+   "prompts": [
+    "TrackType: SFX, creature growl, deep low-pitched guttural growl that rises and ends in a harsh breathy rasp, horror creature sound design, close-miked, dry",
+    "TrackType: SFX, monster awakening, a slow deep gut growl starting very low and ending in a rasping exhale, horror creature sound design, close-miked, dry"
+   ],
+   "seeds": [
+    7900,
+    7901,
+    7902,
+    7903,
+    7904,
+    7905
+   ],
+   "pitch_variants": [
+    0,
+    -4
+   ],
+   "prompt_names": [
+    "rising to rasp",
+    "slow gut growl"
+   ]
+  },
+  {
+   "id": "monster_ambush_breath",
+   "group": "Creatures and hiding",
+   "purpose": "Nearby creature holding an ambush: brief soft breathing",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.4,
+   "takes": 3,
+   "length": [
+    0.4,
+    0.9
+   ],
+   "lufs": -28,
+   "prompts": [
+    "TrackType: SFX, a large creature breathing slowly and softly through its nose while lying in wait, low wet breath, horror creature sound design, close-miked, dry",
+    "TrackType: SFX, a big beast's quiet slow exhale and inhale, low and husky, horror creature sound design, close-miked, dry",
+    "TrackType: SFX, a hidden monster breathing softly, one slow raspy breath in and out, horror creature sound design, close-miked, dry"
+   ],
+   "seeds": [
+    7950,
+    7951,
+    7952,
+    7953,
+    7954,
+    7955,
+    7956,
+    7957,
+    7958,
+    7959,
+    7960,
+    7961,
+    7962,
+    7963,
+    7964
+   ],
+   "set": true,
+   "variations": 4,
+   "prompt_names": [
+    "nose breath",
+    "husky",
+    "raspy"
+   ],
+   "cadence": 1.4
+  },
+  {
+   "id": "stalker_retreat",
+   "group": "Creatures and hiding",
+   "purpose": "Stalker backs away out of view",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "takes": 3,
+   "length": [
+    0.3,
+    0.7
+   ],
+   "lufs": -25,
+   "prompts": [
+    "TrackType: SFX, a creature taking one slow backward scrape on stone and a single fading footstep, then silence, horror creature sound design, close-miked, dry"
+   ],
+   "seeds": [
+    8000,
+    8001,
+    8002,
+    8003,
+    8004
+   ]
+  },
+  {
+   "id": "monster_spotted",
+   "group": "Creatures and hiding",
+   "purpose": "Monster gets a clear sighting (distinct from the wake growl)",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "takes": 3,
+   "length": [
+    0.3,
+    0.7
+   ],
+   "lufs": -19,
+   "prompts": [
+    "TrackType: SFX, creature alert snarl, a sharp short inhale into a brief aggressive snarl, horror creature sound design, close-miked, dry"
+   ],
+   "seeds": [
+    8050,
+    8051,
+    8052,
+    8053,
+    8054
+   ]
+  },
+  {
+   "id": "hide_enter",
+   "group": "Creatures and hiding",
+   "purpose": "Enter a hiding spot",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "takes": 3,
+   "length": [
+    0.3,
+    0.7
+   ],
+   "lufs": -26,
+   "prompts": [
+    "TrackType: SFX, a person quickly squeezing into a metal locker, clothing rustle, a soft latch click and one body shift, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    8100,
+    8101,
+    8102,
+    8103,
+    8104
+   ]
+  },
+  {
+   "id": "hide_exit",
+   "group": "Creatures and hiding",
+   "purpose": "Leave a hiding spot",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "takes": 3,
+   "length": [
+    0.3,
+    0.7
+   ],
+   "lufs": -26,
+   "prompts": [
+    "TrackType: SFX, a person pushing open a metal locker door and stepping out, a soft latch and clothing rustle, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    8150,
+    8151,
+    8152,
+    8153,
+    8154
+   ]
+  },
+  {
+   "id": "locker_check",
+   "group": "Creatures and hiding",
+   "purpose": "Creature checks the locker",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "takes": 3,
+   "length": [
+    0.3,
+    0.8
+   ],
+   "lufs": -20,
+   "prompts": [
+    "TrackType: SFX, a metal locker handle yanked hard once or twice, rattling thin sheet-metal door, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    8200,
+    8201,
+    8202,
+    8203,
+    8204
+   ]
+  },
+  {
+   "id": "capture",
+   "group": "Creatures and hiding",
+   "purpose": "Caught: lunge, close impact, fast tail into silence",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "takes": 3,
+   "length": [
+    0.35,
+    0.85
+   ],
+   "lufs": -16,
+   "prompts": [
+    "TrackType: SFX, a monster lunging and slamming into a person, a fast whoosh, a heavy close body impact and a short snarl, horror creature sound design, close-miked, dry"
+   ],
+   "seeds": [
+    8250,
+    8251,
+    8252,
+    8253,
+    8254
+   ]
+  },
+  {
+   "id": "door_latch",
+   "part": true,
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "prompts": [
+    "TrackType: SFX, an old iron door latch being lifted, a single metallic clack, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    8300,
+    8301,
+    8302,
+    8303,
+    8304
+   ],
+   "purpose": "component",
+   "length": [
+    0,
+    0.6
+   ],
+   "lufs": -24
+  },
+  {
+   "id": "door_creak",
+   "part": true,
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 2.0,
+   "prompts": [
+    "TrackType: SFX, a heavy wooden door hinge creaking slowly, a long low squeaky creak, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    8350,
+    8351,
+    8352,
+    8353,
+    8354
+   ],
+   "purpose": "component",
+   "length": [
+    0,
+    2.0
+   ],
+   "lufs": -24
+  },
+  {
+   "id": "door_wood",
+   "group": "Dungeon mechanisms and events",
+   "purpose": "Old heavy wooden door opening (redo: round 1 didn't sound like a door)",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 3.0,
+   "takes": 6,
+   "length": [
+    0.8,
+    2.6
+   ],
+   "lufs": -22,
+   "prompts": [
+    "TrackType: SFX, door creak, an old wooden door slowly creaking open on rusty hinges, a long squeaky hinge creak, close-miked, dry, dead room, foley",
+    "TrackType: SFX, an old wooden door opening, the latch clicks and the hinges squeal as the heavy door swings open, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    8400,
+    8401,
+    8402,
+    8403,
+    8404,
+    8405
+   ],
+   "per_prompt": 2,
+   "prompt_names": [
+    "hinge creak",
+    "latch and squeal"
+   ],
+   "compose": {
+    "mode": "sequence",
+    "count": 3,
+    "name": "latch + creak (layered)",
+    "label": "Layered: iron latch clack, then a separate hinge creak (two generations joined with ffmpeg)",
+    "parts": [
+     {
+      "from": "door_latch",
+      "max": 0.35,
+      "gain_db": -3
+     },
+     {
+      "from": "door_creak",
+      "gap": 0.04,
+      "max": 2.0,
+      "gain_db": -1
+     }
+    ]
+   }
+  },
+  {
+   "id": "bronze_unlock",
+   "group": "Dungeon mechanisms and events",
+   "purpose": "Unlock the bronze shortcut door",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 2.0,
+   "takes": 3,
+   "length": [
+    0.6,
+    1.2
+   ],
+   "lufs": -22,
+   "prompts": [
+    "TrackType: SFX, a heavy key turning in an old lock, a bolt sliding back with a clunk, then a short low door hinge groan, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    8450,
+    8451,
+    8452,
+    8453,
+    8454
+   ]
+  },
+  {
+   "id": "secret_lever",
+   "group": "Dungeon mechanisms and events",
+   "purpose": "Pull the cave lever",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "takes": 3,
+   "length": [
+    0.12,
+    0.45
+   ],
+   "lufs": -20,
+   "prompts": [
+    "TrackType: SFX, pulling a heavy old iron lever, one dry iron clunk, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    8500,
+    8501,
+    8502,
+    8503,
+    8504
+   ]
+  },
+  {
+   "id": "secret_passage",
+   "group": "Dungeon mechanisms and events",
+   "purpose": "Secret stone passage slides open",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 2.0,
+   "takes": 3,
+   "length": [
+    0.7,
+    1.4
+   ],
+   "lufs": -20,
+   "prompts": [
+    "TrackType: SFX, a heavy stone slab sliding open over gritty stone, a grinding scrape, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    8550,
+    8551,
+    8552,
+    8553,
+    8554
+   ]
+  },
+  {
+   "id": "gate_drop",
+   "group": "Dungeon mechanisms and events",
+   "purpose": "Trap gate drops",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.4,
+   "takes": 3,
+   "length": [
+    0.5,
+    1.1
+   ],
+   "lufs": -18,
+   "prompts": [
+    "TrackType: SFX, a heavy iron portcullis gate dropping fast, a descending chain rattle and a dense metal bar impact on stone, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    8600,
+    8601,
+    8602,
+    8603,
+    8604
+   ]
+  },
+  {
+   "id": "draft_snuff",
+   "group": "Dungeon mechanisms and events",
+   "purpose": "A draft blows the lantern out",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "takes": 3,
+   "length": [
+    0.3,
+    0.7
+   ],
+   "lufs": -26,
+   "prompts": [
+    "TrackType: SFX, a short gust of cold air that blows out a candle flame with a soft snuff, then quiet, close-miked, dry"
+   ],
+   "seeds": [
+    8650,
+    8651,
+    8652,
+    8653,
+    8654
+   ]
+  },
+  {
+   "id": "cave_collapse",
+   "group": "Dungeon mechanisms and events",
+   "purpose": "Cave ceiling drops debris",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 2.0,
+   "takes": 3,
+   "length": [
+    0.6,
+    1.5
+   ],
+   "lufs": -16,
+   "prompts": [
+    "TrackType: SFX, cave ceiling collapse, a sharp rock crack, several heavy stones falling and a trailing scatter of gravel, close-miked, dry"
+   ],
+   "seeds": [
+    8700,
+    8701,
+    8702,
+    8703,
+    8704
+   ]
+  },
+  {
+   "id": "breaker_on",
+   "group": "Dungeon mechanisms and events",
+   "purpose": "Service Wing power goes on",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "takes": 3,
+   "length": [
+    0.4,
+    0.8
+   ],
+   "lufs": -18,
+   "prompts": [
+    "TrackType: SFX, throwing a large old electrical breaker switch in a power plant, a firm clack, a single electrical bang, then a short buzz settling down, close-miked, dry"
+   ],
+   "seeds": [
+    8750,
+    8751,
+    8752,
+    8753,
+    8754
+   ]
+  },
+  {
+   "id": "camera_on",
+   "group": "Dungeon mechanisms and events",
+   "purpose": "Security terminal on",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "takes": 3,
+   "length": [
+    0.08,
+    0.35
+   ],
+   "lufs": -28,
+   "prompts": [
+    "TrackType: SFX, an old security monitor switching on, a quiet relay click and a short analog CRT tick, close-miked, dry"
+   ],
+   "seeds": [
+    8800,
+    8801,
+    8802,
+    8803,
+    8804
+   ]
+  },
+  {
+   "id": "camera_switch",
+   "group": "Dungeon mechanisms and events",
+   "purpose": "Cycle the camera feed",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "takes": 3,
+   "length": [
+    0.08,
+    0.3
+   ],
+   "lufs": -28,
+   "prompts": [
+    "TrackType: SFX, a quiet mechanical relay click switching channels on an old analog monitor, close-miked, dry"
+   ],
+   "seeds": [
+    8850,
+    8851,
+    8852,
+    8853,
+    8854
+   ]
+  },
+  {
+   "id": "camera_off",
+   "group": "Dungeon mechanisms and events",
+   "purpose": "Security terminal off",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "takes": 3,
+   "length": [
+    0.08,
+    0.35
+   ],
+   "lufs": -28,
+   "prompts": [
+    "TrackType: SFX, an old CRT monitor switching off, a relay click and a short fading electrical tick, close-miked, dry"
+   ],
+   "seeds": [
+    8900,
+    8901,
+    8902,
+    8903,
+    8904
+   ]
+  },
+  {
+   "id": "shutter_raise",
+   "group": "Dungeon mechanisms and events",
+   "purpose": "Powered steel shutter opens (~1.15 s)",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.4,
+   "takes": 3,
+   "length": [
+    0.9,
+    1.4
+   ],
+   "lufs": -19,
+   "prompts": [
+    "TrackType: SFX, a steel roller shutter door rising, an electric motor whirring and rollers rattling, ending with a stop clank, industrial, close-miked, dry"
+   ],
+   "seeds": [
+    8950,
+    8951,
+    8952,
+    8953,
+    8954
+   ]
+  },
+  {
+   "id": "pump_start",
+   "group": "Dungeon mechanisms and events",
+   "purpose": "Cistern pump starts",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 2.0,
+   "takes": 3,
+   "length": [
+    0.6,
+    1.5
+   ],
+   "lufs": -20,
+   "prompts": [
+    "TrackType: SFX, an old electric water pump starting up, a rattling starter and the motor spinning up, industrial, close-miked, dry"
+   ],
+   "seeds": [
+    9000,
+    9001,
+    9002,
+    9003,
+    9004
+   ]
+  },
+  {
+   "id": "pump_draining",
+   "group": "Dungeon mechanisms and events",
+   "purpose": "Pump running during the 6 s drain (mono, loopable); motor in front of the water",
+   "kind": "loop",
+   "channels": 1,
+   "gen_seconds": 12,
+   "takes": 3,
+   "length": [
+    0,
+    0
+   ],
+   "lufs": -22,
+   "prompts": [
+    "TrackType: SFX, an old electric water pump running steadily, a low rhythmic pumping motor with a little water flow behind it, industrial, close-miked, dry"
+   ],
+   "seeds": [
+    9050,
+    9051,
+    9052,
+    9053
+   ],
+   "loop_seconds": 6,
+   "crossfade": 1
+  },
+  {
+   "id": "pump_stop",
+   "group": "Dungeon mechanisms and events",
+   "purpose": "Pump winds down",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 2.0,
+   "takes": 3,
+   "length": [
+    0.8,
+    2.0
+   ],
+   "lufs": -21,
+   "prompts": [
+    "TrackType: SFX, an old electric water pump motor winding down and stopping with a clunk, industrial, close-miked, dry"
+   ],
+   "seeds": [
+    9100,
+    9101,
+    9102,
+    9103,
+    9104
+   ]
+  },
+  {
+   "id": "cistern_drain",
+   "group": "Dungeon mechanisms and events",
+   "purpose": "Water level lowers",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 3.0,
+   "takes": 3,
+   "length": [
+    1.5,
+    3.0
+   ],
+   "lufs": -24,
+   "prompts": [
+    "TrackType: SFX, water draining from a large stone basin, gurgling and receding water, close-miked, dry"
+   ],
+   "seeds": [
+    9150,
+    9151,
+    9152,
+    9153,
+    9154
+   ]
+  },
+  {
+   "id": "sluice_open",
+   "group": "Dungeon mechanisms and events",
+   "purpose": "Passage becomes usable: wet gate release",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.4,
+   "takes": 3,
+   "length": [
+    0.5,
+    1.2
+   ],
+   "lufs": -21,
+   "prompts": [
+    "TrackType: SFX, a heavy wet wooden sluice gate releasing, a wet clunk and a short rush of water, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    9200,
+    9201,
+    9202,
+    9203,
+    9204
+   ]
+  },
+  {
+   "id": "tower_bell",
+   "group": "Dungeon mechanisms and events",
+   "purpose": "Bell rope pulled: deep bronze strike with a natural 3-6 s decay",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 6.0,
+   "takes": 3,
+   "length": [
+    3.0,
+    6.0
+   ],
+   "lufs": -16,
+   "prompts": [
+    "TrackType: SFX, a single strike of a large deep bronze church bell, rich upper harmonics, long natural ringing decay, close-miked, dry"
+   ],
+   "seeds": [
+    9250,
+    9251,
+    9252,
+    9253,
+    9254
+   ],
+   "fade_out": 1.2,
+   "cut_db": [
+    40,
+    62
+   ]
+  },
+  {
+   "id": "tower_rope",
+   "group": "Dungeon mechanisms and events",
+   "purpose": "Bell rope strain just before the strike",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "takes": 3,
+   "length": [
+    0.15,
+    0.4
+   ],
+   "lufs": -24,
+   "prompts": [
+    "TrackType: SFX, a thick bell rope pulled hard, dry rope strain and a wooden pulley creak, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    9300,
+    9301,
+    9302,
+    9303,
+    9304
+   ]
+  },
+  {
+   "id": "tower_loose_metal",
+   "group": "Dungeon mechanisms and events",
+   "purpose": "False alarm: loose metal sounds like a step",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "takes": 3,
+   "length": [
+    0.25,
+    0.7
+   ],
+   "lufs": -21,
+   "prompts": [
+    "TrackType: SFX, a loose piece of metal clattering on a wooden floor, one step-like thud with a light metallic ring and a second small shift, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    9350,
+    9351,
+    9352,
+    9353,
+    9354
+   ]
+  },
+  {
+   "id": "ambience_cellar",
+   "group": "Ambience and interface",
+   "purpose": "Cellar bed built from the three approved dungeon loops (joined end to end, or layered)",
+   "kind": "loop",
+   "channels": 2,
+   "takes": 2,
+   "lufs": -32,
+   "loop_seconds": 30,
+   "crossfade": 3,
+   "length": [
+    0,
+    0
+   ],
+   "composes": [
+    {
+     "mode": "xfade",
+     "count": 1,
+     "crossfade": 3,
+     "name": "joined (90 s)",
+     "label": "Joined: the three approved dungeon loops in sequence with 3 s crossfades (90 s loop)",
+     "parts": [
+      {
+       "file": "work/gen/ambience_dungeon/ambience_dungeon_c1_s5101.wav",
+       "start": 2,
+       "end": 37
+      },
+      {
+       "file": "work/gen/ambience_dungeon/ambience_dungeon_c3_s5103.wav",
+       "start": 2,
+       "end": 37
+      },
+      {
+       "file": "work/gen/ambience_dungeon/ambience_dungeon_c4_s5104.wav",
+       "start": 2,
+       "end": 37
+      }
+     ],
+     "meta": {
+      "loop_seconds": 93,
+      "loop_start": 0
+     }
+    },
+    {
+     "mode": "layer",
+     "count": 1,
+     "name": "layered (30 s)",
+     "label": "Layered: the three approved dungeon loops played on top of each other (30 s loop)",
+     "parts": [
+      {
+       "file": "work/gen/ambience_dungeon/ambience_dungeon_c1_s5101.wav",
+       "start": 2,
+       "end": 37,
+       "lufs_offset": 0
+      },
+      {
+       "file": "work/gen/ambience_dungeon/ambience_dungeon_c3_s5103.wav",
+       "start": 2,
+       "end": 37,
+       "lufs_offset": 0
+      },
+      {
+       "file": "work/gen/ambience_dungeon/ambience_dungeon_c4_s5104.wav",
+       "start": 2,
+       "end": 37,
+       "lufs_offset": 0
+      }
+     ],
+     "meta": {
+      "loop_seconds": 30,
+      "loop_start": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "ambience_cave",
+   "group": "Ambience and interface",
+   "purpose": "Cave bed: cave air and distant drips",
+   "kind": "loop",
+   "channels": 2,
+   "gen_seconds": 38,
+   "takes": 3,
+   "length": [
+    0,
+    0
+   ],
+   "lufs": -32,
+   "prompts": [
+    "TrackType: SFX, ambience, inside a large natural rock cave, cool still air, very low rumble, distant irregular water drips, no music, no voices"
+   ],
+   "seeds": [
+    9400,
+    9401,
+    9402,
+    9403
+   ],
+   "loop_seconds": 30,
+   "crossfade": 3
+  },
+  {
+   "id": "ambience_service_off",
+   "group": "Ambience and interface",
+   "purpose": "Service Wing, power off: concrete room tone",
+   "kind": "loop",
+   "channels": 2,
+   "gen_seconds": 38,
+   "takes": 3,
+   "length": [
+    0,
+    0
+   ],
+   "lufs": -32,
+   "prompts": [
+    "TrackType: SFX, ambience, an empty abandoned concrete room in an old power plant with the power off, very quiet room tone, faint low air movement, no music, no voices"
+   ],
+   "seeds": [
+    9450,
+    9451,
+    9452,
+    9453
+   ],
+   "loop_seconds": 30,
+   "crossfade": 3
+  },
+  {
+   "id": "hum_bed",
+   "part": true,
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 38,
+   "prompts": [
+    "TrackType: SFX, steady low electrical hum of old transformers and fluorescent lights, mains hum with a slight buzz, industrial power plant"
+   ],
+   "seeds": [
+    9500,
+    9501,
+    9502,
+    9503
+   ],
+   "purpose": "component",
+   "length": [
+    0,
+    38
+   ],
+   "lufs": -24
+  },
+  {
+   "id": "ambience_service_on",
+   "group": "Ambience and interface",
+   "purpose": "Service Wing, power on: the same room tone plus electrical hum",
+   "kind": "loop",
+   "channels": 2,
+   "takes": 3,
+   "lufs": -30,
+   "loop_seconds": 30,
+   "crossfade": 3,
+   "length": [
+    0,
+    0
+   ],
+   "compose": {
+    "mode": "mix",
+    "count": 4,
+    "name": "room tone + hum",
+    "label": "Layered: ambience_service_off room tone plus a separate electrical hum bed",
+    "parts": [
+     {
+      "from": "ambience_service_off",
+      "lufs_offset": 0
+     },
+     {
+      "from": "hum_bed",
+      "lufs_offset": -3
+     }
+    ]
+   }
+  },
+  {
+   "id": "ambience_cistern",
+   "group": "Ambience and interface",
+   "purpose": "Cistern bed: water and drips",
+   "kind": "loop",
+   "channels": 2,
+   "gen_seconds": 38,
+   "takes": 3,
+   "length": [
+    0,
+    0
+   ],
+   "lufs": -32,
+   "prompts": [
+    "TrackType: SFX, ambience, a flooded underground stone cistern, slow water gently lapping, frequent water drips into a pool, damp, no music, no voices",
+    "TrackType: SFX, ambience, continuous soft water lapping against stone walls in a flooded underground cistern, steady low room tone, water drips, no music, no voices"
+   ],
+   "seeds": [
+    9550,
+    9551,
+    9552,
+    9553,
+    9554,
+    9555,
+    9556,
+    9557
+   ],
+   "loop_seconds": 30,
+   "crossfade": 3,
+   "prompt_names": [
+    "lapping and drips",
+    "steady lapping"
+   ]
+  },
+  {
+   "id": "ambience_tower",
+   "group": "Ambience and interface",
+   "purpose": "Tower bed: wind and timber strain",
+   "kind": "loop",
+   "channels": 2,
+   "gen_seconds": 38,
+   "takes": 3,
+   "length": [
+    0,
+    0
+   ],
+   "lufs": -32,
+   "prompts": [
+    "TrackType: SFX, ambience, inside an old stone bell tower, wind blowing through gaps, occasional creaking of old wooden beams, no music, no voices"
+   ],
+   "seeds": [
+    9600,
+    9601,
+    9602,
+    9603
+   ],
+   "loop_seconds": 30,
+   "crossfade": 3
+  },
+  {
+   "id": "menu_loop",
+   "group": "Ambience and interface",
+   "purpose": "Main menu and pause: sparse low drone, no beat",
+   "kind": "loop",
+   "channels": 2,
+   "gen_seconds": 49,
+   "takes": 3,
+   "length": [
+    0,
+    0
+   ],
+   "lufs": -28,
+   "prompts": [
+    "TrackType: SFX, dark ambient drone, sparse low droning texture, slowly evolving, no beat, no melody, horror atmosphere, sound design"
+   ],
+   "seeds": [
+    9650,
+    9651,
+    9652,
+    9653
+   ],
+   "loop_seconds": 40,
+   "crossfade": 4
+  },
+  {
+   "id": "danger_loop",
+   "group": "Ambience and interface",
+   "purpose": "Creature nearby: low texture that fades in with distance",
+   "kind": "loop",
+   "channels": 2,
+   "gen_seconds": 22,
+   "takes": 3,
+   "length": [
+    0,
+    0
+   ],
+   "lufs": -30,
+   "prompts": [
+    "TrackType: SFX, low ominous tension texture, deep rumbling drone with slow pulsing unease, horror sound design, no beat, no melody"
+   ],
+   "seeds": [
+    9700,
+    9701,
+    9702,
+    9703
+   ],
+   "loop_seconds": 15,
+   "crossfade": 2
+  },
+  {
+   "id": "lantern_burn",
+   "group": "Ambience and interface",
+   "purpose": "Lantern flame bed (mono, positioned with the lantern)",
+   "kind": "loop",
+   "channels": 1,
+   "gen_seconds": 16.5,
+   "takes": 3,
+   "length": [
+    0,
+    0
+   ],
+   "lufs": -34,
+   "prompts": [
+    "TrackType: SFX, a small oil lamp flame burning steadily, soft gentle flame crackle and hiss, close-miked, dry"
+   ],
+   "seeds": [
+    9750,
+    9751,
+    9752,
+    9753
+   ],
+   "loop_seconds": 10,
+   "crossfade": 1.5
+  },
+  {
+   "id": "ui_select",
+   "group": "Ambience and interface",
+   "purpose": "Menu confirm",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "takes": 3,
+   "length": [
+    0.05,
+    0.2
+   ],
+   "lufs": -24,
+   "prompts": [
+    "TrackType: SFX, a single short dry mechanical switch click, close-miked, dry"
+   ],
+   "seeds": [
+    9800,
+    9801,
+    9802,
+    9803,
+    9804
+   ]
+  },
+  {
+   "id": "ui_error",
+   "group": "Ambience and interface",
+   "purpose": "Rejected selection (different pitch shape from select)",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "takes": 3,
+   "length": [
+    0.05,
+    0.25
+   ],
+   "lufs": -24,
+   "prompts": [
+    "TrackType: SFX, a short dull low muted wooden thunk, close-miked, dry"
+   ],
+   "seeds": [
+    9850,
+    9851,
+    9852,
+    9853,
+    9854
+   ]
+  },
+  {
+   "id": "escape_success",
+   "group": "Ambience and interface",
+   "purpose": "Exit reached: quiet resolved tone",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.4,
+   "takes": 3,
+   "length": [
+    0.3,
+    0.9
+   ],
+   "lufs": -22,
+   "prompts": [
+    "TrackType: SFX, a quiet resolved low bell chime, one soft tone with a gentle decay, calm"
+   ],
+   "seeds": [
+    9900,
+    9901,
+    9902,
+    9903,
+    9904
+   ]
+  },
+  {
+   "id": "achievement",
+   "group": "Ambience and interface",
+   "purpose": "Achievement awarded: short badge cue",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "takes": 3,
+   "length": [
+    0.25,
+    0.8
+   ],
+   "lufs": -22,
+   "prompts": [
+    "TrackType: SFX, a short soft metallic badge chime, two quick bright notes, subtle"
+   ],
+   "seeds": [
+    9950,
+    9951,
+    9952,
+    9953,
+    9954
+   ]
+  }
+ ]
+}

@@ -1,0 +1,366 @@
+Sound review notes (full set)
+
+step_sprint_stone: best = step_sprint_stone_t1
+  step_sprint_stone_t1: usable
+  step_sprint_stone_t2: not usable
+  step_sprint_stone_t3: not usable
+
+step_sneak_stone: best = step_sneak_stone_t1
+  step_sneak_stone_t1: usable
+  step_sneak_stone_t2: not usable
+  step_sneak_stone_t3: not usable
+
+step_walk_damp: best = step_walk_damp_t1
+  step_walk_damp_t1: usable
+  step_walk_damp_t2: not usable
+  step_walk_damp_t3: not usable
+
+step_sprint_damp: best = step_sprint_damp_t3
+  step_sprint_damp_t3: usable
+
+step_sneak_damp: best = step_sneak_damp_t3
+  step_sneak_damp_t1: usable
+  step_sneak_damp_t2: usable
+  step_sneak_damp_t3: usable
+
+step_walk_steel: best = step_walk_steel_t3
+  step_walk_steel_t3: usable
+
+step_sprint_steel: best = step_sprint_steel_t1
+  step_sprint_steel_t1: usable
+
+step_sneak_steel: best = step_sneak_steel_t2
+  step_sneak_steel_t2: usable
+
+step_water: best = not chosen
+  overall: this is not water but more like aluminum foil
+  step_water_t1: not usable
+  step_water_t2: not usable
+  step_water_t3: not usable
+
+climb_ladder: best = climb_ladder_t2
+  climb_ladder_t2: usable
+
+climb_tower: best = climb_tower_t2
+  climb_tower_t1: usable
+  climb_tower_t2: usable
+
+lantern_on: best = lantern_on_t1
+  lantern_on_t1: usable
+
+lantern_off: best = lantern_off_t3
+  lantern_off_t1: usable
+  lantern_off_t3: usable
+
+lantern_sputter: best = lantern_sputter_t1
+  lantern_sputter_t1: usable
+
+lantern_down: best = lantern_down_t3
+  lantern_down_t3: usable
+
+lantern_up: best = lantern_up_t3
+  lantern_up_t3: usable
+
+lantern_refill: best = not chosen
+  overall: i dont even know what this is
+  lantern_refill_t1: not usable
+  lantern_refill_t2: not usable
+  lantern_refill_t3: not usable
+
+stone_throw: best = stone_throw_t1
+  stone_throw_t1: usable
+
+stone_impact: best = stone_impact_t3
+  stone_impact_t3 (impact and ricochet): usable
+
+decoy_start: best = decoy_start_t1
+  decoy_start_t1: usable
+
+decoy_tick: best = decoy_tick_t1
+  decoy_tick_t1: usable
+
+decoy_stop: best = decoy_stop_t1
+  decoy_stop_t1: usable
+
+wedge_place: best = wedge_place_t3
+  wedge_place_t1: usable
+  wedge_place_t2: usable
+  wedge_place_t3: usable
+
+wedge_break: best = wedge_break_t1
+  wedge_break_t1: usable
+
+pickup_generic: best = not chosen
+  overall: i dont even know what this is
+  pickup_generic_t1: not usable
+  pickup_generic_t2: not usable
+  pickup_generic_t3: not usable
+
+pickup_oil: best = not chosen
+  overall: i dont even know what this is
+  pickup_oil_t1: not usable
+  pickup_oil_t2: not usable
+  pickup_oil_t3: not usable
+
+pickup_stones: best = not chosen
+  overall: i dont even know what this is
+  pickup_stones_t1: not usable
+  pickup_stones_t2: not usable
+  pickup_stones_t3: not usable
+
+pickup_map: best = not chosen
+  overall: i dont even know what this is
+  pickup_map_t1: not usable
+  pickup_map_t2: not usable
+  pickup_map_t3: not usable
+
+pickup_fuse: best = pickup_fuse_t3
+  pickup_fuse_t3: usable
+
+pickup_potion: best = not chosen
+  overall: this sounds more like picking coins
+  pickup_potion_t1: not usable
+  pickup_potion_t2: not usable
+  pickup_potion_t3: not usable
+
+pickup_escape_key: best = not chosen
+  overall: this sounds more like picking coins
+  pickup_escape_key_t1: not usable
+  pickup_escape_key_t2: not usable
+  pickup_escape_key_t3: not usable
+
+potion_speed: best = not chosen
+  overall: i dont even know what this is
+  potion_speed_t1 (cork + swallow + tail): not usable
+  potion_speed_t2 (cork + swallow + tail): not usable
+  potion_speed_t3 (cork + swallow + tail): not usable
+
+potion_invisibility: best = not chosen
+  overall: i dont even know what this is
+  potion_invisibility_t1 (cork + swallow + tail): not usable
+  potion_invisibility_t2 (cork + swallow + tail): not usable
+  potion_invisibility_t3 (cork + swallow + tail): not usable
+
+stamina_breath: best = not chosen
+  overall: i dont even know what this is
+  stamina_breath_t1: not usable
+  stamina_breath_t2: not usable
+  stamina_breath_t3: not usable
+
+hunter_step: best = hunter_step_t1
+  hunter_step_t1: usable
+  hunter_step_t2: this sounds like horse
+
+lurker_step: best = lurker_step_t1
+  lurker_step_t1: usable
+
+monster_step_above: best = monster_step_above_t1
+  monster_step_above_t1: usable
+  monster_step_above_t2: not usable
+  monster_step_above_t3: not usable
+
+monster_step_below: best = monster_step_below_t1
+  monster_step_below_t1: usable
+  monster_step_below_t2: not usable
+  monster_step_below_t3: usable
+
+monster_wake: best = not chosen
+  overall: i dont even know what this is
+  monster_wake_t1 (rising to rasp): not usable
+  monster_wake_t2 (slow gut growl): not usable
+  monster_wake_t3 (rising to rasp): not usable
+
+monster_ambush_breath: best = not chosen
+  overall: i dont even know what this is
+  monster_ambush_breath_t1 (nose breath): not usable
+  monster_ambush_breath_t2 (husky): not usable
+  monster_ambush_breath_t3 (raspy): not usable
+
+stalker_retreat: best = not chosen
+  overall: sounds like opening something
+  stalker_retreat_t1: not usable
+  stalker_retreat_t2: not usable
+  stalker_retreat_t3: not usable
+
+monster_spotted: best = monster_spotted_t1
+  monster_spotted_t1: usable
+  monster_spotted_t2: not usable
+  monster_spotted_t3: not usable
+
+hide_enter: best = hide_enter_t3
+  hide_enter_t1: usable
+  hide_enter_t2: usable
+  hide_enter_t3: usable
+
+hide_exit: best = hide_exit_t3
+  hide_exit_t1: usable
+  hide_exit_t2: usable
+  hide_exit_t3: usable
+
+locker_check: best = locker_check_t1
+  locker_check_t1: usable
+  locker_check_t2: usable
+  locker_check_t3: usable
+
+capture: best = not chosen
+  overall: i dont even know what this is
+  capture_t1: not usable
+  capture_t2: not usable
+  capture_t3: not usable
+
+door_wood: best = not chosen
+  door_wood_t1 (hinge creak): not usable
+  door_wood_t2 (latch and squeal): not usable
+  door_wood_t3 (hinge creak): not usable
+  door_wood_t4 (latch and squeal): not usable
+  door_wood_t5 (latch + creak (layered)): not usable — much better then rest but still not quite right
+  door_wood_t6 (latch + creak (layered)): not usable — much better then rest but still not quite right
+
+bronze_unlock: best = bronze_unlock_t3
+  bronze_unlock_t1: usable
+  bronze_unlock_t2: usable
+  bronze_unlock_t3: usable
+
+secret_lever: best = secret_lever_t2
+  secret_lever_t2: usable
+  secret_lever_t3: usable
+
+secret_passage: best = secret_passage_t2
+  secret_passage_t1: not usable
+  secret_passage_t2: usable
+  secret_passage_t3: usable
+
+gate_drop: best = not chosen
+  overall: i dont even know what this is
+  gate_drop_t1: not usable
+  gate_drop_t2: not usable
+  gate_drop_t3: not usable
+
+draft_snuff: best = draft_snuff_t2
+  draft_snuff_t1: usable
+  draft_snuff_t2: usable
+  draft_snuff_t3: usable
+
+cave_collapse: best = not chosen
+  overall: sounds like cardboard cave
+  cave_collapse_t1: not usable
+  cave_collapse_t2: not usable
+  cave_collapse_t3: not usable
+
+breaker_on: best = breaker_on_t3
+  breaker_on_t1: usable
+  breaker_on_t2: usable
+  breaker_on_t3: usable
+
+camera_on: best = camera_on_t1
+  camera_on_t1: usable
+  camera_on_t2: usable
+  camera_on_t3: usable
+
+camera_switch: best = camera_switch_t2
+  camera_switch_t1: not usable
+  camera_switch_t2: usable
+  camera_switch_t3: usable
+
+camera_off: best = camera_off_t2
+  camera_off_t1: usable
+  camera_off_t2: usable
+  camera_off_t3: not usable
+
+shutter_raise: best = not chosen
+  overall: i dont even know what this is
+  shutter_raise_t1: not usable
+  shutter_raise_t2: not usable
+  shutter_raise_t3: not usable
+
+pump_start: best = pump_start_t3
+  pump_start_t3: not usable — not quite but its the best from these three
+
+pump_draining: best = pump_draining_t2
+  pump_draining_t1: not usable
+  pump_draining_t2: usable
+  pump_draining_t3: usable
+
+pump_stop: best = pump_stop_t1
+  pump_stop_t1: usable
+
+cistern_drain: best = cistern_drain_t1
+  cistern_drain_t1: usable
+
+sluice_open: best = not chosen
+  overall: i dont even know what this is
+  sluice_open_t1: not usable
+  sluice_open_t2: not usable
+  sluice_open_t3: not usable
+
+tower_bell: best = tower_bell_t1
+  tower_bell_t1: usable — it should be little bit deaper but quite good
+
+tower_rope: best = tower_rope_t3
+  tower_rope_t3: usable
+
+tower_loose_metal: best = not chosen
+  overall: i dont even know what this is
+  tower_loose_metal_t1: not usable
+  tower_loose_metal_t2: not usable
+  tower_loose_metal_t3: not usable
+
+ambience_cellar: best = ambience_cellar_t2
+  ambience_cellar_t1 (joined (90 s)): usable
+  ambience_cellar_t2 (layered (30 s)): usable
+
+ambience_cave: best = ambience_cave_t1
+  ambience_cave_t1: usable
+  ambience_cave_t2: not usable
+  ambience_cave_t3: not usable
+
+ambience_service_off: best = ambience_service_off_t2
+  ambience_service_off_t2: usable
+
+ambience_service_on: best = ambience_service_on_t2
+  ambience_service_on_t1 (room tone + hum): usable
+  ambience_service_on_t2 (room tone + hum): usable
+  ambience_service_on_t3 (room tone + hum): not usable
+
+ambience_cistern: best = ambience_cistern_t3
+  overall: sounds like someone pissing
+  ambience_cistern_t1 (lapping and drips): not usable
+  ambience_cistern_t2 (lapping and drips): not usable
+  ambience_cistern_t3 (lapping and drips): not usable
+
+ambience_tower: best = ambience_tower_t3
+  ambience_tower_t3: usable
+
+menu_loop: best = menu_loop_t1
+  menu_loop_t1: usable
+  menu_loop_t3: usable
+
+danger_loop: best = danger_loop_t3
+  danger_loop_t1: not usable
+  danger_loop_t2: not usable
+  danger_loop_t3: usable
+
+lantern_burn: best = lantern_burn_t2
+  lantern_burn_t1: usable
+  lantern_burn_t2: usable
+  lantern_burn_t3: not usable
+
+ui_select: best = ui_select_t1
+  ui_select_t1: usable
+  ui_select_t2: not usable
+  ui_select_t3: not usable
+
+ui_error: best = ui_error_t2
+  ui_error_t1: usable
+  ui_error_t2: usable
+  ui_error_t3: not usable
+
+escape_success: best = not chosen
+  overall: i dont even know what this is
+  escape_success_t1: not usable
+  escape_success_t2: not usable
+
+achievement: best = achievement_t1
+  achievement_t1: usable
+  achievement_t2: not usable
+  achievement_t3: not usable

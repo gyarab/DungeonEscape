@@ -1,0 +1,123 @@
+{
+  "model": "small-sfx",
+  "steps": 8,
+  "sounds": [
+    {
+      "id": "step_walk_stone",
+      "purpose": "Player walking on dry stone, one-shot per step (checklist: step_walk_stone)",
+      "kind": "steps",
+      "channels": 1,
+      "gen_seconds": 7,
+      "takes": 3,
+      "variations": 5,
+      "length": [
+        0.1,
+        0.3
+      ],
+      "lufs": -27,
+      "prompts": [
+        "TrackType: SFX, footsteps, a man slowly walking in heavy leather boots on a dry stone flagstone floor, firm heel strikes with a faint gritty scrape of sand, close-miked, dry, dead room, foley"
+      ],
+      "seeds": [
+        1101,
+        1102,
+        1103,
+        1104,
+        1105
+      ]
+    },
+    {
+      "id": "door_wood",
+      "purpose": "Old heavy wooden dungeon door opening (test sound for doors and shortcuts)",
+      "kind": "oneshot",
+      "channels": 1,
+      "gen_seconds": 4,
+      "takes": 3,
+      "length": [
+        1.0,
+        3.5
+      ],
+      "lufs": -22,
+      "prompts": [
+        "TrackType: SFX, an old heavy oak door with rusty iron hinges, iron latch lifted with a clack, then the door swings slowly open with a long low wooden creak, close-miked, dry, dead room, foley"
+      ],
+      "seeds": [
+        2101,
+        2102,
+        2103,
+        2104,
+        2105
+      ]
+    },
+    {
+      "id": "pickup_key",
+      "purpose": "Picking up a key from the floor (checklist: pickup_bronze_key / pickup_escape_key reference)",
+      "kind": "oneshot",
+      "channels": 1,
+      "gen_seconds": 1.0,
+      "takes": 3,
+      "length": [
+        0.15,
+        0.8
+      ],
+      "lufs": -24,
+      "prompts": [
+        "TrackType: SFX, picking up a single heavy old iron key from a stone floor, a short scrape and a soft metallic jingle, close-miked, dry, dead room, foley",
+        "TrackType: SFX, a small ring of old iron keys picked up by hand, one brief bright metallic jingle with a quick decay, close-miked, dry, dead room, foley"
+      ],
+      "seeds": [
+        3201,
+        3202,
+        3203,
+        3204,
+        3205,
+        3206
+      ]
+    },
+    {
+      "id": "monster_growl",
+      "purpose": "Creature growl, mono at the creature's position (checklist: monster_wake reference)",
+      "kind": "oneshot",
+      "channels": 1,
+      "gen_seconds": 1.5,
+      "takes": 3,
+      "length": [
+        0.6,
+        1.5
+      ],
+      "lufs": -19,
+      "prompts": [
+        "TrackType: SFX, a large beast's deep guttural throat growl that starts low and ends in a wet rasping exhale, animal creature, close-miked, dry, dead room",
+        "TrackType: SFX, monster growl, a single short menacing snarl from a big predator, low chest rumble rising into a harsh raspy breath, close-miked, dry, dead room"
+      ],
+      "seeds": [
+        4201,
+        4202,
+        4203,
+        4204,
+        4205,
+        4206
+      ]
+    },
+    {
+      "id": "ambience_dungeon",
+      "purpose": "Seamless stereo room-tone bed for the wet stone dungeon (checklist: ambience_cellar reference)",
+      "kind": "loop",
+      "channels": 2,
+      "gen_seconds": 40,
+      "takes": 3,
+      "loop_seconds": 30,
+      "crossfade": 3,
+      "lufs": -32,
+      "prompts": [
+        "TrackType: SFX, ambience, quiet underground stone cellar room tone, low steady air rumble, sparse slow water drips falling into small puddles, damp dungeon, no music, no voices"
+      ],
+      "seeds": [
+        5101,
+        5102,
+        5103,
+        5104
+      ]
+    }
+  ]
+}

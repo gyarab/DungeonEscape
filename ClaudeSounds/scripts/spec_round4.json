@@ -1,0 +1,1441 @@
+{
+ "model": "small-sfx",
+ "steps": 8,
+ "sounds": [
+  {
+   "id": "step_water",
+   "group": "Player and equipment",
+   "purpose": "Wading step in the Flooded Cistern (round 1 sounded like aluminium foil)",
+   "kind": "steps",
+   "channels": 1,
+   "gen_seconds": 7,
+   "takes": 6,
+   "per_prompt": 2,
+   "length": [
+    0.2,
+    0.45
+   ],
+   "lufs": -23,
+   "prompts": [
+    "TrackType: SFX, Footsteps Walking In Shallow Water",
+    "TrackType: SFX, footsteps, water, splash, wading, shallow water, wet, puddle, walking, field recording",
+    "TrackType: SFX, boots walking through ankle-deep water, each step a heavy wet splash and slosh, close-miked, dry, dead room, foley"
+   ],
+   "prompt_names": [
+    "title",
+    "tags",
+    "description"
+   ],
+   "seeds": [
+    20000,
+    20001,
+    20002,
+    20003,
+    20004,
+    20005,
+    20006,
+    20007,
+    20008
+   ],
+   "variations": 5,
+   "min_gap": 0.45,
+   "tail_db": 60,
+   "fade_out": 0.12,
+   "cadence": 0.75
+  },
+  {
+   "id": "lantern_refill",
+   "group": "Player and equipment",
+   "purpose": "Use spare oil: flask cap, short pour into the lantern",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 2.0,
+   "takes": 6,
+   "per_prompt": 2,
+   "length": [
+    0.5,
+    1.2
+   ],
+   "lufs": -25,
+   "prompts": [
+    "TrackType: SFX, Pouring Liquid Into Small Container",
+    "TrackType: SFX, pouring, liquid, oil, pour, glug, trickle, small bottle, foley",
+    "TrackType: SFX, unscrewing a small metal cap and pouring a little oil from a flask, a short liquid glug and trickle, close-miked, dry, dead room, foley"
+   ],
+   "prompt_names": [
+    "title",
+    "tags",
+    "description"
+   ],
+   "seeds": [
+    20050,
+    20051,
+    20052,
+    20053,
+    20054,
+    20055,
+    20056,
+    20057,
+    20058
+   ]
+  },
+  {
+   "id": "pickup_generic",
+   "group": "Player and equipment",
+   "purpose": "Generic pickup fallback",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "takes": 6,
+   "per_prompt": 2,
+   "length": [
+    0.15,
+    0.5
+   ],
+   "lufs": -26,
+   "prompts": [
+    "TrackType: SFX, Pick Up Item Foley",
+    "TrackType: SFX, pickup, item, grab, handling, cloth, leather pouch, foley, short",
+    "TrackType: SFX, picking up a small leather pouch from a stone floor, a brief leather and cloth handling sound, close-miked, dry, dead room, foley"
+   ],
+   "prompt_names": [
+    "title",
+    "tags",
+    "description"
+   ],
+   "seeds": [
+    20100,
+    20101,
+    20102,
+    20103,
+    20104,
+    20105,
+    20106,
+    20107,
+    20108
+   ]
+  },
+  {
+   "id": "pickup_oil",
+   "group": "Player and equipment",
+   "purpose": "Pick up oil",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "takes": 6,
+   "per_prompt": 2,
+   "length": [
+    0.15,
+    0.6
+   ],
+   "lufs": -25,
+   "prompts": [
+    "TrackType: SFX, Glass Bottle Pick Up With Liquid Slosh",
+    "TrackType: SFX, glass bottle, pick up, liquid, slosh, glass, bottle handling, foley",
+    "TrackType: SFX, picking up a small glass bottle half full of oil, a soft glass tap and a short liquid slosh, close-miked, dry, dead room, foley"
+   ],
+   "prompt_names": [
+    "title",
+    "tags",
+    "description"
+   ],
+   "seeds": [
+    20150,
+    20151,
+    20152,
+    20153,
+    20154,
+    20155,
+    20156,
+    20157,
+    20158
+   ]
+  },
+  {
+   "id": "pickup_stones",
+   "group": "Player and equipment",
+   "purpose": "Pick up stones",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "takes": 6,
+   "per_prompt": 2,
+   "length": [
+    0.15,
+    0.6
+   ],
+   "lufs": -25,
+   "prompts": [
+    "TrackType: SFX, Pebbles Grabbed From Ground",
+    "TrackType: SFX, pebbles, stones, gravel, grab, handful, rattle, rocks in hand, foley",
+    "TrackType: SFX, grabbing a few small pebbles from a stone floor, stones briefly rattling together in a hand, close-miked, dry, dead room, foley"
+   ],
+   "prompt_names": [
+    "title",
+    "tags",
+    "description"
+   ],
+   "seeds": [
+    20200,
+    20201,
+    20202,
+    20203,
+    20204,
+    20205,
+    20206,
+    20207,
+    20208
+   ]
+  },
+  {
+   "id": "pickup_map",
+   "group": "Player and equipment",
+   "purpose": "Pick up the map",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "takes": 6,
+   "per_prompt": 2,
+   "length": [
+    0.15,
+    0.6
+   ],
+   "lufs": -26,
+   "prompts": [
+    "TrackType: SFX, Paper Handling Short",
+    "TrackType: SFX, paper, parchment, map, rustle, crinkle, fold, paper handling, foley",
+    "TrackType: SFX, picking up an old folded sheet of parchment, a short crisp paper rustle, close-miked, dry, dead room, foley"
+   ],
+   "prompt_names": [
+    "title",
+    "tags",
+    "description"
+   ],
+   "seeds": [
+    20250,
+    20251,
+    20252,
+    20253,
+    20254,
+    20255,
+    20256,
+    20257,
+    20258
+   ]
+  },
+  {
+   "id": "pickup_potion",
+   "group": "Player and equipment",
+   "purpose": "Pick up a potion (round 1 sounded like coins)",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "takes": 6,
+   "per_prompt": 2,
+   "length": [
+    0.15,
+    0.6
+   ],
+   "lufs": -25,
+   "prompts": [
+    "TrackType: SFX, Glass Bottle Pick Up",
+    "TrackType: SFX, glass bottle, potion, pick up, glass, liquid, cork, foley",
+    "TrackType: SFX, picking up a small corked glass potion bottle, one soft glass knock and a little liquid swirl, close-miked, dry, dead room, foley"
+   ],
+   "prompt_names": [
+    "title",
+    "tags",
+    "description"
+   ],
+   "seeds": [
+    20300,
+    20301,
+    20302,
+    20303,
+    20304,
+    20305,
+    20306,
+    20307,
+    20308
+   ]
+  },
+  {
+   "id": "pickup_escape_key",
+   "group": "Player and equipment",
+   "purpose": "Take the escape key: distinct two-note metal jingle (round 1 sounded like coins)",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "takes": 6,
+   "per_prompt": 1,
+   "length": [
+    0.2,
+    0.6
+   ],
+   "lufs": -22,
+   "prompts": [
+    "TrackType: SFX, Old Key Pick Up",
+    "TrackType: SFX, key, iron key, metal, pick up, single key, metallic ring, foley",
+    "TrackType: SFX, picking up a single large old iron key from a stone floor, a short scrape and one metallic ring, close-miked, dry, dead room, foley"
+   ],
+   "prompt_names": [
+    "title",
+    "tags",
+    "description"
+   ],
+   "seeds": [
+    20350,
+    20351,
+    20352,
+    20353,
+    20354,
+    20355
+   ],
+   "composes": [
+    {
+     "mode": "sequence",
+     "count": 2,
+     "name": "your key, two notes (+5 st)",
+     "label": "Built from your approved pickup_key take 2 and a copy 5 semitones higher, 0.12 s later",
+     "parts": [
+      {
+       "files": [
+        "wav/pickup_key/pickup_key_t2.wav"
+       ],
+       "max": 0.5,
+       "gain_db": -1,
+       "role": "approved pickup_key t2"
+      },
+      {
+       "files": [
+        "wav/pickup_key/pickup_key_t2.wav"
+       ],
+       "at": 0.12,
+       "max": 0.5,
+       "gain_db": -4,
+       "filter": "asetrate=44100*1.3348,aresample=44100",
+       "role": "same key +5 semitones"
+      }
+     ]
+    },
+    {
+     "mode": "sequence",
+     "count": 1,
+     "name": "your key, two notes (+7 st)",
+     "label": "Built from your approved pickup_key take 2 and a copy 7 semitones higher, 0.14 s later",
+     "parts": [
+      {
+       "files": [
+        "wav/pickup_key/pickup_key_t2.wav"
+       ],
+       "max": 0.5,
+       "gain_db": -1,
+       "role": "approved pickup_key t2"
+      },
+      {
+       "files": [
+        "wav/pickup_key/pickup_key_t2.wav"
+       ],
+       "at": 0.14,
+       "max": 0.5,
+       "gain_db": -4,
+       "filter": "asetrate=44100*1.4983,aresample=44100",
+       "role": "same key +7 semitones"
+      }
+     ]
+    }
+   ],
+   "label_takes": {
+    "Built from your approved pickup_key take 2 and a copy 5 semitones higher, 0.12 s later": 2,
+    "Built from your approved pickup_key take 2 and a copy 7 semitones higher, 0.14 s later": 1
+   }
+  },
+  {
+   "id": "cork_pop",
+   "part": true,
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "prompts": [
+    "TrackType: SFX, Cork Pop From Bottle",
+    "TrackType: SFX, cork pop, bottle, uncork, pop, cork",
+    "TrackType: SFX, pulling a cork out of a small glass bottle, one clean pop, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    20400,
+    20401,
+    20402,
+    20403,
+    20404,
+    20405
+   ],
+   "purpose": "component",
+   "length": [
+    0,
+    1.0
+   ],
+   "lufs": -24
+  },
+  {
+   "id": "gulp",
+   "part": true,
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "prompts": [
+    "TrackType: SFX, Single Gulp Swallow Drink",
+    "TrackType: SFX, drinking, gulp, swallow, drink, sip, human",
+    "TrackType: SFX, a person taking one gulp of liquid and swallowing, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    20450,
+    20451,
+    20452,
+    20453,
+    20454,
+    20455
+   ],
+   "purpose": "component",
+   "length": [
+    0,
+    1.0
+   ],
+   "lufs": -24
+  },
+  {
+   "id": "tail_speed",
+   "part": true,
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "prompts": [
+    "TrackType: SFX, Sharp Inhale Gasp",
+    "TrackType: SFX, inhale, breath, sharp inhale, gasp, human"
+   ],
+   "seeds": [
+    20500,
+    20501,
+    20502,
+    20503
+   ],
+   "purpose": "component",
+   "length": [
+    0,
+    1.0
+   ],
+   "lufs": -24
+  },
+  {
+   "id": "tail_invis",
+   "part": true,
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 2.0,
+   "prompts": [
+    "TrackType: SFX, Soft Magic Shimmer",
+    "TrackType: SFX, shimmer, magic, sparkle, ethereal, soft whoosh, fade"
+   ],
+   "seeds": [
+    20550,
+    20551,
+    20552,
+    20553
+   ],
+   "purpose": "component",
+   "length": [
+    0,
+    2.0
+   ],
+   "lufs": -24
+  },
+  {
+   "id": "potion_speed",
+   "group": "Player and equipment",
+   "purpose": "Drink a speed potion: cork pop, gulp, then a sharp breath in",
+   "kind": "oneshot",
+   "channels": 1,
+   "takes": 6,
+   "length": [
+    0.45,
+    1.3
+   ],
+   "lufs": -22,
+   "cut_db": [
+    40,
+    55
+   ],
+   "compose": {
+    "mode": "sequence",
+    "count": 8,
+    "name": "cork + gulp + speed",
+    "label": "Layered: a cork pop, a gulp, then a breath in (three generations joined with ffmpeg)",
+    "parts": [
+     {
+      "from": "cork_pop",
+      "max": 0.3,
+      "gain_db": -3
+     },
+     {
+      "from": "gulp",
+      "gap": 0.08,
+      "max": 0.45,
+      "gain_db": -2
+     },
+     {
+      "from": "tail_speed",
+      "gap": 0.0,
+      "max": 0.45,
+      "gain_db": -5
+     }
+    ]
+   }
+  },
+  {
+   "id": "potion_invisibility",
+   "group": "Player and equipment",
+   "purpose": "Drink a invisibility potion: cork pop, gulp, then a faint shimmer",
+   "kind": "oneshot",
+   "channels": 1,
+   "takes": 6,
+   "length": [
+    0.45,
+    1.3
+   ],
+   "lufs": -22,
+   "cut_db": [
+    40,
+    55
+   ],
+   "compose": {
+    "mode": "sequence",
+    "count": 8,
+    "name": "cork + gulp + invis",
+    "label": "Layered: a cork pop, a gulp, then a shimmer (three generations joined with ffmpeg)",
+    "parts": [
+     {
+      "from": "cork_pop",
+      "max": 0.3,
+      "gain_db": -3
+     },
+     {
+      "from": "gulp",
+      "gap": 0.08,
+      "max": 0.45,
+      "gain_db": -2
+     },
+     {
+      "from": "tail_invis",
+      "gap": 0.0,
+      "max": 0.45,
+      "gain_db": -9
+     }
+    ]
+   }
+  },
+  {
+   "id": "stamina_breath",
+   "group": "Player and equipment",
+   "purpose": "Low stamina: three quiet short breaths",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 3.0,
+   "takes": 6,
+   "per_prompt": 2,
+   "length": [
+    0.9,
+    2.5
+   ],
+   "lufs": -29,
+   "prompts": [
+    "TrackType: SFX, Heavy Breathing Out Of Breath Male",
+    "TrackType: SFX, breathing, breath, panting, tired, out of breath, male, human",
+    "TrackType: SFX, a man out of breath after running, three short tired breaths in and out through the mouth, close-miked, dry"
+   ],
+   "prompt_names": [
+    "title",
+    "tags",
+    "description"
+   ],
+   "seeds": [
+    20600,
+    20601,
+    20602,
+    20603,
+    20604,
+    20605,
+    20606,
+    20607,
+    20608
+   ]
+  },
+  {
+   "id": "monster_wake",
+   "group": "Creatures and hiding",
+   "purpose": "Monster wakes: gut growl beginning low, ending in a rasp",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 2.0,
+   "takes": 9,
+   "per_prompt": 1,
+   "length": [
+    0.6,
+    1.3
+   ],
+   "lufs": -19,
+   "prompts": [
+    "TrackType: SFX, Monster Growl Deep",
+    "TrackType: SFX, growl, monster, creature, deep, guttural, beast, horror, snarl",
+    "TrackType: SFX, creature growl, horror sound design, deep low-pitched guttural growl with a breathy rasp at the end, close-miked, dry"
+   ],
+   "prompt_names": [
+    "title",
+    "tags",
+    "description"
+   ],
+   "seeds": [
+    20700,
+    20701,
+    20702,
+    20703,
+    20704,
+    20705
+   ],
+   "composes": [
+    {
+     "mode": "sequence",
+     "count": 4,
+     "name": "cut from your growls",
+     "label": "Cut from your approved growls (t6, t12, t7, t10): first 1.2 s with a slow fade-in so it starts low",
+     "parts": [
+      {
+       "files": [
+        "wav/monster_growl/monster_growl_t6_v1.wav",
+        "wav/monster_growl/monster_growl_t12_v1.wav",
+        "wav/monster_growl/monster_growl_t7_v1.wav",
+        "wav/monster_growl/monster_growl_t10_v1.wav"
+       ],
+       "max": 1.25,
+       "gain_db": -1,
+       "filter": "afade=t=in:d=0.18:curve=qsin",
+       "role": "approved monster_growl"
+      }
+     ]
+    },
+    {
+     "mode": "sequence",
+     "count": 2,
+     "name": "your growls, \u22123 st",
+     "label": "Your approved growls (t6, t12) pitched down 3 semitones and cut to 1.2 s",
+     "parts": [
+      {
+       "files": [
+        "wav/monster_growl/monster_growl_t6_v1.wav",
+        "wav/monster_growl/monster_growl_t12_v1.wav"
+       ],
+       "max": 1.05,
+       "gain_db": -1,
+       "filter": "asetrate=44100*0.8409,aresample=44100,afade=t=in:d=0.2:curve=qsin",
+       "role": "approved monster_growl -3 st"
+      }
+     ]
+    }
+   ],
+   "label_takes": {
+    "Cut from your approved growls (t6, t12, t7, t10): first 1.2 s with a slow fade-in so it starts low": 4,
+    "Your approved growls (t6, t12) pitched down 3 semitones and cut to 1.2 s": 2
+   }
+  },
+  {
+   "id": "monster_ambush_breath",
+   "group": "Creatures and hiding",
+   "purpose": "Nearby creature holding an ambush: brief soft breathing",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 2.0,
+   "takes": 3,
+   "length": [
+    0.4,
+    0.95
+   ],
+   "lufs": -28,
+   "set": true,
+   "variations": 4,
+   "prompt_names": [
+    "title",
+    "tags",
+    "description"
+   ],
+   "seeds": [
+    20750,
+    20751,
+    20752,
+    20753,
+    20754,
+    20755,
+    20756,
+    20757,
+    20758,
+    20759,
+    20760,
+    20761,
+    20762,
+    20763,
+    20764,
+    20765,
+    20766,
+    20767
+   ],
+   "prompts": [
+    "TrackType: SFX, Monster Breathing Slow Low",
+    "TrackType: SFX, breathing, monster, creature, breath, snort, low, beast, animal",
+    "TrackType: SFX, a large animal breathing slowly in the dark, deep low snorting breaths, close-miked, dry"
+   ],
+   "cadence": 1.4
+  },
+  {
+   "id": "stalker_retreat",
+   "group": "Creatures and hiding",
+   "purpose": "Stalker backs away: one backward scrape and a fading step (round 1 sounded like opening something)",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 2.0,
+   "takes": 7,
+   "per_prompt": 1,
+   "length": [
+    0.3,
+    0.9
+   ],
+   "lufs": -25,
+   "prompts": [
+    "TrackType: SFX, Creature Footsteps Walking Away",
+    "TrackType: SFX, creature, footsteps, walking away, scrape, retreat, monster, stone",
+    "TrackType: SFX, a heavy creature dragging one foot backwards on stone, then a single quieter footstep, then silence, close-miked, dry"
+   ],
+   "prompt_names": [
+    "title",
+    "tags",
+    "description"
+   ],
+   "seeds": [
+    20800,
+    20801,
+    20802,
+    20803,
+    20804,
+    20805
+   ],
+   "composes": [
+    {
+     "mode": "sequence",
+     "count": 4,
+     "name": "your creature steps",
+     "label": "Built from your approved steps: a lurker drag (lurker_step t1), then a quieter, duller hunter step (hunter_step t1)",
+     "parts": [
+      {
+       "files": [
+        "wav/lurker_step/lurker_step_t1_v1.wav",
+        "wav/lurker_step/lurker_step_t1_v2.wav",
+        "wav/lurker_step/lurker_step_t1_v3.wav",
+        "wav/lurker_step/lurker_step_t1_v4.wav",
+        "wav/lurker_step/lurker_step_t1_v5.wav"
+       ],
+       "max": 0.4,
+       "gain_db": -1,
+       "role": "approved lurker_step t1"
+      },
+      {
+       "files": [
+        "wav/hunter_step/hunter_step_t1_v1.wav",
+        "wav/hunter_step/hunter_step_t1_v2.wav",
+        "wav/hunter_step/hunter_step_t1_v3.wav",
+        "wav/hunter_step/hunter_step_t1_v4.wav",
+        "wav/hunter_step/hunter_step_t1_v5.wav"
+       ],
+       "offset": 2,
+       "gap": 0.12,
+       "max": 0.3,
+       "gain_db": -9,
+       "filter": "lowpass=f=1800",
+       "role": "approved hunter_step t1, quieter"
+      }
+     ]
+    }
+   ],
+   "label_takes": {
+    "Built from your approved steps: a lurker drag (lurker_step t1), then a quieter, duller hunter step (hunter_step t1)": 4
+   }
+  },
+  {
+   "id": "whoosh",
+   "part": true,
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "prompts": [
+    "TrackType: SFX, Fast Whoosh Swing",
+    "TrackType: SFX, whoosh, swing, swoosh, fast, air, movement",
+    "TrackType: SFX, a fast heavy swing through the air, one short whoosh, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    20850,
+    20851,
+    20852,
+    20853,
+    20854,
+    20855
+   ],
+   "purpose": "component",
+   "length": [
+    0,
+    1.0
+   ],
+   "lufs": -24
+  },
+  {
+   "id": "body_hit",
+   "part": true,
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "prompts": [
+    "TrackType: SFX, Body Hit Punch Heavy",
+    "TrackType: SFX, body hit, punch, impact, thud, body fall, heavy, fight",
+    "TrackType: SFX, a heavy body slam into a person, one dull close thud, close-miked, dry, dead room, foley"
+   ],
+   "seeds": [
+    20900,
+    20901,
+    20902,
+    20903,
+    20904,
+    20905
+   ],
+   "purpose": "component",
+   "length": [
+    0,
+    1.0
+   ],
+   "lufs": -24
+  },
+  {
+   "id": "capture",
+   "group": "Creatures and hiding",
+   "purpose": "Caught: lunge, close impact, fast tail into silence",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "takes": 7,
+   "per_prompt": 1,
+   "length": [
+    0.35,
+    0.9
+   ],
+   "lufs": -16,
+   "prompts": [
+    "TrackType: SFX, Monster Attack Lunge",
+    "TrackType: SFX, monster attack, lunge, bite, snarl, impact, creature, horror",
+    "TrackType: SFX, a monster lunging at the listener, a fast whoosh into a heavy close impact and a short snarl, horror sound design, close-miked, dry"
+   ],
+   "prompt_names": [
+    "title",
+    "tags",
+    "description"
+   ],
+   "seeds": [
+    20950,
+    20951,
+    20952,
+    20953,
+    20954,
+    20955
+   ],
+   "composes": [
+    {
+     "mode": "sequence",
+     "count": 4,
+     "name": "whoosh + hit + your snarl",
+     "label": "Layered: a generated whoosh and body hit, with your approved monster_spotted take 1 snarl",
+     "parts": [
+      {
+       "from": "whoosh",
+       "max": 0.25,
+       "gain_db": -6
+      },
+      {
+       "from": "body_hit",
+       "gap": -0.04,
+       "max": 0.3,
+       "gain_db": -1
+      },
+      {
+       "files": [
+        "wav/monster_spotted/monster_spotted_t1.wav"
+       ],
+       "at": 0.12,
+       "max": 0.5,
+       "gain_db": -5,
+       "role": "approved monster_spotted t1"
+      }
+     ]
+    }
+   ],
+   "label_takes": {
+    "Layered: a generated whoosh and body hit, with your approved monster_spotted take 1 snarl": 4
+   }
+  },
+  {
+   "id": "door_latch2",
+   "part": true,
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "prompts": [
+    "TrackType: SFX, Door Latch Lift Metal Click",
+    "TrackType: SFX, door latch, latch, metal click, old door, lift, foley"
+   ],
+   "seeds": [
+    21000,
+    21001,
+    21002,
+    21003,
+    21004,
+    21005
+   ],
+   "purpose": "component",
+   "length": [
+    0,
+    1.0
+   ],
+   "lufs": -24
+  },
+  {
+   "id": "door_creak2",
+   "part": true,
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 3.0,
+   "prompts": [
+    "TrackType: SFX, Old Wooden Door Creak Open",
+    "TrackType: SFX, door creak, creaking door, old door, hinge, squeak, wooden door, opening slowly"
+   ],
+   "seeds": [
+    21050,
+    21051,
+    21052,
+    21053,
+    21054,
+    21055
+   ],
+   "purpose": "component",
+   "length": [
+    0,
+    3.0
+   ],
+   "lufs": -24
+  },
+  {
+   "id": "door_stop",
+   "part": true,
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "prompts": [
+    "TrackType: SFX, Wooden Door Bump Stop",
+    "TrackType: SFX, door, wooden door, bump, knock, stop, thud, soft"
+   ],
+   "seeds": [
+    21100,
+    21101,
+    21102,
+    21103
+   ],
+   "purpose": "component",
+   "length": [
+    0,
+    1.0
+   ],
+   "lufs": -24
+  },
+  {
+   "id": "door_wood",
+   "group": "Dungeon mechanisms and events",
+   "purpose": "Old heavy wooden door opening (round 2: the layered latch + creak was closest)",
+   "kind": "oneshot",
+   "channels": 1,
+   "takes": 6,
+   "length": [
+    0.8,
+    3.0
+   ],
+   "lufs": -22,
+   "per_prompt": 2,
+   "composes": [
+    {
+     "mode": "sequence",
+     "count": 3,
+     "name": "latch + creak (new seeds)",
+     "label": "Layered: iron latch clack, then a hinge creak (new seeds of the round-2 parts)",
+     "parts": [
+      {
+       "from": "door_latch",
+       "offset": 3,
+       "max": 0.35,
+       "gain_db": -3
+      },
+      {
+       "from": "door_creak",
+       "offset": 3,
+       "gap": 0.04,
+       "max": 2.0,
+       "gain_db": -1
+      }
+     ]
+    },
+    {
+     "mode": "sequence",
+     "count": 3,
+     "name": "latch + slow creak",
+     "label": "Layered: latch, then a slower creak from Freesound-style prompts",
+     "parts": [
+      {
+       "from": "door_latch2",
+       "max": 0.35,
+       "gain_db": -3
+      },
+      {
+       "from": "door_creak2",
+       "gap": 0.05,
+       "max": 2.4,
+       "gain_db": -1
+      }
+     ]
+    },
+    {
+     "mode": "sequence",
+     "count": 3,
+     "name": "latch + creak + stop",
+     "label": "Layered: latch, creak, and the door bumping to a stop",
+     "parts": [
+      {
+       "from": "door_latch2",
+       "offset": 3,
+       "max": 0.35,
+       "gain_db": -3
+      },
+      {
+       "from": "door_creak2",
+       "offset": 3,
+       "gap": 0.05,
+       "max": 2.0,
+       "gain_db": -1
+      },
+      {
+       "from": "door_stop",
+       "gap": -0.1,
+       "max": 0.4,
+       "gain_db": -6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gate_drop",
+   "group": "Dungeon mechanisms and events",
+   "purpose": "Trap gate drops: descending rattle and a dense bar impact",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 2.0,
+   "takes": 6,
+   "per_prompt": 2,
+   "length": [
+    0.5,
+    1.2
+   ],
+   "lufs": -18,
+   "prompts": [
+    "TrackType: SFX, Iron Gate Slam Down",
+    "TrackType: SFX, gate, metal gate, slam, iron bars, crash, chain rattle, prison door, heavy",
+    "TrackType: SFX, a heavy iron gate slamming down, metal bars crashing onto a stone floor with a rattling chain, close-miked, dry"
+   ],
+   "prompt_names": [
+    "title",
+    "tags",
+    "description"
+   ],
+   "seeds": [
+    21150,
+    21151,
+    21152,
+    21153,
+    21154,
+    21155,
+    21156,
+    21157,
+    21158
+   ]
+  },
+  {
+   "id": "cave_collapse",
+   "group": "Dungeon mechanisms and events",
+   "purpose": "Cave ceiling drops debris (round 1 sounded like cardboard)",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 2.0,
+   "takes": 6,
+   "per_prompt": 2,
+   "length": [
+    0.6,
+    1.6
+   ],
+   "lufs": -16,
+   "prompts": [
+    "TrackType: SFX, Rockfall Rocks Falling Debris",
+    "TrackType: SFX, rockfall, rocks, falling, debris, rubble, collapse, stones, boulders, heavy impact",
+    "TrackType: SFX, large rocks and boulders crashing down onto a stone floor, heavy rockfall with rubble and gravel, close-miked, dry"
+   ],
+   "prompt_names": [
+    "title",
+    "tags",
+    "description"
+   ],
+   "seeds": [
+    21200,
+    21201,
+    21202,
+    21203,
+    21204,
+    21205,
+    21206,
+    21207,
+    21208
+   ]
+  },
+  {
+   "id": "shutter_raise",
+   "group": "Dungeon mechanisms and events",
+   "purpose": "Powered steel shutter opens (~1.15 s)",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 2.0,
+   "takes": 6,
+   "per_prompt": 2,
+   "length": [
+    0.9,
+    1.5
+   ],
+   "lufs": -19,
+   "prompts": [
+    "TrackType: SFX, Roller Shutter Door Opening",
+    "TrackType: SFX, roller shutter, garage door, metal door, electric motor, opening, rattle, industrial",
+    "TrackType: SFX, an electric roller shutter door opening, motor hum and metal slats rattling as they roll up, ending with a clunk, close-miked, dry"
+   ],
+   "prompt_names": [
+    "title",
+    "tags",
+    "description"
+   ],
+   "seeds": [
+    21250,
+    21251,
+    21252,
+    21253,
+    21254,
+    21255,
+    21256,
+    21257,
+    21258
+   ]
+  },
+  {
+   "id": "pump_start",
+   "group": "Dungeon mechanisms and events",
+   "purpose": "Cistern pump starts (round 1 take 3 was closest)",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 2.0,
+   "takes": 6,
+   "per_prompt": 2,
+   "length": [
+    0.6,
+    1.6
+   ],
+   "lufs": -20,
+   "prompts": [
+    "TrackType: SFX, Old Electric Motor Start Up",
+    "TrackType: SFX, motor, start up, pump, electric motor, machine, industrial, engine start, whir",
+    "TrackType: SFX, an old electric motor starting up, a clunk and the motor whirring up to speed with a rattle, industrial, close-miked, dry"
+   ],
+   "prompt_names": [
+    "title",
+    "tags",
+    "description"
+   ],
+   "seeds": [
+    21300,
+    21301,
+    21302,
+    21303,
+    21304,
+    21305,
+    21306,
+    21307,
+    21308
+   ]
+  },
+  {
+   "id": "sluice_open",
+   "group": "Dungeon mechanisms and events",
+   "purpose": "Wet gate release as the passage opens",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 2.0,
+   "takes": 6,
+   "per_prompt": 2,
+   "length": [
+    0.5,
+    1.4
+   ],
+   "lufs": -21,
+   "prompts": [
+    "TrackType: SFX, Water Gate Opening Rush",
+    "TrackType: SFX, water, rush, gush, sluice, valve, flow, splash, gate release",
+    "TrackType: SFX, a heavy metal valve opening and water suddenly rushing through a pipe, close-miked, dry"
+   ],
+   "prompt_names": [
+    "title",
+    "tags",
+    "description"
+   ],
+   "seeds": [
+    21350,
+    21351,
+    21352,
+    21353,
+    21354,
+    21355,
+    21356,
+    21357,
+    21358
+   ]
+  },
+  {
+   "id": "tower_loose_metal",
+   "group": "Dungeon mechanisms and events",
+   "purpose": "False alarm: loose metal that sounds like a step",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 1.0,
+   "takes": 6,
+   "per_prompt": 2,
+   "length": [
+    0.25,
+    0.75
+   ],
+   "lufs": -21,
+   "prompts": [
+    "TrackType: SFX, Metal Object Dropped On Wooden Floor",
+    "TrackType: SFX, metal, clank, drop, rattle, impact, metal plate, wooden floor, foley",
+    "TrackType: SFX, a loose metal plate dropped on a wooden floor, a single clank and a short rattle, close-miked, dry, dead room, foley"
+   ],
+   "prompt_names": [
+    "title",
+    "tags",
+    "description"
+   ],
+   "seeds": [
+    21400,
+    21401,
+    21402,
+    21403,
+    21404,
+    21405,
+    21406,
+    21407,
+    21408
+   ]
+  },
+  {
+   "id": "tower_bell_deeper",
+   "group": "Dungeon mechanisms and events",
+   "purpose": "Your approved tower_bell take 1, pitched lower ('should be a little bit deeper')",
+   "kind": "oneshot",
+   "channels": 1,
+   "takes": 3,
+   "length": [
+    3.0,
+    8.0
+   ],
+   "lufs": -16,
+   "fade_out": 1.5,
+   "cut_db": [
+    40,
+    62
+   ],
+   "composes": [
+    {
+     "mode": "sequence",
+     "count": 1,
+     "name": "\u22122 semitones",
+     "label": "Your approved tower_bell take 1 pitched down 2 semitones (also rings longer)",
+     "parts": [
+      {
+       "files": [
+        "wav/tower_bell/tower_bell_t1.wav"
+       ],
+       "max": 8.0,
+       "gain_db": -1,
+       "filter": "asetrate=44100*0.89090,aresample=44100",
+       "role": "approved tower_bell t1"
+      }
+     ]
+    },
+    {
+     "mode": "sequence",
+     "count": 1,
+     "name": "\u22123 semitones",
+     "label": "Your approved tower_bell take 1 pitched down 3 semitones (also rings longer)",
+     "parts": [
+      {
+       "files": [
+        "wav/tower_bell/tower_bell_t1.wav"
+       ],
+       "max": 8.0,
+       "gain_db": -1,
+       "filter": "asetrate=44100*0.84090,aresample=44100",
+       "role": "approved tower_bell t1"
+      }
+     ]
+    },
+    {
+     "mode": "sequence",
+     "count": 1,
+     "name": "\u22125 semitones",
+     "label": "Your approved tower_bell take 1 pitched down 5 semitones (also rings longer)",
+     "parts": [
+      {
+       "files": [
+        "wav/tower_bell/tower_bell_t1.wav"
+       ],
+       "max": 8.0,
+       "gain_db": -1,
+       "filter": "asetrate=44100*0.74915,aresample=44100",
+       "role": "approved tower_bell t1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ambience_cistern",
+   "group": "Ambience and interface",
+   "purpose": "Cistern bed: still water and drips (round 1 sounded like someone peeing)",
+   "kind": "loop",
+   "channels": 2,
+   "gen_seconds": 38,
+   "takes": 6,
+   "per_prompt": 2,
+   "length": [
+    0,
+    0
+   ],
+   "lufs": -32,
+   "prompts": [
+    "TrackType: SFX, Cave Water Drips Ambience",
+    "TrackType: SFX, ambience, cave, water drops, dripping, drips, underground, cistern, quiet, room tone",
+    "TrackType: SFX, ambience, an underground stone reservoir, slow single water drips falling into a still pool, quiet low room tone, no running water, no music, no voices"
+   ],
+   "prompt_names": [
+    "title",
+    "tags",
+    "description"
+   ],
+   "seeds": [
+    21450,
+    21451,
+    21452,
+    21453,
+    21454,
+    21455,
+    21456,
+    21457,
+    21458
+   ],
+   "loop_seconds": 30,
+   "crossfade": 3
+  },
+  {
+   "id": "escape_success",
+   "group": "Ambience and interface",
+   "purpose": "Exit reached: quiet resolved tone",
+   "kind": "oneshot",
+   "channels": 1,
+   "gen_seconds": 2.0,
+   "takes": 5,
+   "per_prompt": 1,
+   "length": [
+    0.3,
+    1.0
+   ],
+   "lufs": -22,
+   "prompts": [
+    "TrackType: SFX, Soft Chime Bell Ding",
+    "TrackType: SFX, chime, bell, ding, soft, gentle, single tone, resolve",
+    "TrackType: SFX, a single soft low bell chime with a long gentle decay, calm and resolved"
+   ],
+   "prompt_names": [
+    "title",
+    "tags",
+    "description"
+   ],
+   "seeds": [
+    21500,
+    21501,
+    21502,
+    21503,
+    21504,
+    21505
+   ],
+   "composes": [
+    {
+     "mode": "sequence",
+     "count": 1,
+     "name": "your bell +7 st",
+     "label": "Your approved tower_bell take 1 pitched up 7 semitones and cut short",
+     "parts": [
+      {
+       "files": [
+        "wav/tower_bell/tower_bell_t1.wav"
+       ],
+       "max": 1.0,
+       "gain_db": -1,
+       "filter": "asetrate=44100*1.49831,aresample=44100",
+       "role": "approved tower_bell t1"
+      }
+     ]
+    },
+    {
+     "mode": "sequence",
+     "count": 1,
+     "name": "your bell +12 st",
+     "label": "Your approved tower_bell take 1 pitched up 12 semitones and cut short",
+     "parts": [
+      {
+       "files": [
+        "wav/tower_bell/tower_bell_t1.wav"
+       ],
+       "max": 1.0,
+       "gain_db": -1,
+       "filter": "asetrate=44100*2.00000,aresample=44100",
+       "role": "approved tower_bell t1"
+      }
+     ]
+    }
+   ],
+   "label_takes": {
+    "Your approved tower_bell take 1 pitched up 7 semitones and cut short": 1,
+    "Your approved tower_bell take 1 pitched up 12 semitones and cut short": 1
+   }
+  }
+ ]
+}

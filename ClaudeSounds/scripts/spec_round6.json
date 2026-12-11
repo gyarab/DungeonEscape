@@ -1,0 +1,147 @@
+{
+ "model": "small-sfx",
+ "steps": 8,
+ "sounds": [
+  {
+   "id": "step_water",
+   "group": "Player and equipment",
+   "purpose": "Wading step in the Flooded Cistern (rounds 1\u20133 did not sound like water)",
+   "kind": "oneshot",
+   "channels": 1,
+   "set": true,
+   "variations": 5,
+   "length": [
+    0.2,
+    0.55
+   ],
+   "lufs": -23,
+   "cadence": 0.75,
+   "prompts": [
+    "TrackType: SFX, Water Slosh Wading",
+    "TrackType: SFX, sloshing, wading, water, slosh, legs in water, splash, foley"
+   ],
+   "prompt_names": [
+    "title",
+    "tags"
+   ],
+   "gen_seconds": 1.0,
+   "seeds": [
+    23000,
+    23001,
+    23002,
+    23003,
+    23004,
+    23005,
+    23006,
+    23007,
+    23008,
+    23009
+   ],
+   "composes": [
+    {
+     "mode": "sequence",
+     "count": 5,
+     "name": "your damp step + your drain water",
+     "label": "Your approved step_walk_damp take 1 with a 0.35 s slice of your approved cistern_drain take 1 on each step",
+     "parts": [
+      {
+       "files": [
+        "wav/step_walk_damp/step_walk_damp_t1_v1.wav",
+        "wav/step_walk_damp/step_walk_damp_t1_v2.wav",
+        "wav/step_walk_damp/step_walk_damp_t1_v3.wav",
+        "wav/step_walk_damp/step_walk_damp_t1_v4.wav",
+        "wav/step_walk_damp/step_walk_damp_t1_v5.wav"
+       ],
+       "max": 0.3,
+       "gain_db": -2,
+       "role": "approved step_walk_damp t1"
+      },
+      {
+       "files": [
+        "wav/cistern_drain/cistern_drain_t1.wav"
+       ],
+       "starts": [
+        0.25,
+        0.75,
+        1.2,
+        1.6,
+        0.5
+       ],
+       "max": 0.35,
+       "filter": "lowpass=f=6000",
+       "role": "approved cistern_drain t1 slice",
+       "at": 0.0,
+       "gain_db": -3
+      }
+     ]
+    },
+    {
+     "mode": "sequence",
+     "count": 5,
+     "name": "your damp step + your drain water, \u22124 st",
+     "label": "Same, with the drain slice pitched down 4 semitones (heavier, deeper water)",
+     "parts": [
+      {
+       "files": [
+        "wav/step_walk_damp/step_walk_damp_t1_v1.wav",
+        "wav/step_walk_damp/step_walk_damp_t1_v2.wav",
+        "wav/step_walk_damp/step_walk_damp_t1_v3.wav",
+        "wav/step_walk_damp/step_walk_damp_t1_v4.wav",
+        "wav/step_walk_damp/step_walk_damp_t1_v5.wav"
+       ],
+       "max": 0.3,
+       "gain_db": -2,
+       "role": "approved step_walk_damp t1"
+      },
+      {
+       "files": [
+        "wav/cistern_drain/cistern_drain_t1.wav"
+       ],
+       "starts": [
+        1.2,
+        1.6,
+        0.5,
+        0.25,
+        0.75
+       ],
+       "max": 0.3,
+       "filter": "asetrate=44100*0.79370,aresample=44100,lowpass=f=5000",
+       "role": "approved cistern_drain t1 slice \u22124 st",
+       "at": 0.0,
+       "gain_db": -2
+      }
+     ]
+    },
+    {
+     "mode": "sequence",
+     "count": 5,
+     "name": "your damp step + darker splash",
+     "label": "Your approved step_walk_damp take 1 with the round-5 generated splash, pitched down 3 semitones and low-passed to remove the foil-like hiss",
+     "parts": [
+      {
+       "files": [
+        "wav/step_walk_damp/step_walk_damp_t1_v1.wav",
+        "wav/step_walk_damp/step_walk_damp_t1_v2.wav",
+        "wav/step_walk_damp/step_walk_damp_t1_v3.wav",
+        "wav/step_walk_damp/step_walk_damp_t1_v4.wav",
+        "wav/step_walk_damp/step_walk_damp_t1_v5.wav"
+       ],
+       "max": 0.3,
+       "gain_db": -2,
+       "role": "approved step_walk_damp t1"
+      },
+      {
+       "from": "splash",
+       "max": 0.45,
+       "filter": "asetrate=44100*0.84090,aresample=44100,lowpass=f=3000",
+       "role": "generated splash, darker",
+       "at": 0.0,
+       "gain_db": -2
+      }
+     ]
+    }
+   ],
+   "takes": 5
+  }
+ ]
+}

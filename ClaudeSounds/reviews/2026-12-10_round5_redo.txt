@@ -1,0 +1,40 @@
+Sound review notes (round 5)
+(The pasted notes also repeated all earlier verdicts unchanged; only the sounds redone in round 5 are kept here.)
+
+step_water: best = not chosen
+  step_water_t1 (title): not usable
+  step_water_t2 (tags): not usable
+  step_water_t3 (your damp step + splash): not usable
+  step_water_t4 (your damp step + louder splash): not usable
+
+lantern_refill: best = lantern_refill_t7
+  lantern_refill_t1 (title): not usable
+  lantern_refill_t2 (tags): not usable
+  lantern_refill_t3 (your oil bottle + pour): usable
+  lantern_refill_t4 (your oil bottle + pour): usable
+  lantern_refill_t5 (your oil bottle + pour): usable
+  lantern_refill_t6 (your oil bottle + your drain, +5 st): usable
+  lantern_refill_t7 (your oil bottle + your drain, +8 st): usable
+
+pickup_generic: best = pickup_generic_t1
+  pickup_generic_t1 (title): usable
+  pickup_generic_t2 (tags): not usable
+  pickup_generic_t3 (description): not usable
+  pickup_generic_t4 (your map pickup, softer): not usable
+  pickup_generic_t5 (your fuse click + map rustle): not usable
+  pickup_generic_t6 (your potion pickup, duller): not usable
+
+pickup_stones: best = pickup_stones_t3
+  pickup_stones_t1 (title): not usable
+  pickup_stones_t2 (tags): not usable
+  pickup_stones_t3 (description): usable
+  pickup_stones_t4 (two of your stone hits): not usable
+  pickup_stones_t5 (two of your stone hits): not usable
+  pickup_stones_t6 (two of your stone hits): not usable
+
+pickup_escape_key: best = pickup_escape_key_t4
+  pickup_escape_key_t1 (title): not usable
+  pickup_escape_key_t3 (description): usable
+  pickup_escape_key_t4 (your key −4 st): usable
+  pickup_escape_key_t5 (your key −7 st): not usable
+  pickup_escape_key_t6 (your key −5 st + lantern handle): not usable

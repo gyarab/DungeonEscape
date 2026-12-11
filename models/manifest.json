@@ -1,7 +1,60 @@
 {
  "generated": "tools/sync-assets.mjs",
- "version": "4e1c636dd1",
+ "version": "27a52963da",
  "models": {
+  "belfry-arch": {
+   "source": "ClaudeTextures/belfry-arch/",
+   "use": "scenery",
+   "state": "built, browser-checked; review pending",
+   "script": "props_k",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "928ccf1b51",
+   "placement": [
+    0.95,
+    2.07,
+    0.2
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "belfry-arch.bin",
+    "color": "belfry-arch-color.webp",
+    "normal": "belfry-arch-normal.webp",
+    "roughness": "belfry-arch-roughness.webp"
+   },
+   "triangles": 748,
+   "parts": []
+  },
+  "bell-rope": {
+   "source": "ClaudeTextures/bell-rope/",
+   "use": "scenery",
+   "state": "built, browser-checked; review pending",
+   "script": "props_k",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "7d1a33bf81",
+   "placement": [
+    1,
+    1.618,
+    0.13
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "bell-rope.bin",
+    "color": "bell-rope-color.webp",
+    "normal": "bell-rope-normal.webp",
+    "roughness": "bell-rope-roughness.webp"
+   },
+   "triangles": 184,
+   "parts": [
+    "beam",
+    "rope"
+   ]
+  },
   "boulder": {
    "source": "ClaudeTextures/boulder/",
    "use": "cave prop and collapse rubble",
@@ -849,6 +902,34 @@
     "wheel"
    ]
   },
+  "hanging-metal": {
+   "source": "ClaudeTextures/hanging-metal/",
+   "use": "scenery",
+   "state": "built, browser-checked; review pending",
+   "script": "props_k",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "adeda9c29d",
+   "placement": [
+    0.262,
+    0.66,
+    0.247
+   ],
+   "glowing": false,
+   "fixedAt": 1,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "hanging-metal.bin",
+    "color": "hanging-metal-color.webp",
+    "normal": "hanging-metal-normal.webp",
+    "roughness": "hanging-metal-roughness.webp"
+   },
+   "triangles": 406,
+   "parts": [
+    "hook",
+    "load"
+   ]
+  },
   "hunter": {
    "source": "ClaudeTextures/hunter/",
    "use": "the Hunter",
@@ -954,6 +1035,31 @@
     "roughness": "key-bronze-roughness.webp"
    },
    "triangles": 772,
+   "parts": []
+  },
+  "ladder-caged": {
+   "source": "ClaudeTextures/ladder-caged/",
+   "use": "scenery",
+   "state": "built, browser-checked; review pending",
+   "script": "props_k",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "06cdd6dd79",
+   "placement": [
+    0.46,
+    1,
+    0.526
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "ladder-caged.bin",
+    "color": "ladder-caged-color.webp",
+    "normal": "ladder-caged-normal.webp",
+    "roughness": "ladder-caged-roughness.webp"
+   },
+   "triangles": 312,
    "parts": []
   },
   "ladder-iron": {
@@ -1865,6 +1971,56 @@
     "gate"
    ]
   },
+  "spiral-handrail": {
+   "source": "ClaudeTextures/spiral-handrail/",
+   "use": "scenery",
+   "state": "built, browser-checked; review pending",
+   "script": "props_k",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "a9920852e5",
+   "placement": [
+    0.105,
+    0.212,
+    0.248
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "spiral-handrail.bin",
+    "color": "spiral-handrail-color.webp",
+    "normal": "spiral-handrail-normal.webp",
+    "roughness": "spiral-handrail-roughness.webp"
+   },
+   "triangles": 104,
+   "parts": []
+  },
+  "spiral-step": {
+   "source": "ClaudeTextures/spiral-step/",
+   "use": "scenery",
+   "state": "built, browser-checked; review pending",
+   "script": "props_k",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "867a2a7ec5",
+   "placement": [
+    0.6,
+    0.19,
+    0.372
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "spiral-step.bin",
+    "color": "spiral-step-color.webp",
+    "normal": "spiral-step-normal.webp",
+    "roughness": "spiral-step-roughness.webp"
+   },
+   "triangles": 56,
+   "parts": []
+  },
   "stone-arch": {
    "source": "ClaudeTextures/stone-arch/",
    "use": "scenery",
@@ -1963,6 +2119,60 @@
     "roughness": "tomb-roughness.webp"
    },
    "triangles": 348,
+   "parts": []
+  },
+  "tower-bell": {
+   "source": "ClaudeTextures/tower-bell/",
+   "use": "scenery",
+   "state": "built, browser-checked; review pending",
+   "script": "props_k",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "0a400f44ed",
+   "placement": [
+    0.87,
+    0.685,
+    0.54
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "tower-bell.bin",
+    "color": "tower-bell-color.webp",
+    "normal": "tower-bell-normal.webp",
+    "roughness": "tower-bell-roughness.webp"
+   },
+   "triangles": 414,
+   "parts": [
+    "bell",
+    "clapper"
+   ]
+  },
+  "tower-wall": {
+   "source": "ClaudeTextures/tower-wall/",
+   "use": "scenery",
+   "state": "built, two rounds, browser-checked; review pending",
+   "script": "walls_c",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "6fceb94681",
+   "placement": [
+    0.997,
+    2.12,
+    0.075,
+    1.5707963267948966
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "tower-wall.bin",
+    "color": "tower-wall-color.webp",
+    "normal": "tower-wall-normal.webp",
+    "roughness": "tower-wall-roughness.webp"
+   },
+   "triangles": 1762,
    "parts": []
   },
   "trap-plate": {

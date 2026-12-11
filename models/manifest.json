@@ -1,0 +1,1683 @@
+{
+ "generated": "tools/sync-assets.mjs",
+ "version": "a8466bc8a7",
+ "models": {
+  "boulder": {
+   "source": "ClaudeTextures/boulder/",
+   "use": "cave prop and collapse rubble",
+   "state": "second review fixes applied, browser-checked",
+   "script": "props_d",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "0c56370212",
+   "placement": [
+    0.72,
+    0.44,
+    0.62
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "boulder.bin",
+    "color": "boulder-color.webp",
+    "normal": "boulder-normal.webp",
+    "roughness": "boulder-roughness.webp"
+   },
+   "triangles": 2576,
+   "parts": []
+  },
+  "castle-bottle": {
+   "source": "ClaudeTextures/castle-bottle/",
+   "use": "table item",
+   "state": "reviewed, fixed",
+   "script": "props_b",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "28cf44edcb",
+   "placement": [
+    0.085,
+    0.24,
+    0.085
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "castle-bottle.bin",
+    "color": "castle-bottle-color.webp",
+    "normal": "castle-bottle-normal.webp",
+    "roughness": "castle-bottle-roughness.webp"
+   },
+   "triangles": 388,
+   "parts": []
+  },
+  "castle-candle": {
+   "source": "ClaudeTextures/castle-candle/",
+   "use": "table item",
+   "state": "reviewed, fixed",
+   "script": "props_b",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "2d6a76faba",
+   "placement": [
+    0.075,
+    0.25,
+    0.075
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "castle-candle.bin",
+    "color": "castle-candle-color.webp",
+    "normal": "castle-candle-normal.webp",
+    "roughness": "castle-candle-roughness.webp"
+   },
+   "triangles": 424,
+   "parts": []
+  },
+  "castle-chair": {
+   "source": "ClaudeTextures/castle-chair/",
+   "use": "chairs drawn up to tables",
+   "state": "reviewed, fixed",
+   "script": "props_c",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "37880d8fd4",
+   "placement": [
+    0.49,
+    0.94,
+    0.49
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "castle-chair.bin",
+    "color": "castle-chair-color.webp",
+    "normal": "castle-chair-normal.webp",
+    "roughness": "castle-chair-roughness.webp"
+   },
+   "triangles": 880,
+   "parts": []
+  },
+  "castle-table": {
+   "source": "ClaudeTextures/castle-table/",
+   "use": "room centrepiece (castle)",
+   "state": "reviewed, fixed",
+   "script": "props_c",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "c1f060ebe0",
+   "placement": [
+    0.68,
+    0.74,
+    0.57
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "castle-table.bin",
+    "color": "castle-table-color.webp",
+    "normal": "castle-table-normal.webp",
+    "roughness": "castle-table-roughness.webp"
+   },
+   "triangles": 616,
+   "parts": []
+  },
+  "crypt-barrel": {
+   "source": "ClaudeTextures/crypt-barrel/",
+   "use": "alcove and room prop",
+   "state": "approved by the user",
+   "script": "props_a",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "0f4829704d",
+   "placement": [
+    0.58,
+    0.82,
+    0.58
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "crypt-barrel.bin",
+    "color": "crypt-barrel-color.webp",
+    "normal": "crypt-barrel-normal.webp",
+    "roughness": "crypt-barrel-roughness.webp"
+   },
+   "triangles": 1940,
+   "parts": []
+  },
+  "crypt-basket": {
+   "source": "ClaudeTextures/crypt-basket/",
+   "use": "room prop",
+   "state": "reviewed, rebuilt with a real over-under weave",
+   "script": "props_c",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "cdf34695e4",
+   "placement": [
+    0.44,
+    0.38,
+    0.46
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "crypt-basket.bin",
+    "color": "crypt-basket-color.webp",
+    "normal": "crypt-basket-normal.webp",
+    "roughness": "crypt-basket-roughness.webp"
+   },
+   "triangles": 872,
+   "parts": []
+  },
+  "crypt-bonfire": {
+   "source": "ClaudeTextures/crypt-bonfire/",
+   "use": "fire pit prop",
+   "state": "second review fixes applied, browser-checked",
+   "script": "props_d",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "d0ae31732e",
+   "placement": [
+    0.58,
+    0.43,
+    0.58
+   ],
+   "glowing": true,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "crypt-bonfire.bin",
+    "color": "crypt-bonfire-color.webp",
+    "normal": "crypt-bonfire-normal.webp",
+    "roughness": "crypt-bonfire-roughness.webp",
+    "emissive": "crypt-bonfire-emissive.webp"
+   },
+   "triangles": 1128,
+   "parts": []
+  },
+  "crypt-floor": {
+   "source": "ClaudeTextures/crypt-floor/",
+   "use": "crypt floor tiles",
+   "state": "reviewed, fixed (coursed flags, seamless edges measured)",
+   "script": "walls",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "a89f16ff08",
+   "placement": [
+    0.997,
+    0.045,
+    0.997
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "crypt-floor.bin",
+    "color": "crypt-floor-color.webp",
+    "normal": "crypt-floor-normal.webp",
+    "roughness": "crypt-floor-roughness.webp"
+   },
+   "triangles": 1154,
+   "parts": []
+  },
+  "crypt-table": {
+   "source": "ClaudeTextures/crypt-table/",
+   "use": "room centrepiece (crypt)",
+   "state": "reviewed, fixed",
+   "script": "props_c",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "eaf75ec2ba",
+   "placement": [
+    0.62,
+    0.68,
+    0.55
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "crypt-table.bin",
+    "color": "crypt-table-color.webp",
+    "normal": "crypt-table-normal.webp",
+    "roughness": "crypt-table-roughness.webp"
+   },
+   "triangles": 484,
+   "parts": []
+  },
+  "crypt-torch": {
+   "source": "ClaudeTextures/crypt-torch/",
+   "use": "held torch and wall torches",
+   "state": "approved; ember map and lighting / putting-out mode added",
+   "script": "props_a",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "effb315e38",
+   "placement": [
+    0.16,
+    0.4,
+    0.13
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": true,
+   "files": {
+    "mesh": "crypt-torch.bin",
+    "color": "crypt-torch-color.webp",
+    "normal": "crypt-torch-normal.webp",
+    "roughness": "crypt-torch-roughness.webp",
+    "emissive": "crypt-torch-emissive.webp"
+   },
+   "triangles": 1302,
+   "parts": []
+  },
+  "crypt-vase": {
+   "source": "ClaudeTextures/crypt-vase/",
+   "use": "room prop",
+   "state": "reviewed, fixed",
+   "script": "props_b",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "07ab15c95f",
+   "placement": [
+    0.3,
+    0.54,
+    0.3
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "crypt-vase.bin",
+    "color": "crypt-vase-color.webp",
+    "normal": "crypt-vase-normal.webp",
+    "roughness": "crypt-vase-roughness.webp"
+   },
+   "triangles": 932,
+   "parts": []
+  },
+  "crypt-wall": {
+   "source": "ClaudeTextures/crypt-wall/",
+   "use": "dungeon and catacomb wall panels",
+   "state": "approved by the user",
+   "script": "walls",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "1f078b81ee",
+   "placement": [
+    0.997,
+    2.12,
+    0.075,
+    1.5707963267948966
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "crypt-wall.bin",
+    "color": "crypt-wall-color.webp",
+    "normal": "crypt-wall-normal.webp",
+    "roughness": "crypt-wall-roughness.webp"
+   },
+   "triangles": 1762,
+   "parts": []
+  },
+  "crypt-wardrobe": {
+   "source": "ClaudeTextures/crypt-wardrobe/",
+   "use": "hiding place (crypt floors)",
+   "state": "reviewed, fixed; door parts",
+   "script": "props_c",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "8fa95bf070",
+   "placement": [
+    0.86,
+    1.94,
+    0.5,
+    1.5707963267948966
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "crypt-wardrobe.bin",
+    "color": "crypt-wardrobe-color.webp",
+    "normal": "crypt-wardrobe-normal.webp",
+    "roughness": "crypt-wardrobe-roughness.webp"
+   },
+   "triangles": 820,
+   "parts": [
+    "body",
+    "door-l",
+    "door-r"
+   ]
+  },
+  "door-wedge": {
+   "source": "ClaudeTextures/door-wedge/",
+   "use": "scenery",
+   "state": "built, browser-checked; review pending",
+   "script": "props_g",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "5da267fb36",
+   "placement": [
+    0.17,
+    0.045,
+    0.055
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": true,
+   "wallMount": false,
+   "files": {
+    "mesh": "door-wedge.bin",
+    "color": "door-wedge-color.webp",
+    "normal": "door-wedge-normal.webp",
+    "roughness": "door-wedge-roughness.webp"
+   },
+   "triangles": 12,
+   "parts": []
+  },
+  "door-wedge-snapped": {
+   "source": "ClaudeTextures/door-wedge-snapped/",
+   "use": "scenery",
+   "state": "built, browser-checked; review pending",
+   "script": "props_g",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "6ea1ef5ef9",
+   "placement": [
+    0.209,
+    0.045,
+    0.16
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "door-wedge-snapped.bin",
+    "color": "door-wedge-snapped-color.webp",
+    "normal": "door-wedge-snapped-normal.webp",
+    "roughness": "door-wedge-snapped-roughness.webp"
+   },
+   "triangles": 24,
+   "parts": []
+  },
+  "door-wood": {
+   "source": "ClaudeTextures/door-wood/",
+   "use": "scenery",
+   "state": "built, browser-checked; review pending",
+   "script": "props_h",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "5606e7ecf6",
+   "placement": [
+    0.93,
+    2.07,
+    0.15
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "door-wood.bin",
+    "color": "door-wood-color.webp",
+    "normal": "door-wood-normal.webp",
+    "roughness": "door-wood-roughness.webp"
+   },
+   "triangles": 576,
+   "parts": [
+    "frame",
+    "leaf"
+   ]
+  },
+  "floor": {
+   "source": "ClaudeTextures/floor/",
+   "use": "castle floor tiles",
+   "state": "reviewed, fixed (coursed flags, seamless edges measured)",
+   "script": "walls",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "aa136942df",
+   "placement": [
+    0.997,
+    0.045,
+    0.997
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "floor.bin",
+    "color": "floor-color.webp",
+    "normal": "floor-normal.webp",
+    "roughness": "floor-roughness.webp"
+   },
+   "triangles": 1154,
+   "parts": []
+  },
+  "gate-chain": {
+   "source": "ClaudeTextures/gate-chain/",
+   "use": "scenery",
+   "state": "built, browser-checked; review pending",
+   "script": "props_h",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "1f8da37b3d",
+   "placement": [
+    0.05,
+    0.533,
+    0.05
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "gate-chain.bin",
+    "color": "gate-chain-color.webp",
+    "normal": "gate-chain-normal.webp",
+    "roughness": "gate-chain-roughness.webp"
+   },
+   "triangles": 396,
+   "parts": []
+  },
+  "gate-lever": {
+   "source": "ClaudeTextures/gate-lever/",
+   "use": "scenery",
+   "state": "built, browser-checked; review pending",
+   "script": "props_h",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "69f0efe29b",
+   "placement": [
+    0.366,
+    0.437,
+    0.09
+   ],
+   "glowing": false,
+   "fixedAt": 0.95,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "gate-lever.bin",
+    "color": "gate-lever-color.webp",
+    "normal": "gate-lever-normal.webp",
+    "roughness": "gate-lever-roughness.webp"
+   },
+   "triangles": 172,
+   "parts": [
+    "mount",
+    "lever"
+   ]
+  },
+  "gate-pulley": {
+   "source": "ClaudeTextures/gate-pulley/",
+   "use": "scenery",
+   "state": "built, browser-checked; review pending",
+   "script": "props_h",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "b54a2f3bc6",
+   "placement": [
+    0.224,
+    0.279,
+    0.1
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "gate-pulley.bin",
+    "color": "gate-pulley-color.webp",
+    "normal": "gate-pulley-normal.webp",
+    "roughness": "gate-pulley-roughness.webp"
+   },
+   "triangles": 252,
+   "parts": [
+    "cheek",
+    "wheel"
+   ]
+  },
+  "hunter": {
+   "source": "ClaudeTextures/hunter/",
+   "use": "the Hunter",
+   "state": "detail and colour passes done at the user's request; verdict pending",
+   "script": "monsters",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "9f7531b01f",
+   "placement": [
+    0.97,
+    1.9,
+    0.75
+   ],
+   "glowing": true,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "hunter.bin",
+    "color": "hunter-color.webp",
+    "normal": "hunter-normal.webp",
+    "roughness": "hunter-roughness.webp",
+    "emissive": "hunter-emissive.webp"
+   },
+   "triangles": 18086,
+   "parts": [
+    "body",
+    "arm-l",
+    "arm-r",
+    "leg-l",
+    "leg-r"
+   ]
+  },
+  "key": {
+   "source": "ClaudeTextures/key/",
+   "use": "gold escape key",
+   "state": "second review fixes applied, browser-checked",
+   "script": "props_e",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "09a7d1b241",
+   "placement": [
+    0.26,
+    0.26,
+    0.26
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": true,
+   "wallMount": false,
+   "files": {
+    "mesh": "key.bin",
+    "color": "key-color.webp",
+    "normal": "key-normal.webp",
+    "roughness": "key-roughness.webp"
+   },
+   "triangles": 772,
+   "parts": []
+  },
+  "key-bronze": {
+   "source": "ClaudeTextures/key-bronze/",
+   "use": "scenery",
+   "state": "built, browser-checked; review pending",
+   "script": "props_g",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "83ed5cc15f",
+   "placement": [
+    0.274,
+    0.093,
+    0.029
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": true,
+   "wallMount": false,
+   "files": {
+    "mesh": "key-bronze.bin",
+    "color": "key-bronze-color.webp",
+    "normal": "key-bronze-normal.webp",
+    "roughness": "key-bronze-roughness.webp"
+   },
+   "triangles": 772,
+   "parts": []
+  },
+  "ladder-iron": {
+   "source": "ClaudeTextures/ladder-iron/",
+   "use": "scenery",
+   "state": "built, browser-checked; review pending",
+   "script": "props_g",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "be3e6db799",
+   "placement": [
+    0.44,
+    1,
+    0.153
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "ladder-iron.bin",
+    "color": "ladder-iron-color.webp",
+    "normal": "ladder-iron-normal.webp",
+    "roughness": "ladder-iron-roughness.webp"
+   },
+   "triangles": 152,
+   "parts": []
+  },
+  "ladder-wood": {
+   "source": "ClaudeTextures/ladder-wood/",
+   "use": "scenery",
+   "state": "built, browser-checked; review pending",
+   "script": "props_g",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "a602519f8e",
+   "placement": [
+    0.47,
+    1,
+    0.032
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "ladder-wood.bin",
+    "color": "ladder-wood-color.webp",
+    "normal": "ladder-wood-normal.webp",
+    "roughness": "ladder-wood-roughness.webp"
+   },
+   "triangles": 168,
+   "parts": []
+  },
+  "lantern": {
+   "source": "ClaudeTextures/lantern/",
+   "use": "scenery",
+   "state": "built, browser-checked; review pending",
+   "script": "props_g",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "f3ac6bb83a",
+   "placement": [
+    0.152,
+    0.331,
+    0.12
+   ],
+   "glowing": true,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "lantern.bin",
+    "color": "lantern-color.webp",
+    "normal": "lantern-normal.webp",
+    "roughness": "lantern-roughness.webp",
+    "emissive": "lantern-emissive.webp"
+   },
+   "triangles": 648,
+   "parts": [
+    "body",
+    "bail"
+   ]
+  },
+  "lurker": {
+   "source": "ClaudeTextures/lurker/",
+   "use": "the Lurker",
+   "state": "same, with a stained sack over the head instead of a skull (pending)",
+   "script": "monsters",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "3ccf0ed967",
+   "placement": [
+    0.98,
+    1.97,
+    0.78
+   ],
+   "glowing": true,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "lurker.bin",
+    "color": "lurker-color.webp",
+    "normal": "lurker-normal.webp",
+    "roughness": "lurker-roughness.webp",
+    "emissive": "lurker-emissive.webp"
+   },
+   "triangles": 19110,
+   "parts": [
+    "body",
+    "arm-l",
+    "arm-r",
+    "leg-l",
+    "leg-r"
+   ]
+  },
+  "map-fragment": {
+   "source": "ClaudeTextures/map-fragment/",
+   "use": "scenery",
+   "state": "built, browser-checked; review pending",
+   "script": "props_g",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "210f7a549b",
+   "placement": [
+    0.19,
+    0.145,
+    0.06
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": true,
+   "wallMount": false,
+   "files": {
+    "mesh": "map-fragment.bin",
+    "color": "map-fragment-color.webp",
+    "normal": "map-fragment-normal.webp",
+    "roughness": "map-fragment-roughness.webp"
+   },
+   "triangles": 96,
+   "parts": []
+  },
+  "noise-decoy": {
+   "source": "ClaudeTextures/noise-decoy/",
+   "use": "scenery",
+   "state": "built, browser-checked; review pending",
+   "script": "props_g",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "bfd2b1b57c",
+   "placement": [
+    0.115,
+    0.112,
+    0.09
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": true,
+   "wallMount": false,
+   "files": {
+    "mesh": "noise-decoy.bin",
+    "color": "noise-decoy-color.webp",
+    "normal": "noise-decoy-normal.webp",
+    "roughness": "noise-decoy-roughness.webp"
+   },
+   "triangles": 244,
+   "parts": [
+    "body",
+    "key"
+   ]
+  },
+  "oil-flask": {
+   "source": "ClaudeTextures/oil-flask/",
+   "use": "scenery",
+   "state": "built, browser-checked; review pending",
+   "script": "props_g",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "38688eba7a",
+   "placement": [
+    0.1,
+    0.158,
+    0.063
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": true,
+   "wallMount": false,
+   "files": {
+    "mesh": "oil-flask.bin",
+    "color": "oil-flask-color.webp",
+    "normal": "oil-flask-normal.webp",
+    "roughness": "oil-flask-roughness.webp"
+   },
+   "triangles": 224,
+   "parts": []
+  },
+  "portcullis": {
+   "source": "ClaudeTextures/portcullis/",
+   "use": "scenery",
+   "state": "built, browser-checked; review pending",
+   "script": "props_h",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "7c856bc034",
+   "placement": [
+    0.93,
+    2.07,
+    0.15
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "portcullis.bin",
+    "color": "portcullis-color.webp",
+    "normal": "portcullis-normal.webp",
+    "roughness": "portcullis-roughness.webp"
+   },
+   "triangles": 616,
+   "parts": [
+    "frame",
+    "gate"
+   ]
+  },
+  "potion-invisible": {
+   "source": "ClaudeTextures/potion-invisible/",
+   "use": "invisibility potion pickup",
+   "state": "reviewed, fixed; emissive maps",
+   "script": "props_b",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "92514f5207",
+   "placement": [
+    0.15,
+    0.27,
+    0.15
+   ],
+   "glowing": true,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "potion-invisible.bin",
+    "color": "potion-invisible-color.webp",
+    "normal": "potion-invisible-normal.webp",
+    "roughness": "potion-invisible-roughness.webp",
+    "emissive": "potion-invisible-emissive.webp"
+   },
+   "triangles": 476,
+   "parts": []
+  },
+  "potion-speed": {
+   "source": "ClaudeTextures/potion-speed/",
+   "use": "speed potion pickup",
+   "state": "reviewed, fixed; emissive maps",
+   "script": "props_b",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "5beb857f59",
+   "placement": [
+    0.15,
+    0.28,
+    0.15
+   ],
+   "glowing": true,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "potion-speed.bin",
+    "color": "potion-speed-color.webp",
+    "normal": "potion-speed-normal.webp",
+    "roughness": "potion-speed-roughness.webp",
+    "emissive": "potion-speed-emissive.webp"
+   },
+   "triangles": 508,
+   "parts": []
+  },
+  "real-barrel": {
+   "source": "ClaudeTextures/real-barrel/",
+   "use": "alcove and room prop",
+   "state": "reviewed, fixed (dark bark hoops, darker staves)",
+   "script": "props_a",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "7a97607106",
+   "placement": [
+    0.59,
+    0.86,
+    0.59
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "real-barrel.bin",
+    "color": "real-barrel-color.webp",
+    "normal": "real-barrel-normal.webp",
+    "roughness": "real-barrel-roughness.webp"
+   },
+   "triangles": 1940,
+   "parts": []
+  },
+  "service-breaker": {
+   "source": "ClaudeTextures/service-breaker/",
+   "use": "Service Wing breaker",
+   "state": "reviewed, passed, polish applied",
+   "script": "props_e",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "527cf1f17a",
+   "placement": [
+    0.35,
+    0.42,
+    0.2
+   ],
+   "glowing": false,
+   "fixedAt": 1.14,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "service-breaker.bin",
+    "color": "service-breaker-color.webp",
+    "normal": "service-breaker-normal.webp",
+    "roughness": "service-breaker-roughness.webp"
+   },
+   "triangles": 404,
+   "parts": [
+    "body",
+    "lever"
+   ]
+  },
+  "service-camera": {
+   "source": "ClaudeTextures/service-camera/",
+   "use": "security camera",
+   "state": "built, browser-checked; review pending",
+   "script": "props_f",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "9743ec61de",
+   "placement": [
+    0.262,
+    0.231,
+    0.146
+   ],
+   "glowing": false,
+   "fixedAt": 1.78,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "service-camera.bin",
+    "color": "service-camera-color.webp",
+    "normal": "service-camera-normal.webp",
+    "roughness": "service-camera-roughness.webp"
+   },
+   "triangles": 212,
+   "parts": [
+    "bracket",
+    "head"
+   ]
+  },
+  "service-concrete": {
+   "source": "ClaudeTextures/service-concrete/",
+   "use": "Service Wing walls",
+   "state": "built, two rounds, browser-checked; review pending",
+   "script": "walls_b",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "011be5ae58",
+   "placement": [
+    0.997,
+    2.12,
+    0.075,
+    1.5707963267948966
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "service-concrete.bin",
+    "color": "service-concrete-color.webp",
+    "normal": "service-concrete-normal.webp",
+    "roughness": "service-concrete-roughness.webp"
+   },
+   "triangles": 1762,
+   "parts": []
+  },
+  "service-door": {
+   "source": "ClaudeTextures/service-door/",
+   "use": "industrial door",
+   "state": "reviewed, passed, polish applied",
+   "script": "props_e",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "ece476e8ef",
+   "placement": [
+    0.93,
+    2.07,
+    0.15
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "service-door.bin",
+    "color": "service-door-color.webp",
+    "normal": "service-door-normal.webp",
+    "roughness": "service-door-roughness.webp"
+   },
+   "triangles": 752,
+   "parts": [
+    "frame",
+    "leaf"
+   ]
+  },
+  "service-fuse": {
+   "source": "ClaudeTextures/service-fuse/",
+   "use": "fuse pickup",
+   "state": "built, browser-checked; review pending",
+   "script": "props_f",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "e89e7013c1",
+   "placement": [
+    0.036,
+    0.172,
+    0.034
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "service-fuse.bin",
+    "color": "service-fuse-color.webp",
+    "normal": "service-fuse-normal.webp",
+    "roughness": "service-fuse-roughness.webp"
+   },
+   "triangles": 196,
+   "parts": []
+  },
+  "service-key": {
+   "source": "ClaudeTextures/service-key/",
+   "use": "Service Wing key",
+   "state": "second review fixes applied, browser-checked",
+   "script": "props_e",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "f8c2423f2d",
+   "placement": [
+    0.23,
+    0.24,
+    0.2
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": true,
+   "wallMount": false,
+   "files": {
+    "mesh": "service-key.bin",
+    "color": "service-key-color.webp",
+    "normal": "service-key-normal.webp",
+    "roughness": "service-key-roughness.webp"
+   },
+   "triangles": 604,
+   "parts": []
+  },
+  "service-lamp": {
+   "source": "ClaudeTextures/service-lamp/",
+   "use": "ceiling lamp",
+   "state": "built, browser-checked; review pending",
+   "script": "props_f",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "9371c0b656",
+   "placement": [
+    0.58,
+    0.068,
+    0.22
+   ],
+   "glowing": true,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "service-lamp.bin",
+    "color": "service-lamp-color.webp",
+    "normal": "service-lamp-normal.webp",
+    "roughness": "service-lamp-roughness.webp",
+    "emissive": "service-lamp-emissive.webp"
+   },
+   "triangles": 108,
+   "parts": []
+  },
+  "service-locker": {
+   "source": "ClaudeTextures/service-locker/",
+   "use": "hiding locker (Service Wing, Foundry)",
+   "state": "reviewed, passed, polish applied",
+   "script": "props_e",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "a24fb4e514",
+   "placement": [
+    0.89,
+    1.96,
+    0.5
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "service-locker.bin",
+    "color": "service-locker-color.webp",
+    "normal": "service-locker-normal.webp",
+    "roughness": "service-locker-roughness.webp"
+   },
+   "triangles": 388,
+   "parts": [
+    "body",
+    "door-l",
+    "door-r"
+   ]
+  },
+  "service-pipe": {
+   "source": "ClaudeTextures/service-pipe/",
+   "use": "wall pipe run",
+   "state": "built, browser-checked; review pending",
+   "script": "props_f",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "d57767fa46",
+   "placement": [
+    0.997,
+    0.13,
+    0.123
+   ],
+   "glowing": false,
+   "fixedAt": 1.82,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "service-pipe.bin",
+    "color": "service-pipe-color.webp",
+    "normal": "service-pipe-normal.webp",
+    "roughness": "service-pipe-roughness.webp"
+   },
+   "triangles": 200,
+   "parts": []
+  },
+  "service-pipe-bracket": {
+   "source": "ClaudeTextures/service-pipe-bracket/",
+   "use": "pipe bracket",
+   "state": "built, browser-checked; review pending",
+   "script": "props_f",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "042a2d0e30",
+   "placement": [
+    0.075,
+    0.122,
+    0.105
+   ],
+   "glowing": false,
+   "fixedAt": 1.8,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "service-pipe-bracket.bin",
+    "color": "service-pipe-bracket-color.webp",
+    "normal": "service-pipe-bracket-normal.webp",
+    "roughness": "service-pipe-bracket-roughness.webp"
+   },
+   "triangles": 196,
+   "parts": []
+  },
+  "service-pipe-elbow": {
+   "source": "ClaudeTextures/service-pipe-elbow/",
+   "use": "pipe elbow",
+   "state": "built, browser-checked; review pending",
+   "script": "props_f",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "387b262af6",
+   "placement": [
+    0.22,
+    0.22,
+    0.114
+   ],
+   "glowing": false,
+   "fixedAt": 1.7,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "service-pipe-elbow.bin",
+    "color": "service-pipe-elbow-color.webp",
+    "normal": "service-pipe-elbow-normal.webp",
+    "roughness": "service-pipe-elbow-roughness.webp"
+   },
+   "triangles": 260,
+   "parts": []
+  },
+  "service-shutter": {
+   "source": "ClaudeTextures/service-shutter/",
+   "use": "noisy shutter shortcut",
+   "state": "built, browser-checked; review pending",
+   "script": "props_f",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "ba2fc9afb3",
+   "placement": [
+    0.93,
+    2.07,
+    0.15
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "service-shutter.bin",
+    "color": "service-shutter-color.webp",
+    "normal": "service-shutter-normal.webp",
+    "roughness": "service-shutter-roughness.webp"
+   },
+   "triangles": 244,
+   "parts": [
+    "frame",
+    "curtain"
+   ]
+  },
+  "service-shutter-box": {
+   "source": "ClaudeTextures/service-shutter-box/",
+   "use": "shutter control box",
+   "state": "built, browser-checked; review pending",
+   "script": "props_f",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "4fa3217da0",
+   "placement": [
+    0.18,
+    0.285,
+    0.12
+   ],
+   "glowing": true,
+   "fixedAt": 1.1,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "service-shutter-box.bin",
+    "color": "service-shutter-box-color.webp",
+    "normal": "service-shutter-box-normal.webp",
+    "roughness": "service-shutter-box-roughness.webp",
+    "emissive": "service-shutter-box-emissive.webp"
+   },
+   "triangles": 208,
+   "parts": [
+    "body",
+    "lamp",
+    "button-up",
+    "button-down"
+   ]
+  },
+  "service-sign": {
+   "source": "ClaudeTextures/service-sign/",
+   "use": "wall sign",
+   "state": "built, browser-checked; review pending",
+   "script": "props_f",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "186d9af160",
+   "placement": [
+    0.56,
+    0.164,
+    0.004
+   ],
+   "glowing": false,
+   "fixedAt": 1.62,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "service-sign.bin",
+    "color": "service-sign-color.webp",
+    "normal": "service-sign-normal.webp",
+    "roughness": "service-sign-roughness.webp"
+   },
+   "triangles": 12,
+   "parts": []
+  },
+  "service-terminal": {
+   "source": "ClaudeTextures/service-terminal/",
+   "use": "camera terminal",
+   "state": "built, browser-checked; review pending",
+   "script": "props_f",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "fb749ff197",
+   "placement": [
+    0.44,
+    0.581,
+    0.274
+   ],
+   "glowing": true,
+   "fixedAt": 0.82,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "service-terminal.bin",
+    "color": "service-terminal-color.webp",
+    "normal": "service-terminal-normal.webp",
+    "roughness": "service-terminal-roughness.webp",
+    "emissive": "service-terminal-emissive.webp"
+   },
+   "triangles": 178,
+   "parts": [
+    "body",
+    "screen"
+   ]
+  },
+  "service-tile": {
+   "source": "ClaudeTextures/service-tile/",
+   "use": "Service Wing floor",
+   "state": "built, two rounds, browser-checked; review pending",
+   "script": "walls_b",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "d93a5b66c3",
+   "placement": [
+    0.997,
+    0.045,
+    0.997
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "service-tile.bin",
+    "color": "service-tile-color.webp",
+    "normal": "service-tile-normal.webp",
+    "roughness": "service-tile-roughness.webp"
+   },
+   "triangles": 1154,
+   "parts": []
+  },
+  "service-vent": {
+   "source": "ClaudeTextures/service-vent/",
+   "use": "wall vent",
+   "state": "built, browser-checked; review pending",
+   "script": "props_f",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "8ce6bf842c",
+   "placement": [
+    0.5,
+    0.3,
+    0.13
+   ],
+   "glowing": false,
+   "fixedAt": 1.55,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "service-vent.bin",
+    "color": "service-vent-color.webp",
+    "normal": "service-vent-normal.webp",
+    "roughness": "service-vent-roughness.webp"
+   },
+   "triangles": 104,
+   "parts": []
+  },
+  "skeleton": {
+   "source": "ClaudeTextures/skeleton/",
+   "use": "floor decoration",
+   "state": "second review fixes applied, browser-checked",
+   "script": "props_d",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "e217d99975",
+   "placement": [
+    0.76,
+    0.25,
+    0.74
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "skeleton.bin",
+    "color": "skeleton-color.webp",
+    "normal": "skeleton-normal.webp",
+    "roughness": "skeleton-roughness.webp"
+   },
+   "triangles": 4378,
+   "parts": []
+  },
+  "stone-arch": {
+   "source": "ClaudeTextures/stone-arch/",
+   "use": "scenery",
+   "state": "built, browser-checked; review pending",
+   "script": "props_h",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "a2e08f8a85",
+   "placement": [
+    0.95,
+    2.07,
+    0.2
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "stone-arch.bin",
+    "color": "stone-arch-color.webp",
+    "normal": "stone-arch-normal.webp",
+    "roughness": "stone-arch-roughness.webp"
+   },
+   "triangles": 748,
+   "parts": []
+  },
+  "stone-throw": {
+   "source": "ClaudeTextures/stone-throw/",
+   "use": "scenery",
+   "state": "built, browser-checked; review pending",
+   "script": "props_g",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "d815fbc9bc",
+   "placement": [
+    0.095,
+    0.055,
+    0.07
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": true,
+   "wallMount": false,
+   "files": {
+    "mesh": "stone-throw.bin",
+    "color": "stone-throw-color.webp",
+    "normal": "stone-throw-normal.webp",
+    "roughness": "stone-throw-roughness.webp"
+   },
+   "triangles": 80,
+   "parts": []
+  },
+  "tomb": {
+   "source": "ClaudeTextures/tomb/",
+   "use": "room centrepiece (catacombs, crypt)",
+   "state": "second review fixes applied, browser-checked",
+   "script": "props_d",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "b376122932",
+   "placement": [
+    0.78,
+    0.53,
+    0.74
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "tomb.bin",
+    "color": "tomb-color.webp",
+    "normal": "tomb-normal.webp",
+    "roughness": "tomb-roughness.webp"
+   },
+   "triangles": 348,
+   "parts": []
+  },
+  "trap-plate": {
+   "source": "ClaudeTextures/trap-plate/",
+   "use": "scenery",
+   "state": "built, browser-checked; review pending",
+   "script": "props_g",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "185b07d2c3",
+   "placement": [
+    0.64,
+    0.053,
+    0.64
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "trap-plate.bin",
+    "color": "trap-plate-color.webp",
+    "normal": "trap-plate-normal.webp",
+    "roughness": "trap-plate-roughness.webp"
+   },
+   "triangles": 220,
+   "parts": []
+  },
+  "under-altar": {
+   "source": "ClaudeTextures/under-altar/",
+   "use": "room centrepiece (shrine, hall)",
+   "state": "second review fixes applied, browser-checked",
+   "script": "props_d",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "e27f6e35fd",
+   "placement": [
+    0.65,
+    0.84,
+    0.48
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "under-altar.bin",
+    "color": "under-altar-color.webp",
+    "normal": "under-altar-normal.webp",
+    "roughness": "under-altar-roughness.webp"
+   },
+   "triangles": 728,
+   "parts": []
+  },
+  "under-arch": {
+   "source": "ClaudeTextures/under-arch/",
+   "use": "scenery",
+   "state": "built, browser-checked; review pending",
+   "script": "props_h",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "bbd73db2bc",
+   "placement": [
+    0.95,
+    2.07,
+    0.2
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "under-arch.bin",
+    "color": "under-arch-color.webp",
+    "normal": "under-arch-normal.webp",
+    "roughness": "under-arch-roughness.webp"
+   },
+   "triangles": 748,
+   "parts": []
+  },
+  "under-box": {
+   "source": "ClaudeTextures/under-box/",
+   "use": "shrine prop",
+   "state": "reviewed, fixed",
+   "script": "props_c",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "881b92df07",
+   "placement": [
+    0.45,
+    0.36,
+    0.42
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "under-box.bin",
+    "color": "under-box-color.webp",
+    "normal": "under-box-normal.webp",
+    "roughness": "under-box-roughness.webp"
+   },
+   "triangles": 440,
+   "parts": []
+  },
+  "under-ornament": {
+   "source": "ClaudeTextures/under-ornament/",
+   "use": "shrine wall decoration",
+   "state": "reviewed, passed",
+   "script": "props_d",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "b1cf57b378",
+   "placement": [
+    0.25,
+    0.62,
+    0.08
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": true,
+   "files": {
+    "mesh": "under-ornament.bin",
+    "color": "under-ornament-color.webp",
+    "normal": "under-ornament-normal.webp",
+    "roughness": "under-ornament-roughness.webp"
+   },
+   "triangles": 128,
+   "parts": []
+  },
+  "under-pillar": {
+   "source": "ClaudeTextures/under-pillar/",
+   "use": "shrine room prop",
+   "state": "reviewed, passed",
+   "script": "props_d",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "9c84ed301e",
+   "placement": [
+    0.32,
+    2.01,
+    0.32
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "under-pillar.bin",
+    "color": "under-pillar-color.webp",
+    "normal": "under-pillar-normal.webp",
+    "roughness": "under-pillar-roughness.webp"
+   },
+   "triangles": 884,
+   "parts": []
+  },
+  "wall": {
+   "source": "ClaudeTextures/wall/",
+   "use": "castle wall panels",
+   "state": "reviewed, fixed",
+   "script": "walls",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "c4bb1bb2be",
+   "placement": [
+    0.997,
+    2.12,
+    0.075,
+    1.5707963267948966
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "wall.bin",
+    "color": "wall-color.webp",
+    "normal": "wall-normal.webp",
+    "roughness": "wall-roughness.webp"
+   },
+   "triangles": 1762,
+   "parts": []
+  },
+  "wardrobe": {
+   "source": "ClaudeTextures/wardrobe/",
+   "use": "hiding place (castle floors)",
+   "state": "reviewed, fixed; door parts",
+   "script": "props_c",
+   "license": "Owner's original work (ClaudeTextures), public",
+   "version": "a2c94d7020",
+   "placement": [
+    0.88,
+    1.96,
+    0.5,
+    1.5707963267948966
+   ],
+   "glowing": false,
+   "fixedAt": null,
+   "float": false,
+   "wallMount": false,
+   "files": {
+    "mesh": "wardrobe.bin",
+    "color": "wardrobe-color.webp",
+    "normal": "wardrobe-normal.webp",
+    "roughness": "wardrobe-roughness.webp"
+   },
+   "triangles": 1440,
+   "parts": [
+    "body",
+    "door-l",
+    "door-r"
+   ]
+  }
+ }
+}

@@ -1,0 +1,1455 @@
+{
+ "generated": "tools/sync-assets.mjs",
+ "version": "fa04ba1f41",
+ "sounds": {
+  "step_walk_stone": {
+   "kind": "steps",
+   "loop": false,
+   "purpose": "Player walking on dry stone, one-shot per step (checklist: step_walk_stone)",
+   "takes": [
+    3
+   ],
+   "version": "1fd23a3eb9",
+   "files": [
+    "step_walk_stone_t3_v1.ogg",
+    "step_walk_stone_t3_v2.ogg",
+    "step_walk_stone_t3_v3.ogg",
+    "step_walk_stone_t3_v4.ogg",
+    "step_walk_stone_t3_v5.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/step_walk_stone/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "pickup_key": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Picking up a key from the floor (checklist: pickup_bronze_key / pickup_escape_key reference)",
+   "takes": [
+    2
+   ],
+   "version": "5439af6ff4",
+   "files": [
+    "pickup_key_t2.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/pickup_key/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": "used for pickup_bronze_key"
+  },
+  "ambience_dungeon": {
+   "kind": "loop",
+   "loop": true,
+   "purpose": "Seamless stereo room-tone bed for the wet stone dungeon (checklist: ambience_cellar reference)",
+   "takes": [
+    1
+   ],
+   "version": "1eca505313",
+   "files": [
+    "ambience_dungeon_t1.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/ambience_dungeon/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": "put together all 3 (see ambience_cellar)"
+  },
+  "monster_growl": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Creature growl, mono at the creature's position (checklist: monster_wake reference)",
+   "takes": [
+    6,
+    7,
+    10,
+    12
+   ],
+   "version": "463a496b3e",
+   "files": [
+    "monster_growl_t6_v1.ogg",
+    "monster_growl_t6_v2.ogg",
+    "monster_growl_t7_v1.ogg",
+    "monster_growl_t7_v2.ogg",
+    "monster_growl_t10_v1.ogg",
+    "monster_growl_t10_v2.ogg",
+    "monster_growl_t12_v1.ogg",
+    "monster_growl_t12_v2.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/monster_growl/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": "much better (round 2)"
+  },
+  "step_sprint_stone": {
+   "kind": "steps",
+   "loop": false,
+   "purpose": "Sprint step on stone (checklist: step_sprint_stone)",
+   "takes": [
+    1
+   ],
+   "version": "595aa075b3",
+   "files": [
+    "step_sprint_stone_t1_v1.ogg",
+    "step_sprint_stone_t1_v2.ogg",
+    "step_sprint_stone_t1_v3.ogg",
+    "step_sprint_stone_t1_v4.ogg",
+    "step_sprint_stone_t1_v5.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/step_sprint_stone/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "step_sneak_stone": {
+   "kind": "steps",
+   "loop": false,
+   "purpose": "Sneak step on stone (checklist: step_sneak_stone)",
+   "takes": [
+    1
+   ],
+   "version": "cd2a162d01",
+   "files": [
+    "step_sneak_stone_t1_v1.ogg",
+    "step_sneak_stone_t1_v2.ogg",
+    "step_sneak_stone_t1_v3.ogg",
+    "step_sneak_stone_t1_v4.ogg",
+    "step_sneak_stone_t1_v5.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/step_sneak_stone/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "step_walk_damp": {
+   "kind": "steps",
+   "loop": false,
+   "purpose": "Regular step on damp (checklist: step_walk_stone, damp/steel set)",
+   "takes": [
+    1
+   ],
+   "version": "b89f4ff96e",
+   "files": [
+    "step_walk_damp_t1_v1.ogg",
+    "step_walk_damp_t1_v2.ogg",
+    "step_walk_damp_t1_v3.ogg",
+    "step_walk_damp_t1_v4.ogg",
+    "step_walk_damp_t1_v5.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/step_walk_damp/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "step_sprint_damp": {
+   "kind": "steps",
+   "loop": false,
+   "purpose": "Sprint step on damp (checklist: step_sprint_stone)",
+   "takes": [
+    3
+   ],
+   "version": "dc3c3bb051",
+   "files": [
+    "step_sprint_damp_t3_v1.ogg",
+    "step_sprint_damp_t3_v2.ogg",
+    "step_sprint_damp_t3_v3.ogg",
+    "step_sprint_damp_t3_v4.ogg",
+    "step_sprint_damp_t3_v5.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/step_sprint_damp/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "step_sneak_damp": {
+   "kind": "steps",
+   "loop": false,
+   "purpose": "Sneak step on damp (checklist: step_sneak_stone)",
+   "takes": [
+    1,
+    2,
+    3
+   ],
+   "version": "d7dc9ea154",
+   "files": [
+    "step_sneak_damp_t1_v1.ogg",
+    "step_sneak_damp_t1_v2.ogg",
+    "step_sneak_damp_t1_v3.ogg",
+    "step_sneak_damp_t1_v4.ogg",
+    "step_sneak_damp_t1_v5.ogg",
+    "step_sneak_damp_t2_v1.ogg",
+    "step_sneak_damp_t2_v2.ogg",
+    "step_sneak_damp_t2_v3.ogg",
+    "step_sneak_damp_t2_v4.ogg",
+    "step_sneak_damp_t2_v5.ogg",
+    "step_sneak_damp_t3_v1.ogg",
+    "step_sneak_damp_t3_v2.ogg",
+    "step_sneak_damp_t3_v3.ogg",
+    "step_sneak_damp_t3_v4.ogg",
+    "step_sneak_damp_t3_v5.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/step_sneak_damp/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "step_walk_steel": {
+   "kind": "steps",
+   "loop": false,
+   "purpose": "Regular step on steel (checklist: step_walk_stone, damp/steel set)",
+   "takes": [
+    3
+   ],
+   "version": "5a0ee928c2",
+   "files": [
+    "step_walk_steel_t3_v1.ogg",
+    "step_walk_steel_t3_v2.ogg",
+    "step_walk_steel_t3_v3.ogg",
+    "step_walk_steel_t3_v4.ogg",
+    "step_walk_steel_t3_v5.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/step_walk_steel/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "step_sprint_steel": {
+   "kind": "steps",
+   "loop": false,
+   "purpose": "Sprint step on steel (checklist: step_sprint_stone)",
+   "takes": [
+    1
+   ],
+   "version": "9ada159411",
+   "files": [
+    "step_sprint_steel_t1_v1.ogg",
+    "step_sprint_steel_t1_v2.ogg",
+    "step_sprint_steel_t1_v3.ogg",
+    "step_sprint_steel_t1_v4.ogg",
+    "step_sprint_steel_t1_v5.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/step_sprint_steel/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "step_sneak_steel": {
+   "kind": "steps",
+   "loop": false,
+   "purpose": "Sneak step on steel (checklist: step_sneak_stone)",
+   "takes": [
+    2
+   ],
+   "version": "a352d7d02b",
+   "files": [
+    "step_sneak_steel_t2_v1.ogg",
+    "step_sneak_steel_t2_v2.ogg",
+    "step_sneak_steel_t2_v3.ogg",
+    "step_sneak_steel_t2_v4.ogg",
+    "step_sneak_steel_t2_v5.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/step_sneak_steel/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "climb_ladder": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Climbing the ladder between floors (~0.9 s)",
+   "takes": [
+    2
+   ],
+   "version": "67f831dfec",
+   "files": [
+    "climb_ladder_t2.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/climb_ladder/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "climb_tower": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Climbing the spiral stone stairs of the Bell Tower (~1.35 s)",
+   "takes": [
+    1,
+    2
+   ],
+   "version": "a22ad09a12",
+   "files": [
+    "climb_tower_t1.ogg",
+    "climb_tower_t2.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/climb_tower/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "lantern_on": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Switch the lantern on",
+   "takes": [
+    1
+   ],
+   "version": "58d5139116",
+   "files": [
+    "lantern_on_t1.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/lantern_on/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "lantern_off": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Switch the lantern off",
+   "takes": [
+    1,
+    3
+   ],
+   "version": "3daaa9f0f2",
+   "files": [
+    "lantern_off_t1.ogg",
+    "lantern_off_t3.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/lantern_off/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "lantern_sputter": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Low oil: soft, infrequent sputter",
+   "takes": [
+    1
+   ],
+   "version": "b94e21d124",
+   "files": [
+    "lantern_sputter_t1.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/lantern_sputter/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "lantern_down": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Set the lantern down (L)",
+   "takes": [
+    3
+   ],
+   "version": "40caad4d76",
+   "files": [
+    "lantern_down_t3.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/lantern_down/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "lantern_up": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Pick the lantern back up (L)",
+   "takes": [
+    3
+   ],
+   "version": "77a84a4c91",
+   "files": [
+    "lantern_up_t3.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/lantern_up/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "stone_throw": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Release a thrown stone",
+   "takes": [
+    1
+   ],
+   "version": "3ef2876f8e",
+   "files": [
+    "stone_throw_t1.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/stone_throw/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "stone_impact": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Thrown stone lands (spatialized at the landing tile)",
+   "takes": [
+    3
+   ],
+   "version": "f7d728ea81",
+   "files": [
+    "stone_impact_t3_v1.ogg",
+    "stone_impact_t3_v2.ogg",
+    "stone_impact_t3_v3.ogg",
+    "stone_impact_t3_v4.ogg",
+    "stone_impact_t3_v5.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/stone_impact/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "decoy_start": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Wind-up decoy released",
+   "takes": [
+    1
+   ],
+   "version": "ff0016529f",
+   "files": [
+    "decoy_start_t1.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/decoy_start/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "decoy_tick": {
+   "kind": "steps",
+   "loop": false,
+   "purpose": "Decoy ticking, cut as single one-shots so the game keeps its timing",
+   "takes": [
+    1
+   ],
+   "version": "6f6b897b74",
+   "files": [
+    "decoy_tick_t1_v1.ogg",
+    "decoy_tick_t1_v2.ogg",
+    "decoy_tick_t1_v3.ogg",
+    "decoy_tick_t1_v4.ogg",
+    "decoy_tick_t1_v5.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/decoy_tick/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "decoy_stop": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Decoy winds down",
+   "takes": [
+    1
+   ],
+   "version": "4bfcf6e70e",
+   "files": [
+    "decoy_stop_t1.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/decoy_stop/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "wedge_place": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Wedge an open doorway",
+   "takes": [
+    1,
+    2,
+    3
+   ],
+   "version": "4e22d8af39",
+   "files": [
+    "wedge_place_t1.ogg",
+    "wedge_place_t2.ogg",
+    "wedge_place_t3.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/wedge_place/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "wedge_break": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "A creature forces through a wedged door",
+   "takes": [
+    1
+   ],
+   "version": "ba48d73a06",
+   "files": [
+    "wedge_break_t1.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/wedge_break/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "pickup_fuse": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Pick up the fuse",
+   "takes": [
+    3
+   ],
+   "version": "3dd535beb5",
+   "files": [
+    "pickup_fuse_t3.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/pickup_fuse/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "hunter_step": {
+   "kind": "steps",
+   "loop": false,
+   "purpose": "Hunter footstep (fast, hard, dry claw scrape)",
+   "takes": [
+    1
+   ],
+   "version": "b5334ffb0a",
+   "files": [
+    "hunter_step_t1_v1.ogg",
+    "hunter_step_t1_v2.ogg",
+    "hunter_step_t1_v3.ogg",
+    "hunter_step_t1_v4.ogg",
+    "hunter_step_t1_v5.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/hunter_step/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": "t2: this sounds like horse"
+  },
+  "lurker_step": {
+   "kind": "steps",
+   "loop": false,
+   "purpose": "Lurker footstep (slow, weighty, damp drag)",
+   "takes": [
+    1
+   ],
+   "version": "81ac9cbfd3",
+   "files": [
+    "lurker_step_t1_v1.ogg",
+    "lurker_step_t1_v2.ogg",
+    "lurker_step_t1_v3.ogg",
+    "lurker_step_t1_v4.ogg",
+    "lurker_step_t1_v5.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/lurker_step/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "monster_step_above": {
+   "kind": "derived",
+   "loop": false,
+   "purpose": "Creature walking on the floor above (Bell Tower): muffled step with a short ceiling rattle",
+   "takes": [
+    1
+   ],
+   "version": "fbb819a792",
+   "files": [
+    "monster_step_above_t1_v1.ogg",
+    "monster_step_above_t1_v2.ogg",
+    "monster_step_above_t1_v3.ogg",
+    "monster_step_above_t1_v4.ogg",
+    "monster_step_above_t1_v5.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/monster_step_above/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "monster_step_below": {
+   "kind": "derived",
+   "loop": false,
+   "purpose": "Creature walking on the floor below: softer, filtered impact",
+   "takes": [
+    1,
+    3
+   ],
+   "version": "b17798ec8b",
+   "files": [
+    "monster_step_below_t1_v1.ogg",
+    "monster_step_below_t1_v2.ogg",
+    "monster_step_below_t1_v3.ogg",
+    "monster_step_below_t1_v4.ogg",
+    "monster_step_below_t1_v5.ogg",
+    "monster_step_below_t3_v1.ogg",
+    "monster_step_below_t3_v2.ogg",
+    "monster_step_below_t3_v3.ogg",
+    "monster_step_below_t3_v4.ogg",
+    "monster_step_below_t3_v5.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/monster_step_below/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "monster_spotted": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Monster gets a clear sighting (distinct from the wake growl)",
+   "takes": [
+    1
+   ],
+   "version": "93a207ea5e",
+   "files": [
+    "monster_spotted_t1.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/monster_spotted/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "hide_enter": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Enter a hiding spot",
+   "takes": [
+    1,
+    2,
+    3
+   ],
+   "version": "975b4c7d3c",
+   "files": [
+    "hide_enter_t1.ogg",
+    "hide_enter_t2.ogg",
+    "hide_enter_t3.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/hide_enter/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "hide_exit": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Leave a hiding spot",
+   "takes": [
+    1,
+    2,
+    3
+   ],
+   "version": "b391b2dc57",
+   "files": [
+    "hide_exit_t1.ogg",
+    "hide_exit_t2.ogg",
+    "hide_exit_t3.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/hide_exit/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "locker_check": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Creature checks the locker",
+   "takes": [
+    1,
+    2,
+    3
+   ],
+   "version": "44e19a93dd",
+   "files": [
+    "locker_check_t1.ogg",
+    "locker_check_t2.ogg",
+    "locker_check_t3.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/locker_check/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "bronze_unlock": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Unlock the bronze shortcut door",
+   "takes": [
+    1,
+    2,
+    3
+   ],
+   "version": "6f64a730a6",
+   "files": [
+    "bronze_unlock_t1.ogg",
+    "bronze_unlock_t2.ogg",
+    "bronze_unlock_t3.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/bronze_unlock/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "secret_lever": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Pull the cave lever",
+   "takes": [
+    2,
+    3
+   ],
+   "version": "eb807907d3",
+   "files": [
+    "secret_lever_t2.ogg",
+    "secret_lever_t3.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/secret_lever/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "secret_passage": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Secret stone passage slides open",
+   "takes": [
+    2,
+    3
+   ],
+   "version": "710fd500fb",
+   "files": [
+    "secret_passage_t2.ogg",
+    "secret_passage_t3.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/secret_passage/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "draft_snuff": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "A draft blows the lantern out",
+   "takes": [
+    1,
+    2,
+    3
+   ],
+   "version": "c029688984",
+   "files": [
+    "draft_snuff_t1.ogg",
+    "draft_snuff_t2.ogg",
+    "draft_snuff_t3.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/draft_snuff/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "breaker_on": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Service Wing power goes on",
+   "takes": [
+    1,
+    2,
+    3
+   ],
+   "version": "19ed4e6c4a",
+   "files": [
+    "breaker_on_t1.ogg",
+    "breaker_on_t2.ogg",
+    "breaker_on_t3.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/breaker_on/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "camera_on": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Security terminal on",
+   "takes": [
+    1,
+    2,
+    3
+   ],
+   "version": "31437ee7ac",
+   "files": [
+    "camera_on_t1.ogg",
+    "camera_on_t2.ogg",
+    "camera_on_t3.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/camera_on/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "camera_switch": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Cycle the camera feed",
+   "takes": [
+    2,
+    3
+   ],
+   "version": "67d505c3d4",
+   "files": [
+    "camera_switch_t2.ogg",
+    "camera_switch_t3.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/camera_switch/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "camera_off": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Security terminal off",
+   "takes": [
+    1,
+    2
+   ],
+   "version": "04cc89aea2",
+   "files": [
+    "camera_off_t1.ogg",
+    "camera_off_t2.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/camera_off/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "pump_draining": {
+   "kind": "loop",
+   "loop": true,
+   "purpose": "Pump running during the 6 s drain (mono, loopable); motor in front of the water",
+   "takes": [
+    2
+   ],
+   "version": "ef90bb754b",
+   "files": [
+    "pump_draining_t2.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/pump_draining/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "pump_stop": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Pump winds down",
+   "takes": [
+    1
+   ],
+   "version": "93674b7dd3",
+   "files": [
+    "pump_stop_t1.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/pump_stop/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "cistern_drain": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Water level lowers",
+   "takes": [
+    1
+   ],
+   "version": "eca6a4ccd1",
+   "files": [
+    "cistern_drain_t1.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/cistern_drain/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "tower_bell": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Bell rope pulled: deep bronze strike with a natural 3-6 s decay",
+   "takes": [
+    1
+   ],
+   "version": "c8e7339fb3",
+   "files": [
+    "tower_bell_t1.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/tower_bell/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": "t1: it should be little bit deaper but quite good"
+  },
+  "tower_rope": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Bell rope strain just before the strike",
+   "takes": [
+    3
+   ],
+   "version": "52d52ee279",
+   "files": [
+    "tower_rope_t3.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/tower_rope/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "ambience_cellar": {
+   "kind": "loop",
+   "loop": true,
+   "purpose": "Cellar bed built from the three approved dungeon loops (joined end to end, or layered)",
+   "takes": [
+    2
+   ],
+   "version": "eb427c06f1",
+   "files": [
+    "ambience_cellar_t2.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/ambience_cellar/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "ambience_cave": {
+   "kind": "loop",
+   "loop": true,
+   "purpose": "Cave bed: cave air and distant drips",
+   "takes": [
+    1
+   ],
+   "version": "a71a910908",
+   "files": [
+    "ambience_cave_t1.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/ambience_cave/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "ambience_service_off": {
+   "kind": "loop",
+   "loop": true,
+   "purpose": "Service Wing, power off: concrete room tone",
+   "takes": [
+    2
+   ],
+   "version": "afde9fe4b7",
+   "files": [
+    "ambience_service_off_t2.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/ambience_service_off/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "ambience_service_on": {
+   "kind": "loop",
+   "loop": true,
+   "purpose": "Service Wing, power on: the same room tone plus electrical hum",
+   "takes": [
+    2
+   ],
+   "version": "87c6d30711",
+   "files": [
+    "ambience_service_on_t2.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/ambience_service_on/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "ambience_tower": {
+   "kind": "loop",
+   "loop": true,
+   "purpose": "Tower bed: wind and timber strain",
+   "takes": [
+    3
+   ],
+   "version": "f5e2841f2d",
+   "files": [
+    "ambience_tower_t3.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/ambience_tower/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "menu_loop": {
+   "kind": "loop",
+   "loop": true,
+   "purpose": "Main menu and pause: sparse low drone, no beat",
+   "takes": [
+    1
+   ],
+   "version": "c4bc8857dc",
+   "files": [
+    "menu_loop_t1.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/menu_loop/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "danger_loop": {
+   "kind": "loop",
+   "loop": true,
+   "purpose": "Creature nearby: low texture that fades in with distance",
+   "takes": [
+    3
+   ],
+   "version": "f084c3cb1b",
+   "files": [
+    "danger_loop_t3.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/danger_loop/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "lantern_burn": {
+   "kind": "loop",
+   "loop": true,
+   "purpose": "Lantern flame bed (mono, positioned with the lantern)",
+   "takes": [
+    2
+   ],
+   "version": "63f642999a",
+   "files": [
+    "lantern_burn_t2.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/lantern_burn/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "ui_select": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Menu confirm",
+   "takes": [
+    1
+   ],
+   "version": "6b555b3f6f",
+   "files": [
+    "ui_select_t1.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/ui_select/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "ui_error": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Rejected selection (different pitch shape from select)",
+   "takes": [
+    1,
+    2
+   ],
+   "version": "e0d6d6ef58",
+   "files": [
+    "ui_error_t1.ogg",
+    "ui_error_t2.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/ui_error/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "achievement": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Achievement awarded: short badge cue",
+   "takes": [
+    1
+   ],
+   "version": "0feac9e2ff",
+   "files": [
+    "achievement_t1.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/achievement/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "pickup_oil": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Pick up oil",
+   "takes": [
+    4
+   ],
+   "version": "d05aa726f2",
+   "files": [
+    "pickup_oil_t4.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/pickup_oil/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "pickup_map": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Pick up the map",
+   "takes": [
+    1
+   ],
+   "version": "3b5d1e2798",
+   "files": [
+    "pickup_map_t1.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/pickup_map/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "pickup_potion": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Pick up a potion (round 1 sounded like coins)",
+   "takes": [
+    4
+   ],
+   "version": "56fb1c1719",
+   "files": [
+    "pickup_potion_t4.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/pickup_potion/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "potion_speed": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Drink a speed potion: cork pop, gulp, then a sharp breath in",
+   "takes": [
+    5,
+    6
+   ],
+   "version": "228e716a7e",
+   "files": [
+    "potion_speed_t5.ogg",
+    "potion_speed_t6.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/potion_speed/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "potion_invisibility": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Drink a invisibility potion: cork pop, gulp, then a faint shimmer",
+   "takes": [
+    2,
+    4
+   ],
+   "version": "370ad93dbe",
+   "files": [
+    "potion_invisibility_t2.ogg",
+    "potion_invisibility_t4.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/potion_invisibility/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "stamina_breath": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Low stamina: three quiet short breaths",
+   "takes": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "version": "62e41eb7db",
+   "files": [
+    "stamina_breath_t1.ogg",
+    "stamina_breath_t2.ogg",
+    "stamina_breath_t4.ogg",
+    "stamina_breath_t5.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/stamina_breath/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "monster_wake": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Monster wakes: gut growl beginning low, ending in a rasp",
+   "takes": [
+    2
+   ],
+   "version": "c241739492",
+   "files": [
+    "monster_wake_t2.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/monster_wake/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "monster_ambush_breath": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Nearby creature holding an ambush: brief soft breathing",
+   "takes": [
+    3
+   ],
+   "version": "4a67b7bc24",
+   "files": [
+    "monster_ambush_breath_t3_v1.ogg",
+    "monster_ambush_breath_t3_v2.ogg",
+    "monster_ambush_breath_t3_v3.ogg",
+    "monster_ambush_breath_t3_v4.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/monster_ambush_breath/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "stalker_retreat": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Stalker backs away: one backward scrape and a fading step (round 1 sounded like opening something)",
+   "takes": [
+    4,
+    5
+   ],
+   "version": "d58d208341",
+   "files": [
+    "stalker_retreat_t4.ogg",
+    "stalker_retreat_t5.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/stalker_retreat/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "capture": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Caught: lunge, close impact, fast tail into silence",
+   "takes": [
+    2,
+    3
+   ],
+   "version": "adb9db8a3c",
+   "files": [
+    "capture_t2.ogg",
+    "capture_t3.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/capture/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "door_wood": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Old heavy wooden door opening (round 2: the layered latch + creak was closest)",
+   "takes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "version": "a9ca22f885",
+   "files": [
+    "door_wood_t1.ogg",
+    "door_wood_t2.ogg",
+    "door_wood_t3.ogg",
+    "door_wood_t4.ogg",
+    "door_wood_t5.ogg",
+    "door_wood_t6.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/door_wood/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "gate_drop": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Trap gate drops: descending rattle and a dense bar impact",
+   "takes": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "version": "aec01bb43d",
+   "files": [
+    "gate_drop_t1.ogg",
+    "gate_drop_t2.ogg",
+    "gate_drop_t3.ogg",
+    "gate_drop_t4.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/gate_drop/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "cave_collapse": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Cave ceiling drops debris (round 1 sounded like cardboard)",
+   "takes": [
+    2,
+    5
+   ],
+   "version": "89daa3b7d5",
+   "files": [
+    "cave_collapse_t2.ogg",
+    "cave_collapse_t5.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/cave_collapse/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "shutter_raise": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Powered steel shutter opens (~1.15 s)",
+   "takes": [
+    2,
+    4
+   ],
+   "version": "09701bb4d8",
+   "files": [
+    "shutter_raise_t2.ogg",
+    "shutter_raise_t4.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/shutter_raise/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "pump_start": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Cistern pump starts (round 1 take 3 was closest)",
+   "takes": [
+    1
+   ],
+   "version": "8d9fd30769",
+   "files": [
+    "pump_start_t1.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/pump_start/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "sluice_open": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Wet gate release as the passage opens",
+   "takes": [
+    4
+   ],
+   "version": "4b7f003ce1",
+   "files": [
+    "sluice_open_t4.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/sluice_open/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "tower_loose_metal": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "False alarm: loose metal that sounds like a step",
+   "takes": [
+    6
+   ],
+   "version": "9e2f88fcce",
+   "files": [
+    "tower_loose_metal_t6.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/tower_loose_metal/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "tower_bell_deeper": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Your approved tower_bell take 1, pitched lower ('should be a little bit deeper')",
+   "takes": [
+    1,
+    2,
+    3
+   ],
+   "version": "c9a57010cd",
+   "files": [
+    "tower_bell_deeper_t1.ogg",
+    "tower_bell_deeper_t2.ogg",
+    "tower_bell_deeper_t3.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/tower_bell_deeper/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": "replaces tower_bell take 1 (user asked for it a little deeper)"
+  },
+  "ambience_cistern": {
+   "kind": "loop",
+   "loop": true,
+   "purpose": "Cistern bed: still water and drips (round 1 sounded like someone peeing)",
+   "takes": [
+    1
+   ],
+   "version": "74a1802dcd",
+   "files": [
+    "ambience_cistern_t1.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/ambience_cistern/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "escape_success": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Exit reached: quiet resolved tone",
+   "takes": [
+    2
+   ],
+   "version": "f3a0def87a",
+   "files": [
+    "escape_success_t2.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/escape_success/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "lantern_refill": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Use spare oil: flask handling, then a short pour into the lantern",
+   "takes": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "version": "96c7ba0a49",
+   "files": [
+    "lantern_refill_t3.ogg",
+    "lantern_refill_t4.ogg",
+    "lantern_refill_t5.ogg",
+    "lantern_refill_t6.ogg",
+    "lantern_refill_t7.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/lantern_refill/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "pickup_generic": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Generic pickup fallback: a soft, neutral handling sound",
+   "takes": [
+    1
+   ],
+   "version": "f97988603e",
+   "files": [
+    "pickup_generic_t1.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/pickup_generic/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "pickup_stones": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Pick up stones: a couple of pebbles clacking in a hand",
+   "takes": [
+    3
+   ],
+   "version": "d4cafd6cbc",
+   "files": [
+    "pickup_stones_t3.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/pickup_stones/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "pickup_escape_key": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Take the escape key: heavier and more important than an ordinary key",
+   "takes": [
+    3,
+    4
+   ],
+   "version": "dd74b383af",
+   "files": [
+    "pickup_escape_key_t3.ogg",
+    "pickup_escape_key_t4.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/pickup_escape_key/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  },
+  "step_water": {
+   "kind": "oneshot",
+   "loop": false,
+   "purpose": "Wading step in the Flooded Cistern (rounds 1–3 did not sound like water)",
+   "takes": [
+    5
+   ],
+   "version": "45b68d8bb1",
+   "files": [
+    "step_water_t5_v1.ogg",
+    "step_water_t5_v2.ogg",
+    "step_water_t5_v3.ogg",
+    "step_water_t5_v4.ogg",
+    "step_water_t5_v5.ogg"
+   ],
+   "source": "ClaudeSounds/ogg/step_water/",
+   "license": "Generated with Stable Audio 3 Small-SFX by Stability AI. The model is under the Stability AI Community License (https://stability.ai/license). Section IV(c)(iii): 'You own any outputs generated from the Models'. Commercial use requires registering with Stability AI (https://stability.ai/community-license) and annual revenue under USD 1M. Outputs may not be used to train generative AI models. Not legal advice.",
+   "notes": ""
+  }
+ }
+}

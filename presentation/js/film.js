@@ -205,7 +205,7 @@ function text(str, x, y, size, color, alpha = 1, align = 'left', weight = 600) {
 // ---------------------------------------------------------------- scenes drawn on the canvas
 // 17-41: the first run, replayed. The torch reveals the plan; the key, the way back, and who was looking.
 function sGame(t) {
-  const a = eo(seg(t, 17.2, 18.6)), rt = seg(t, 18.5, 33.5) * R0.time, p = state(0, rt), rev = seg(t, 36.6, 39.4) * R0.time;
+  const a = eo(seg(t, 17.2, 18.6)), rt = seg(t, 18, 33.5) * R0.time, p = state(0, rt), rev = seg(t, 36.6, 39.4) * R0.time;
   setCam(t);
   drawMap({ seen: SEEN[0], rt, torch: { ...p, r: 3.5, i: .8 }, alpha: a });
   keyMark(rt < R0.keyTime ? a * .9 : 0); exitMark(a * .9);
@@ -329,7 +329,7 @@ function sGait(t) {
 // 168-187: two more fixes on the plan. Wardrobes that plugged corridors now sit in the rock; the
 // leaderboard replays every run on the server and a line through rock fails.
 function sFixMap(t) {
-  const a = seg(t, 168, 168.8) * (1 - seg(t, 186, 186.6)), k = seg(t, 176.6, 177.8);
+  const a = seg(t, 168.4, 169.1) * (1 - seg(t, 186, 186.6)), k = seg(t, 176.6, 177.8);
   setCam(t);
   drawMap({ base: [lerp(.22, .3, k), lerp(.5, .3, k)], alpha: a });
   const hides = L.hides.filter(h => h.cell[2] === 1 && h.cell[1] === 16), u = eio(seg(t, 172.4, 173.3)), wa = a * (1 - seg(t, 176.6, 177.4));
@@ -391,12 +391,12 @@ function sShared(t) {
 function sMonster(t) {
   const a = seg(t, 212, 212.8), rt = lerp(R1.keyTime - 2, R1.time, seg(t, 212.4, 217.6)), p = state(1, rt), h = p.creatures[0];
   setCam(t);
-  drawMap({ base: [.14, .2], torch: { x: h.x, z: h.z, f: h.f, r: 5.5, i: 1 }, alpha: a, tint: '#8a4034' });
+  drawMap({ base: [.22, .3], torch: { x: h.x, z: h.z, f: h.f, r: 5.5, i: 1 }, alpha: a, tint: '#8a4034' });
   trail(1, 1, rt - 7, rt, FLAME, .45 * a, 3);
   p.creatures.forEach((c, i) => { trail(1, 4 + i * 4, R1.keyTime - 2, rt, BLOODL, .7 * a, 3); creatureDot(c.x, c.z, c.f, a, true, t); });
   flameDot(p.x, p.z, p.f, a, t, 70);
 }
-const LAYERS = [[17, 40.95, sGame], [53.3, 76, sSound], [76, 100, sLearn], [100, 122.8, sAmbush], [122.6, 147, sProof], [159.1, 168.4, sGait], [168, 186.6, sFixMap], [186.6, 196.9, sMade], [196.9, 212, sShared], [212, 218.5, sMonster]];
+const LAYERS = [[17, 40.95, sGame], [53.3, 76, sSound], [76, 100, sLearn], [100, 122.8, sAmbush], [122.6, 147, sProof], [159.1, 168.4, sGait], [168.4, 186.6, sFixMap], [186.6, 196.9, sMade], [196.9, 212, sShared], [212, 218.5, sMonster]];
 const COVERED = [[0, 16.9], [40.95, 53.3], [146.95, 159.1], [218.45, DUR + 1]];   // footage fills the stage: skip the canvas
 function draw(t) {
   if (COVERED.some(([a, b]) => t >= a && t < b)) return;
@@ -410,7 +410,7 @@ tl.to({}, { duration: DUR }, 0);
 
 const CAPS = [
   [0.4, 4.1, 'První pokus: utekl jsem.'], [4.8, 7.5, 'Třetí pokus, stejná cesta.'], [9.9, 13, 'Zapamatovala si, kudy chodím.'], [13.5, 16.7, 'Dungeon Escape', 'big'],
-  [18.5, 22.4, 'Vidíte jen tam, kam dosvítí pochodeň.'], [22.8, 26.6, 'Někde tu leží zlatý klíč.'], [27, 30.6, 'S ním zpátky k východu.'],
+  [17.9, 22.4, 'Vidíte jen tam, kam dosvítí pochodeň.'], [22.8, 26.6, 'Někde tu leží zlatý klíč.'], [27, 30.6, 'S ním zpátky k východu.'],
   [33.6, 36.3, `Venku za ${Math.round(R0.time)} sekund.`], [36.7, 39.8, 'Celou dobu mě ale někdo hledal.'],
   [40.7, 44.2, 'Běh je rychlý, ale hlasitý.'], [44.8, 48.5, 'Pochodeň jde zhasnout.'], [48.9, 53.2, 'Ve tmě vás uvidí zhruba z půlky dálky.'],
   [55.6, 59.7, 'Jak daleko je slyšet krok?'], [60.2, 64, 'Obyčejný kruh by prošel zdmi.'],
@@ -440,14 +440,14 @@ for (const [a, b, str, cls] of CAPS) {
 // Footage. A clip never just fades in: it opens out of the point on the plan it was filmed at, and folds back into one.
 const O = p => `${p[0]}px ${p[1]}px`, ZIN = { scale: 1, autoAlpha: 1, duration: .9, ease: 'power3.inOut', immediateRender: false }, ZOUT = { scale: .02, autoAlpha: 0, duration: .9, ease: 'power3.inOut' };
 const show = (v, at_, off, dur, from, to) => v._s.push({ at: at_, off, dur, from, to });
-show(V.exit, 0, 1.2, 4.4, 0, 4.4); show(V.hook, 4.4, 2.6, 6, 4.4, 18.1); show(V.key, 25.3, 0, 3.5, 25.2, 29.3);
+show(V.exit, 0, 1.2, 4.4, 0, 4.4); show(V.hook, 4.4, 2.6, 6, 4.4, 18.1); show(V.key, 24.9, 0, 3.5, 24.8, 28.9);
 show(V.start, 40, 0, 4.5, 40, 44.4); show(V.torch, 44.4, .2, 9.2, 44.4, 54.3); show(V.mind, 115.4, 0, 6.4, 115.3, 122);
 show(V.montage, 146.5, 0, 12.5, 146, 160); show(V.exit, 218, 0, 7, 217.5, DUR + 1);
 gsap.set(V.key, { transformOrigin: '0 0', x: 1180, y: 50, scale: .3 });
 tl.set(V.exit, { autoAlpha: 1 }, 0).set(V.exit, { autoAlpha: 0 }, 4.4).set(V.hook, { autoAlpha: 1 }, 4.4)
   .to(V.hook, { opacity: .3, duration: .7, ease: 'power2.out' }, 12.9)
   .set(V.hook, { transformOrigin: O(P.spawn) }, 16.95).to(V.hook, { ...ZOUT, duration: 1.1 }, 17)
-  .fromTo(V.key, { autoAlpha: 0, scale: .25 }, { autoAlpha: 1, scale: .3, duration: .3, ease: 'power3.out', immediateRender: false }, 25.2).to(V.key, { autoAlpha: 0, duration: .25, ease: 'power2.out' }, 29)
+  .fromTo(V.key, { autoAlpha: 0, scale: .25 }, { autoAlpha: 1, scale: .3, duration: .3, ease: 'power3.out', immediateRender: false }, 24.8).to(V.key, { autoAlpha: 0, duration: .25, ease: 'power2.out' }, 28.6)
   .set(V.start, { transformOrigin: O(P.exit) }, 39.95).fromTo(V.start, { scale: .02, autoAlpha: 0 }, ZIN, 40)
   .set(V.start, { autoAlpha: 0 }, 44.4).set(V.torch, { autoAlpha: 1 }, 44.4)
   .set(V.torch, { transformOrigin: O(P.snd) }, 53.35).to(V.torch, ZOUT, 53.4)

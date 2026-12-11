@@ -173,6 +173,7 @@ export class World {
         const im = new THREE.InstancedMesh(geo, mat, list.length);
         list.forEach((mx, i) => im.setMatrixAt(i, mx));
         im.computeBoundingSphere();
+        if (list === ch.ceils) im.userData.ceiling = true;
         group.add(im);
       }
       if (ch.water.length) {

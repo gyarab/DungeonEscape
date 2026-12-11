@@ -12,6 +12,7 @@ import { drawFloor } from './ui/mapdraw.js';
 import { modes } from './modes.js';
 import { Report } from './ui/report.js';
 import './modes/side.js';
+import './modes/replay.js';
 
 const $ = s => document.querySelector(s);
 const el = (tag, attrs = {}, ...kids) => {
@@ -201,14 +202,14 @@ class App {
     const s = this.settings, d = DIFFICULTIES[s.difficulty] ?? DIFFICULTIES.dark;
     const seed = progress.seed(d.id, d.seed);
     const level = this.standardLevel(d.id, seed, s.layout ?? LATEST_LAYOUT);
-    this.startRun({ kind: 'standard', level, difficulty: d.id, scope: 'main', board: `dungeon:${d.id}`, creatures: d.creatures, pace: d.pace, learning: d.learning, loadout: s.loadout, stalker: s.stalker });
+    return this.startRun({ kind: 'standard', level, difficulty: d.id, scope: 'main', board: `dungeon:${d.id}`, creatures: d.creatures, pace: d.pace, learning: d.learning, loadout: s.loadout, stalker: s.stalker });
   }
   startDaily() {
     const { key, seed } = dailySeed();
     const d = DIFFICULTIES[DAILY.difficulty];
     const level = generateDungeon({ seed, difficulty: d.id, layout: LATEST_LAYOUT, themes: DAILY.themes });
     level.meta.mapKey = `daily:${key}`;
-    this.startRun({ kind: 'daily', dailyKey: key, level, difficulty: d.id, scope: 'daily', creatures: d.creatures, pace: d.pace, learning: d.learning, loadout: ['decoy', 'wedge'], stalker: false });
+    return this.startRun({ kind: 'daily', dailyKey: key, level, difficulty: d.id, scope: 'daily', creatures: d.creatures, pace: d.pace, learning: d.learning, loadout: ['decoy', 'wedge'], stalker: false });
   }
 
   async startRun(cfg) {

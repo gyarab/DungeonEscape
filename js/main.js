@@ -13,6 +13,7 @@ import { modes } from './modes.js';
 import { Report } from './ui/report.js';
 import './modes/side.js';
 import './modes/replay.js';
+import './modes/share.js';
 
 const $ = s => document.querySelector(s);
 const el = (tag, attrs = {}, ...kids) => {
@@ -446,6 +447,7 @@ class App {
       train(trained, sim.level, sim.runRecord(), { rate, retention: this.settings.retention });
       trainHabits(trained, sim.runRecord(), rate);
       progress.saveModel(trained, cfg.scope);
+      this.lastTrained = trained;
     }
     res.runIndex = sim.options.runIndex;
     this.lastResults = res;

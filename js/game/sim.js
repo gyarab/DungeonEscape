@@ -973,7 +973,7 @@ export class Sim {
       decisions: score.decisions, traffic, predicted, ambushHolds: this.stats.ambushHolds, lockerChecks: this.stats.lockerChecks,
       sprinted: this.stats.sprintTime > 0.3, unseen: this.stats.spotted === 0, captor: this.captor,
       usedLadder: Boolean(this.flags.usedLadder), hideSurvived: this.stats.hideSurvived, flags: { ...this.flags },
-      keyTime: this.keyTaken ? this.keyTime : null,
+      keyTime: this.keyTaken ? this.keyTime : null, loudSteps: this.stats.loudSteps,
     };
   }
 }

@@ -1,0 +1,21 @@
+# Caches and editor leftovers (REPO-005)
+__pycache__/
+*.pyc
+*.blend1
+*.blend2
+.cache/
+.playwright-mcp/
+node_modules/
+.DS_Store
+# Previews and generation caches inside the owner's source libraries are not backed up here
+ClaudeTextures/*/preview.png
+ClaudeTextures/*/preview-game.png
+ClaudeTextures/preview/shots/
+ClaudeSounds/work/
+ClaudeSounds/spectro/
+# Local screenshots and bot output
+shots/
+bots/out/
+# Private third-party packs never go into the repository
+.local-art/
+_local-art/

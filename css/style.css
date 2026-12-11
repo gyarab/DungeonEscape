@@ -121,3 +121,13 @@ table.board td, table.board th { border-bottom:1px solid var(--line); padding:4p
 #touch.coop #touch-actions { right:calc(50vw + 10px); }
 #touch.coop #touch-items { right:calc(50vw + 10px); bottom:calc(196px + var(--sb)); max-width:calc(26vw - 20px); }
 #touch.coop .touch-hint small { display:none; }
+
+/* leaderboards (LB-001) */
+table.board { width: 100%; max-width: 560px; border-collapse: collapse; margin: 8px 0 14px; font-size: 16px; }
+table.board th, table.board td { text-align: left; padding: 6px 10px; border-bottom: 1px solid rgba(214,186,140,.18); }
+table.board td:first-child, table.board th:first-child { width: 3em; color: var(--dim); }
+table.board td:last-child, table.board th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+table.board tr.mine td { color: var(--gold); }
+table.board caption { caption-side: bottom; text-align: left; color: var(--dim); font-size: 13px; padding-top: 6px; }
+.row.tabs button { padding: 6px 12px; font-size: 14px; }
+.leaderboard-post input { flex: 1; min-width: 10em; padding: 8px 10px; font: inherit; background: rgba(0,0,0,.35); color: inherit; border: 1px solid rgba(214,186,140,.4); border-radius: 4px; }

@@ -3,6 +3,7 @@
 // creatures' memory at the start of the run.
 import { drawFloor } from './mapdraw.js';
 import { modes } from '../modes.js';
+import { leaderboardCard } from '../modes/leaderboard.js';
 
 export class Report {
   constructor(app) { this.app = app; }
@@ -34,6 +35,7 @@ export class Report {
       el('h1', {}, escaped ? 'Escaped' : 'Caught'),
       el('p', { class: 'sub' }, escaped ? 'You made it out with the key.' : `${res.captor === 'lurker' ? 'The Lurker' : 'The Hunter'} ${res.reason === 'caught' ? 'caught you' : res.reason}. The monster is learning…`),
       cfg.extraSummary ? cfg.extraSummary(res, sim) : null,
+      leaderboardCard(app, res, sim, cfg),
       el('div', { class: 'row' }, ...buttons),
       el('div', { class: 'stats' },
         stat('Time', fmt(res.time)), stat('Distance', `${res.distance.toFixed(0)} m`), stat('Times spotted', res.spotted),

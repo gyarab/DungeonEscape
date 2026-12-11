@@ -19,6 +19,7 @@ import './modes/extras.js';
 import './modes/workshop.js';
 import './modes/practice.js';
 import './modes/everyone.js';
+import './modes/leaderboard.js';
 
 const $ = s => document.querySelector(s);
 const el = (tag, attrs = {}, ...kids) => {
@@ -102,6 +103,7 @@ class App {
         el('button', { onclick: () => m.demo?.(this) }, 'Bell Tower demo', el('small', {}, 'Two escapes: the tower learns your first')),
         el('button', { onclick: () => m.extrasMenu?.(this) }, 'Contracts, expedition and more', el('small', {}, unlocks.rescue ? 'Rescue unlocked' : 'Contracts · Expedition · Co-op · Workshop')),
         el('button', { onclick: () => m.challengeImport?.(this) }, 'It Knows My Route', el('small', {}, 'Play a friend challenge code')),
+        el('button', { onclick: () => m.leaderboards?.(this) }, 'Leaderboards', el('small', {}, 'Fastest escapes: the Daily, the weekly dungeon, side maps')),
         el('button', { onclick: () => m.evidence?.(this, 'menu') }, 'Evidence wall', el('small', {}, 'Notes, relics, habits, trap encounters')),
         el('button', { onclick: () => this.howToPlay() }, 'How to play', el('small', {}, progress.tutorial().practice ? 'Controls and the tutorial' : 'Controls and a three-minute tutorial')),
         el('button', { onclick: () => this.settingsScreen('menu') }, 'Settings'),

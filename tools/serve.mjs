@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { handleEveryone, memoryStore } from '../js/share/everyone.js';
+import { handleLeaderboard, memoryLeaderboard } from '../js/share/leaderboard.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = Object.fromEntries(process.argv.slice(2).map(a => { const [k, v] = a.replace(/^--/, '').split('='); return [k, v ?? true]; }));
@@ -22,14 +23,18 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; ch
 // "The Dungeon Remembers Everyone" API, kept in memory for local play and tests (EVR-001);
 // on balatrobot.com the Cloudflare Worker serves the same API from its database
 const everyone = memoryStore();
+const boards = memoryLeaderboard();   // leaderboards (LB-001), in memory locally
 const server = http.createServer((req, res) => {
   let url;
   try { url = decodeURIComponent(new URL(req.url, 'http://x').pathname); } catch { res.writeHead(400).end(); return; }
   if (url.startsWith('/api/')) {
     let body = '';
-    req.on('data', d => { body += d; if (body.length > 70000) req.destroy(); });
+    req.on('data', d => { body += d; if (body.length > 130000) req.destroy(); });
     req.on('end', async () => {
-      const r = await handleEveryone({ method: req.method, path: url, body: req.method === 'POST' ? body : null, client: req.socket.remoteAddress ?? 'local' }, everyone);
+      const client = req.socket.remoteAddress ?? 'local', post = req.method === 'POST' ? body : null;
+      const r = url === '/api/leaderboard'
+        ? await handleLeaderboard({ method: req.method, query: Object.fromEntries(new URL(req.url, 'http://x').searchParams), body: post, client }, boards)
+        : await handleEveryone({ method: req.method, path: url, body: post, client }, everyone);
       res.writeHead(r.status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }).end(JSON.stringify(r.data));
     });
     return;

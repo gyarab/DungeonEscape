@@ -146,7 +146,7 @@ export const SIDE_MAPS = {
 };
 
 export function buildSideMap(id, opts = {}) {
-  const def = SIDE_MAPS[id];
+  const def = opts.def ?? SIDE_MAPS[id];
   const F = def.floors.length, H = def.floors[0].length, W = Math.max(...def.floors.flat().map(r => r.length));
   const level = new Level(W, H, F);
   const entities = [], spawns = { hunter: [], lurker: [] };

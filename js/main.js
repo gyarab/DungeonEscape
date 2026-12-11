@@ -17,6 +17,7 @@ import './modes/share.js';
 import './modes/campaign.js';
 import './modes/extras.js';
 import './modes/workshop.js';
+import './modes/practice.js';
 
 const $ = s => document.querySelector(s);
 const el = (tag, attrs = {}, ...kids) => {

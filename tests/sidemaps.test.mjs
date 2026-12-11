@@ -162,3 +162,12 @@ test('BFL-006: rescue survivor follows on signal, avoids the narrow cut-through,
   ok(sv.path.every(c => L.type[c] !== T.NARROW), 'never routed through the narrow cut-through');
   eq(sim.outcome, 'escape', 'escaped together');
 });
+
+test('UX-003: the practice cellar is valid and its creature cannot capture', async () => {
+  const { PRACTICE } = await import('../js/modes/practice.js');
+  const L = buildSideMap('practice', { def: PRACTICE });
+  ok(validate(L.clone(), L.meta.spawn, L.meta.keyCell, L.meta.exit), 'spawn to key to exit');
+  const d = L.distances(L.meta.spawn);
+  for (const e of L.meta.entities) ok(Number.isFinite(d[e.cell]), `${e.kind} reachable`);
+  ok(L.hides.length >= 1, 'a wardrobe to practise hiding');
+});

@@ -13,7 +13,9 @@ const name=q.get('m')||'crypt-wall', view=q.get('v')||'a';
 const placement={
   wall:[.997,2.12,.075,Math.PI/2],floor:[.997,.045,.997],
   'crypt-wall':[.997,2.12,.075,Math.PI/2],'crypt-floor':[.997,.045,.997],
-  'service-concrete':[.997,2.12,.075,Math.PI/2],'service-tile':[.997,.045,.997],   // not in the game's table yet: same fit as the other panels
+  'service-concrete':[.997,2.12,.075,Math.PI/2],'service-tile':[.997,.045,.997],
+  'cave-wall':[.997,2.12,.11,Math.PI/2],'cistern-wall':[.997,2.12,.075,Math.PI/2],'crypt-ceiling':[.997,.045,.997],'castle-ceiling':[.997,.045,.997],
+  'cave-floor':[.997,.05,.997],'cave-ceiling':[.997,.053,.997],'cistern-floor':[.997,.045,.997],   // not in the game's table yet: same fit as the other panels
   'castle-table':[.68,.74,.57],'castle-chair':[.49,.94,.49],'castle-candle':[.075,.25,.075],
   'castle-bottle':[.085,.24,.085],'crypt-barrel':[.58,.82,.58],'crypt-basket':[.44,.38,.46],
   'crypt-vase':[.30,.54,.30],'crypt-bonfire':[.58,.43,.58],'crypt-wardrobe':[.86,1.94,.5,Math.PI/2],
@@ -33,10 +35,15 @@ const placement={
   'door-wedge-snapped':[.209,.045,.16],'noise-decoy':[.115,.112,.09],lantern:[.152,.331,.12],'oil-flask':[.1,.158,.063],
   'ladder-wood':[.47,1.0,.032],'ladder-iron':[.44,1.0,.153],'trap-plate':[.64,.053,.64],
   'door-wood':[.93,2.07,.15],portcullis:[.93,2.07,.15],'gate-chain':[.05,.533,.05],'gate-pulley':[.224,.279,.1],
-  'gate-lever':[.366,.437,.09],'stone-arch':[.95,2.07,.2]
+  'gate-lever':[.366,.437,.09],'stone-arch':[.95,2.07,.2],
+  'cave-outcrop':[.576,.95,.403],'cave-rubble':[.851,.107,.639],'secret-door':[.93,2.07,.18],'shortcut-lever':[.2,.419,.13],
+  'sliding-slab':[.93,2.07,.23],'route-plaque':[.42,.3,.045],
+  'walkway-straight':[1.0,.4,.8],'walkway-corner':[.8,.4,.8],'walkway-end':[1.01,.4,.8],'walkway-railing':[1.0,.965,.029],'stone-steps':[.8,.4,.6],
+  'cistern-pump':[.64,.925,.46],'water-gauge':[.16,.9,.059],'intake-grate':[.5,.5,.03],'drain-outlet':[.44,.44,.25],'sluice-gate':[.93,2.052,.284],
+  'cistern-arch':[.95,2.07,.2]
 };
 const fixedAt={'service-pipe':1.82,'service-pipe-elbow':1.7,'service-pipe-bracket':1.8,'service-sign':1.62,'service-camera':1.78,
-  'service-terminal':.82,'service-shutter-box':1.1,'service-vent':1.55,'service-breaker':1.14,'gate-lever':.95};   // wall fixtures and the height of their underside
+  'service-terminal':.82,'service-shutter-box':1.1,'service-vent':1.55,'service-breaker':1.14,'gate-lever':.95,'shortcut-lever':.95,'route-plaque':1.35,'water-gauge':.6,'intake-grate':.3,'drain-outlet':.5};   // wall fixtures and the height of their underside
 // [fog, sky, ground, torch warmth, fog density] per play option and floor (js/render.js)
 const lighting=[
   [[0x151718,0xa6adb7,0x4d3e35,0xffbd89,.145],[0x142222,0x8dbbb3,0x293b3a,0xffac70,.18]],
@@ -49,8 +56,8 @@ const lighting=[
 const wallMounts=new Set(['under-ornament','crypt-torch']);
 const burning=new Set(['crypt-torch']);   // models with an emissive map and a flame
 const glowing=new Set(['potion-speed','potion-invisible','crypt-bonfire','hunter','lurker','service-lamp','service-terminal','service-shutter-box','lantern']);   // models with a plain emissive map
-const isWallName=n=>n==='wall'||n==='crypt-wall'||n==='service-concrete';
-const isFloorName=n=>n==='floor'||n==='crypt-floor'||n==='service-tile';
+const isWallName=n=>['wall','crypt-wall','service-concrete','cave-wall','cistern-wall'].includes(n);
+const isFloorName=n=>['floor','crypt-floor','service-tile','crypt-ceiling','castle-ceiling','cave-floor','cave-ceiling','cistern-floor'].includes(n);
 const loader=new OBJLoader(), textures=new T.TextureLoader();
 const bust='?t='+(q.get('t')??Date.now());  // always fetch freshly baked files
 

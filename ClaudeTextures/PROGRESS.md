@@ -128,6 +128,15 @@ agent against the references and fixed, but not yet seen by the user.
 | door-wood, portcullis | props_h | built, browser-checked; review pending | 576 / 616 |
 | gate-chain, gate-pulley, gate-lever | props_h | built, browser-checked; review pending | 396 / 252 / 172 |
 | stone-arch, under-arch | props_h | built, browser-checked; review pending | 748 / 748 |
+| crypt-ceiling, castle-ceiling | walls_c | built, browser-checked; review pending | 1154 each |
+| cave-wall, cave-floor, cave-ceiling | walls_c | built, two rounds, browser-checked; review pending | 1762 / 1154 / 1154 |
+| cistern-wall, cistern-floor | walls_c | built, browser-checked; review pending | 1762 / 1154 |
+| cave-outcrop, cave-rubble | props_i | built, browser-checked; review pending | 1080 / 1156 |
+| secret-door, sliding-slab | props_i | built, browser-checked; review pending | 792 / 420 |
+| shortcut-lever, route-plaque | props_i | built, browser-checked; review pending | 348 / 44 |
+| walkway-straight, walkway-corner, walkway-end, walkway-railing | props_j | built, browser-checked; review pending | 388 / 388 / 500 / 92 |
+| stone-steps, cistern-arch | props_j | built, browser-checked; review pending | 88 / 748 |
+| cistern-pump, water-gauge, intake-grate, drain-outlet, sluice-gate | props_j | built, browser-checked; review pending | 752 / 140 / 188 / 116 / 492 |
 | hunter | monsters | detail and colour passes done at the user's request; verdict pending | 18086 |
 | lurker | monsters | same, with a stained sack over the head instead of a skull (pending) | 19110 |
 
@@ -229,7 +238,9 @@ are not scary enough". What changed, and what the reviewer said makes them read 
   and nothing but `ClaudeTextures/` touched there. Copy this folder into `~/ABC/ClaudeTextures`
   with rsync, add only that folder, commit, `git pull --rebase`, push. Another session commits
   sounds in the same working copy. Files over 100 MB need Git LFS (three blends are listed in
-  that repo's root .gitattributes): keep new blend files under that size.
+  that repo's root .gitattributes): keep new blend files under that size. Stone built with
+  props_d `block()` gets huge when `edge` is small on a long stone (a 2 m slab at edge=0.012
+  saved a 430 MB blend); use edge 0.02-0.03 for anything over half a metre.
 - Method: clay. Balls and tubes fused by voxel remesh and smoothed in three stages (masses 5 mm,
   bone-under-skin 3.5 mm, hands/feet/sinews/skull 2.4 mm), then decimated to the game mesh.
   One fused skin; `split_parts()` cuts it at shoulder and hip and gives each face to the nearest
@@ -268,9 +279,28 @@ gate-chain (0.53 m section), gate-pulley (parts cheek, wheel), gate-lever (parts
 stone-arch (round, keystone) and under-arch (pointed, basalt; same size as the game's
 `under-arch` box). Door, portcullis and arches fill one corridor opening, 0.93-0.95 x 2.07 m.
 
-Checklist entries not started: castle and dungeon ceilings; cave wall, floor, ceiling, outcrop, rubble, under-arch, secret stone door, shortcut
-lever, sliding slab, route plaque; the whole Flooded Cistern, Bell Tower, campaign and Iron
-Foundry sections.
+More tiling surfaces (`_lib/walls_c.py`): crypt-ceiling (smoked slabs with lime teats),
+castle-ceiling (oak joists and boards), cave-wall / cave-floor / cave-ceiling (bedded slate, wet
+seams; `_rock()` is the shared generator), cistern-wall (black-green below a tide line at 0.72 m,
+pale crust on the line) and cistern-floor (flags with standing water). Ceilings are floor-type
+tiles; the game has to turn them over. View a set with `&wall=cave-wall&floorm=cave-floor`.
+
+Cave and shrine props (`_lib/props_i.py`): cave-outcrop, cave-rubble, secret-door (coursed blocks
+in a rough frame; parts frame, door hung on one side), sliding-slab (parts frame, slab with its
+origin at the foot), shortcut-lever (an iron ring on a chain let into a stone boss; parts boss,
+pull), route-plaque (blank tablet, the game draws the sign). Known blemish: cave-wall shows a
+few black slivers at grazing angles close up (relief steeper than the panel mesh follows).
+
+Flooded Cistern set (`_lib/props_j.py`): walkway-straight (1.0 x 0.8 m grating, deck at 0.4 m),
+walkway-corner (0.8 m square), walkway-end (half deck and two treads down), walkway-railing (1 m),
+stone-steps, cistern-pump (parts body, wheel), water-gauge (parts board, float), intake-grate,
+drain-outlet, sluice-gate (parts frame, gate with its origin at the foot), cistern-arch (the
+round arch in wet stone). Notes: a black opening that faces the player's light never looks
+black in the game (the material's specular floor); recess it behind bars or a rim instead. A few
+dark dashes remain on the nosing of the stone steps (also seen on other chamfered stone edges);
+the cause is not found, a wider bake margin (now 32 px in ctlib) did not remove them.
+
+Checklist entries not started: the Bell Tower, campaign and Iron Foundry sections.
 
 To do, in order:
 1. Get the user's verdict on the redesigned monsters and act on it.

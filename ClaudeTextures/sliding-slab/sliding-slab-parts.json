@@ -1,0 +1,18 @@
+{
+ "frame": {
+  "file": "sliding-slab-frame.obj",
+  "pivot": [
+   0,
+   0,
+   0
+  ]
+ },
+ "slab": {
+  "file": "sliding-slab-slab.obj",
+  "pivot": [
+   0,
+   0.03,
+   0
+  ]
+ }
+}

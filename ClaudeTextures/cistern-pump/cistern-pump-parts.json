@@ -1,0 +1,18 @@
+{
+ "body": {
+  "file": "cistern-pump-body.obj",
+  "pivot": [
+   0,
+   0,
+   0
+  ]
+ },
+ "wheel": {
+  "file": "cistern-pump-wheel.obj",
+  "pivot": [
+   0.21,
+   0.38,
+   0
+  ]
+ }
+}

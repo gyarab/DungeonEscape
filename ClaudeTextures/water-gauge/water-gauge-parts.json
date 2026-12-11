@@ -1,0 +1,18 @@
+{
+ "board": {
+  "file": "water-gauge-board.obj",
+  "pivot": [
+   0,
+   0,
+   0
+  ]
+ },
+ "float": {
+  "file": "water-gauge-float.obj",
+  "pivot": [
+   0.035,
+   0.38,
+   0.014
+  ]
+ }
+}

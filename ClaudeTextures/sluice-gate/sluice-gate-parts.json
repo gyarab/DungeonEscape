@@ -1,0 +1,18 @@
+{
+ "frame": {
+  "file": "sluice-gate-frame.obj",
+  "pivot": [
+   0,
+   0,
+   0
+  ]
+ },
+ "gate": {
+  "file": "sluice-gate-gate.obj",
+  "pivot": [
+   0,
+   0,
+   0
+  ]
+ }
+}

@@ -566,7 +566,7 @@ def bake_hilo(his, low, name, d, size=1024, cage=0.015, ray=0.04, ao=0.85, ao_di
             _surface(m, {'color': 'col', 'roughness': 'rough', 'emissive': 'glow'}.get(p, 'bsdf'))
         sc.cycles.samples = 160 if p == 'ao' else 16
         select(his + [low], active=low)
-        kw = dict(use_selected_to_active=True, cage_extrusion=cage, max_ray_distance=ray, margin=8)
+        kw = dict(use_selected_to_active=True, cage_extrusion=cage, max_ray_distance=ray, margin=32)   # wide: thin islands bleed black into the mipmaps otherwise
         if p == 'normal':
             bpy.ops.object.bake(type='NORMAL', normal_space='TANGENT', **kw)
         else:
